@@ -554,6 +554,41 @@ header>*{grid-row:1}
 .kkey.eq{background:var(--accent);color:var(--btn-ink);border-color:transparent}
 .kuse{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .kuse .btn{margin:0}
+
+/* v24 wide screens: laptops and tablets on their side. Phones are untouched. */
+#side,#aside{display:none}
+@media (min-width:900px) and (min-height:560px){
+  body{padding-left:250px}
+  #side{display:flex;flex-direction:column;gap:2px;position:fixed;left:0;top:0;bottom:0;width:250px;background:var(--bg);border-right:1px solid var(--edge);padding:22px 12px;z-index:15;overflow:auto}
+  #side .drh{margin:0 8px 18px}
+  #navBtn{visibility:hidden;pointer-events:none}
+  .wrap{max-width:760px;padding-left:24px;padding-right:24px}
+  body[data-pg="brain"] .wrap{max-width:1040px}
+  body[data-pg="brain"] .ngrid{columns:4}
+  .fab{right:max(24px,calc(50% - 505px))}
+  .toast{left:calc(50% + 125px)}
+  .ov{align-items:center;padding:24px}
+  .sheet{max-width:520px;max-height:88vh;border-radius:16px;border:1px solid var(--edge);padding-bottom:20px}
+  .sheet.nfull{max-width:720px;width:100%;height:auto;min-height:420px;max-height:88vh;border-radius:16px}
+  .ftop{border-radius:16px 16px 0 0}
+  body.lock{overflow:hidden}
+}
+@media (min-width:900px) and (min-height:560px) and (hover:hover){
+  button{cursor:pointer}
+  .drb:hover:not(.on),.xt:hover,.nc:hover{background:var(--accent-soft)}
+}
+@media (min-width:1320px) and (min-height:560px){
+  .wrap{max-width:700px;margin-left:max(0px,calc((100vw - 1220px)/2));margin-right:0}
+  .fab{right:calc(100vw - 926px - max(0px,calc((100vw - 1220px)/2)))}
+  .toast{left:calc(600px + max(0px,calc((100vw - 1220px)/2)))}
+  body[data-pg="brain"] .wrap{max-width:1040px;margin-left:auto;margin-right:auto}
+  #aside{display:block;position:fixed;top:78px;left:calc(970px + max(0px,calc((100vw - 1220px)/2)));width:250px;padding:14px 16px;border:1px solid var(--edge);border-radius:14px;background:var(--card);font-size:14px}
+  #aside:empty,body:not([data-pg="home"]) #aside{display:none}
+  #aside .at{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+  #aside .ar{display:flex;justify-content:space-between;gap:10px;margin:5px 0}
+  #aside .ar span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+  #aside .asp{margin-top:14px}
+}
 </style>
 </head>
 <body>
@@ -576,6 +611,8 @@ header>*{grid-row:1}
   <main id="pg-loans" hidden><div id="loansBody"></div></main>
   <main id="pg-budget" hidden><div id="due"></div><div id="budgetBody"></div></main>
 </div>
+<nav id="side" aria-label="Pages"></nav>
+<aside id="aside" aria-label="This month"></aside>
 <button class="fab" id="addBtn">+ Add</button>
 <input type="file" id="photoIn" accept="image/*" hidden>
 <input type="file" id="pfIn" accept="image/*" hidden>
@@ -795,6 +832,7 @@ function render(){
   $('#mlabel').textContent=view.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
   const list=monthList();
   if(page==='home')renderHome(list);else if(page==='shared')renderShared();else if(page==='loans')renderLoans();else renderBrain();
+  renderAside(list);
 }
 function renderHome(list){
   const hero=$('#hero'),ls=$('#list');
@@ -1221,7 +1259,22 @@ function openYours(){
 }
 function showPage(n){
   page=n;if(n==='shared')curSp=null;$('#pg-home').hidden=n!=='home';$('#pg-budget').hidden=n!=='budget';$('#pg-brain').hidden=n!=='brain';$('#pg-shared').hidden=n!=='shared';$('#pg-loans').hidden=n!=='loans';$('#addBtn').hidden=n!=='home';
-  $('#pageTitle').hidden=n!=='budget';$('#hdTitle').hidden=!(n==='brain'||n==='shared'||n==='loans');$('#hdTitle').textContent=n==='shared'?'Shared expense':(n==='loans'?'I owe who':'Brainstorm');$('#mrow').hidden=n==='brain'||n==='shared'||n==='loans';sortedNow=new Set();showAllPlaces=false;bsub='';window.scrollTo(0,0);render();
+  $('#pageTitle').hidden=n!=='budget';$('#hdTitle').hidden=!(n==='brain'||n==='shared'||n==='loans');$('#hdTitle').textContent=n==='shared'?'Shared expense':(n==='loans'?'I owe who':'Brainstorm');$('#mrow').hidden=n==='brain'||n==='shared'||n==='loans';sortedNow=new Set();showAllPlaces=false;bsub='';window.scrollTo(0,0);renderSide();render();
+}
+function renderSide(){
+  const d=$('#side');if(!d)return;
+  document.body.dataset.pg=page;
+  d.innerHTML='<div class="drh">'+LOGO+'</div>'+[['home','Money Out'],['shared','Shared expense'],['loans','I owe who'],['brain','Brainstorm']].map(a=>'<button type="button" class="drb'+(page===a[0]?' on':'')+'" data-p="'+a[0]+'">'+a[1]+'</button>').join('');
+}
+function renderAside(list){
+  const el=$('#aside');if(!el)return;
+  if(page!=='home'||!list||!list.length){el.innerHTML='';return;}
+  const out=list.reduce((t,e)=>t+tot(e),0),yours=list.reduce((t,e)=>t+mine(e),0),fees=list.reduce((t,e)=>t+(e.fee||0),0);
+  const not=Math.round((out-yours)*100)/100;
+  const top=groupSum(list,e=>e.place||'Other',e=>e.place||'Other').slice(0,6);
+  const row=(l,v)=>'<div class="ar"><span>'+l+'</span><span>'+esc(fmt(v))+'</span></div>';
+  el.innerHTML='<div class="at">This month</div>'+(veil?'<div class="muted">Total hidden. Tap the total to show it.</div>':row('Money out',out)+row('Yours',yours)+(not>0.004?row('Not yours',not):'')+(fees>0?row('Transaction costs',fees):'')
+    +(top.length?'<div class="asp"><div class="at">Where it went</div>'+bars(top,Math.max(1,yours))+'</div>':''));
 }
 function openDrawer(){
   const d=document.createElement('div');d.className='dr';
@@ -1273,6 +1326,7 @@ $('#budgetBody').addEventListener('click',e=>{
   else if(a.dataset.act==='sort'){bsub='sort';window.scrollTo(0,0);render();}else if(a.dataset.act==='bud'){bsub='bud';window.scrollTo(0,0);render();}else if(a.dataset.act==='back'){bsub='';window.scrollTo(0,0);render();}
 });
 $('#navBtn').onclick=openDrawer;
+$('#side').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)showPage(b.dataset.p);});
 function dueItems(){
   const now=new Date(),out=[];
   for(const r of recurring){
@@ -3136,7 +3190,7 @@ document.addEventListener('visibilitychange',()=>{
 
 (function init(){
   if(getPinRec())lockApp();
-  render();
+  renderSide();render();
   let seen=false;try{seen=!!localStorage.getItem(WKEY);}catch(e){}
   if(!seen)showWelcome(true);
   const p=new URLSearchParams(location.search);
