@@ -566,8 +566,11 @@ header>*{grid-row:1}
 body.guest #navBtn,body.guest #menuBtn,body.guest #mrow{display:none!important}
 body.guest #ghBtn{pointer-events:none}
 @media (min-width:900px) and (min-height:560px){
-  :root{--fs:1.2}
-  body{padding-left:250px}
+  :root{--fs:1.12}
+  .wrap,#side,.sheet,.welbox{zoom:1.12;--fs:1}
+  .wrap>header{margin-bottom:22px}
+  #sharedBody.splist>.btn[data-sh=new],#loansBody>.btn[data-ln=new]{display:block;width:min(100%,380px);margin-left:auto;margin-right:auto}
+  body{padding-left:280px}
   #side{display:flex;flex-direction:column;gap:2px;position:fixed;left:0;top:0;bottom:0;width:250px;background:var(--bg);border-right:1px solid var(--edge);padding:22px 12px;z-index:15;overflow:auto}
   #side .drh{margin:0 8px 18px}
   #navBtn{display:none}
@@ -581,10 +584,10 @@ body.guest #ghBtn{pointer-events:none}
   #sharedBody.splist>.btn,#sharedBody.splist>.shnote,#sharedBody.splist>.empty{grid-column:1/-1}
   #sharedBody.splist>.spc{margin:0}
   #sharedBody.inspace{max-width:880px;margin:0 auto}
-  .fab{right:32px;bottom:28px}
-  .toast{left:calc(50% + 125px)}
+  .fab{right:auto;left:calc(280px + (100vw - 280px)/2);transform:translateX(-50%);bottom:28px}
+  .toast{left:calc(50% + 140px)}
   .ov{align-items:center;padding:24px}
-  .sheet{max-width:600px;max-height:88vh;border-radius:16px;border:1px solid var(--edge);padding-bottom:20px}
+  .sheet{max-width:600px;max-height:calc(88vh/1.12);border-radius:16px;border:1px solid var(--edge);padding-bottom:20px}
   .ov:has(.sheet.nfull){padding:0}
   .sheet.nfull{max-width:none;width:100%;height:100%;max-height:100%;border-radius:0}
   .welbox{max-width:600px}
@@ -594,7 +597,7 @@ body.guest #ghBtn{pointer-events:none}
   button{cursor:pointer}
   .drb:hover:not(.on),.xt:hover,.nc:hover,.spc:hover{background:var(--accent-soft)}
 }
-@media (min-width:1320px) and (min-height:560px){
+@media (min-width:1360px) and (min-height:560px){
   body[data-pg="home"] .wrap{max-width:1380px;display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:32px;align-items:start}
   body[data-pg="home"] .wrap>header,body[data-pg="home"] .wrap>.monthnav{grid-column:1/-1}
   body[data-pg="home"] .wrap>main#pg-home{grid-column:1;grid-row:3}
@@ -1564,7 +1567,7 @@ function shClick(e){
 function chipsOf(list,sel,id,multi){return '<div class="chips" id="'+id+'">'+list.map(m=>'<button type="button" class="chip'+((multi?sel.has(m.id):m.id===sel)?' on':'')+'" data-m="'+esc(m.id)+'">'+esc(m.name)+'</button>').join('')+'</div>';}
 function openItemForm(sp,it,kind){
   const iid=it?it.id:sid();
-  const T={in:sp.side==='recv'?'Money in':'Money sent',spend:'Add spending',back:sp.side==='recv'?'Paid back':'Got back',give:'Add contribution',paid:'Add a cost',pay:sp.type==='regular'?'Payment received':'Paid back'}[kind];
+  const T={in:sp.side==='recv'?'Money in':'Money sent',spend:'Add spending',back:sp.side==='recv'?'Paid back':'Got back',give:'Add contribution',paid:'Add a cost',pay:sp.type==='regular'?(spIsJoiner(sp)?'Add my payment':'Payment received'):'Paid back'}[kind];
   const WL={in:'What is it for',spend:'What for',back:'Note',give:'Note',paid:'What for',pay:'Note'}[kind];
   const all=sp.members,nonMe=all.filter(m=>m.id!=='me'),mids=all.map(m=>m.id);
   let who=it?it.mid:(kind==='spend'?(sp.who==='one'&&sp.adder?sp.adder:(sp.type==='money'&&sp.side==='sent'?otherId(sp):'me')):(kind==='pay'?(spIsJoiner(sp)?'me':(nonMe[0]||all[0]).id):'me'));
@@ -1572,9 +1575,9 @@ function openItemForm(sp,it,kind){
   const d0=new Date(it?it.ts:Date.now()),dv=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0');
   const pickList=sp.type==='regular'?nonMe:all;
   const s=openSheet('<h2>'+(it?'Edit':T)+'</h2><label for="sf-a">Amount (KES)</label><input id="sf-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(it?esc(String(it.amount)):'')+'">'
-    +(kind==='give'?'<label for="sf-n">Name</label><input id="sf-n" maxlength="30" autocomplete="off" placeholder="Amina" value="'+esc(it?nmOf(sp,it.mid):'')+'">'+(nonMe.length?'<div class="chips" id="sf-q">'+all.map(m=>'<button type="button" class="chip" data-n="'+esc(m.name)+'">'+esc(m.name)+'</button>').join('')+'</div>':''):'')
+    +(kind==='give'?'<label for="sf-n">Name</label><input id="sf-n" maxlength="30" autocomplete="off" placeholder="Rhoda" value="'+esc(it?nmOf(sp,it.mid):'')+'">'+(nonMe.length?'<div class="chips" id="sf-q">'+all.map(m=>'<button type="button" class="chip" data-n="'+esc(m.name)+'">'+esc(m.name)+'</button>').join('')+'</div>':''):'')
     +'<label for="sf-w">'+WL+'</label><input id="sf-w" maxlength="120" autocomplete="off" placeholder="'+(kind==='in'?'School fees':(kind==='paid'?'Venue':''))+'" value="'+esc(it?it.what:'')+'">'
-    +((kind==='spend'||kind==='paid'||kind==='pay')?'<label>'+(kind==='spend'?'Spent by':'Paid by')+'</label>'+chipsOf(pickList,who,'sf-m'):'')
+    +((kind==='spend'||kind==='paid'||(kind==='pay'&&!(sp.type==='regular'&&spIsJoiner(sp))))?'<label>'+(kind==='spend'?'Spent by':'Paid by')+'</label>'+chipsOf(pickList,who,'sf-m'):'')
     +((kind==='pay'&&sp.type==='cost')?'<label>Paid to</label>'+chipsOf(all,to,'sf-t'):'')
     +(kind==='paid'?'<label>Split between</label>'+chipsOf(all,wth,'sf-sp',true)+'<div class="muted">Tap to include or leave someone out.</div>':'')
     +'<label for="sf-d">Date</label>'+pkField('sf-d','date',dv)+'<div id="sf-pf"></div><div class="ferr" id="sf-e" hidden></div>'
@@ -2078,8 +2081,8 @@ function lnYesNoHtml(d,ex){
   const chip=(on,v,t)=>'<button type="button" class="chip'+(on?' on':'')+'" data-v="'+v+'">'+t+'</button>';
   return '<label>Paid with a loan?</label><div class="chips" id="f-ln"><button type="button" class="chip'+(!yes?' on':'')+'" data-y="0">No</button><button type="button" class="chip'+(yes?' on':'')+'" data-y="1">Yes</button></div>'
    +'<div id="f-lnb"'+(yes?'':' hidden')+'>'
-   +'<label for="fl-who">Who lent it?</label><input id="fl-who" maxlength="40" autocomplete="off" placeholder="Aunty Wangari" value="'+esc(l?l.who:'')+'">'
-   +'<label for="fl-why">Why did you borrow?</label><input id="fl-why" maxlength="120" autocomplete="off" placeholder="Guka’s birthday present" value="'+esc(l?l.why:'')+'">'
+   +'<label for="fl-who">Who lent it?</label><input id="fl-who" maxlength="40" autocomplete="off" placeholder="Marcus" value="'+esc(l?l.who:'')+'">'
+   +'<label for="fl-why">Why did you borrow?</label><input id="fl-why" maxlength="120" autocomplete="off" placeholder="Birthday present" value="'+esc(l?l.why:'')+'">'
    +'<label>Is there interest?</label><div class="chips" id="fl-int">'+chip(!ui,'no','No interest')+chip(ui,'yes','Yes')+'</div>'
    +'<div id="fl-ib"'+(ui?'':' hidden')+'><label for="fl-r">Percentage</label><input id="fl-r" inputmode="decimal" autocomplete="off" placeholder="10" value="'+(l&&l.rate>0?esc(String(l.rate)):'')+'"><label>Charged</label><div class="chips" id="fl-md">'+chip(md==='once','once','Once')+chip(md==='month','month','Every month')+chip(md==='year','year','Every year')+'</div></div>'
    +'<label for="fl-due">Pay back by (optional)</label>'+pkField('fl-due','date',l?l.due:'')+'<button type="button" class="link" id="fl-nodue">No pay-back date</button>'
@@ -2516,7 +2519,7 @@ const fileSafe=s=>String(s).replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,60)
 function openDoc(o){
   let iss=getIss()||(o.sp&&nmOf(o.sp,'me')!=='You'?nmOf(o.sp,'me'):''),pid='all';
   const s=openSheet('<h2>'+esc(o.head)+'</h2>'+(o.people?'<label>Show</label><div class="chips" id="st-who"><button type="button" class="chip on" data-p="all">Whole space</button>'+o.people.map(x=>'<button type="button" class="chip" data-p="'+esc(x.id)+'">'+esc(x.name)+'</button>').join('')+'</div>':'')
-    +'<label for="st-iss">Your name on it</label><input id="st-iss" maxlength="30" autocomplete="off" placeholder="For example Malika" value="'+esc(iss)+'"><div class="muted">So it reads “owes Malika” and not “owes me”.</div>'
+    +'<label for="st-iss">Your name on it</label><input id="st-iss" maxlength="30" autocomplete="off" placeholder="For example Marcus" value="'+esc(iss)+'"><div class="muted">So it reads “owes Marcus” and not “owes me”.</div>'
     +'<div class="stm" id="st-pv"></div><button type="button" class="btn pri" id="st-wa">Share on WhatsApp</button><div class="row2"><button type="button" class="btn" id="st-img">Image</button><button type="button" class="btn" id="st-pdf">PDF</button></div><button type="button" class="btn" id="st-x">Close</button>');
   s.classList.add('stsheet');
   const model=()=>o.model(pid,iss),upd=()=>{s.querySelector('#st-pv').innerHTML=mHtml(model());};
@@ -2649,11 +2652,11 @@ function openLoanForm(l,sideIn){
   const names=[...new Set(loans.map(x=>x.who))].slice(0,6),chip=(on,v,t)=>'<button type="button" class="chip'+(on?' on':'')+'" data-v="'+esc(v)+'">'+esc(t)+'</button>';
   const s=openSheet('<h2>'+(l?'Edit loan':'New loan')+'</h2>'
    +'<label>This loan is</label><div class="chips" id="ln-side">'+chip(side==='borrowed','borrowed','I borrowed')+chip(side==='lent','lent','I lent')+'</div>'
-   +'<label for="ln-who" id="ln-wl"></label><input id="ln-who" maxlength="40" autocomplete="off" placeholder="Aunty Wangari" value="'+esc(l?l.who:'')+'">'
+   +'<label for="ln-who" id="ln-wl"></label><input id="ln-who" maxlength="40" autocomplete="off" placeholder="Marcus" value="'+esc(l?l.who:'')+'">'
    +(names.length?'<div class="chips" id="ln-nm" style="margin-top:8px">'+names.map(n=>chip(false,n,n)).join('')+'</div>':'')
    +'<label for="ln-a">Amount (KES)</label><input id="ln-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(l?esc(String(l.amount)):'')+'">'
-   +'<label for="ln-why">Why</label><input id="ln-why" maxlength="120" autocomplete="off" placeholder="Guka’s birthday present" value="'+esc(l?l.why:'')+'">'
-   +'<label for="ln-wh">Where it went (optional)</label><input id="ln-wh" maxlength="80" autocomplete="off" placeholder="Tajiri Arts" value="'+esc(l?l.where:'')+'">'
+   +'<label for="ln-why">Why</label><input id="ln-why" maxlength="120" autocomplete="off" placeholder="Birthday present" value="'+esc(l?l.why:'')+'">'
+   +'<label for="ln-wh">Where it went (optional)</label><input id="ln-wh" maxlength="80" autocomplete="off" placeholder="Hardware shop" value="'+esc(l?l.where:'')+'">'
    +'<label>How it was sent</label><div class="chips" id="ln-med">'+MEDIA.map(m=>chip(m===med,m,m)).join('')+'</div>'
    +'<label for="ln-d">Date</label>'+pkField('ln-d','date',ymd(l?l.ts:Date.now()))
    +'<label for="ln-due">Pay back by (optional)</label>'+pkField('ln-due','date',l?l.due:'')+'<button type="button" class="link" id="ln-nodue">No pay-back date</button>'
