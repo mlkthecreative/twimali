@@ -3167,10 +3167,91 @@ async function backup(withPhotos){
   }catch(err){toast('Couldn’t make the backup.');}
   unbusy();
 }
+const PAYK='wiw.pay.v1';
+let payS=null;try{payS=JSON.parse(localStorage.getItem(PAYK)||'null');}catch(e){payS=null;}
+if(!payS||typeof payS!=='object')payS={};
+function paySave(){try{localStorage.setItem(PAYK,JSON.stringify(payS));}catch(e){}}
+let payTok=0;
+async function payCall(b){
+  const t=await sbToken();
+  const r=await fetch(SB.url+'/functions/v1/paystack',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(b)});
+  let j={};try{j=await r.json();}catch(e){}
+  if(!r.ok){const e=new Error(j.error||('http_'+r.status));e.msg=j.message||'';throw e;}
+  return j;
+}
+function payErrText(e){
+  const m=String(e&&e.message||'');
+  if(/bad_phone/.test(m))return 'Enter a Safaricom number such as 0712 345 678.';
+  if(/bad_email/.test(m))return 'Enter your email so Paystack can send a receipt.';
+  if(/too_many/.test(m))return 'Too many tries. Wait ten minutes and try again.';
+  if(/declined/.test(m))return 'Paystack couldn’t start the payment.'+(e.msg?' '+e.msg:'');
+  if(/not_set_up|http_404|http_503/.test(m)&&!spOffline(e))return 'Payments aren’t available right now. If this keeps happening, the Paystack function may still need setting up in Supabase.';
+  return spErrText(e);
+}
+function payAddEntry(ref,amount){
+  if(payS.done===ref)return;
+  const id='pay_'+ref;
+  if(!entries.some(x=>x.id===id)){
+    entries.push({id,amount:Math.round(Number(amount)||0)/100,fee:0,place:'Twimali test payment',medium:'M-Pesa',imp:'',ts:Date.now(),reason:'Paid through Paystack to try the app',code:ref,source:'paystack'});
+    if(!persist())return;
+  }
+  payS.done=ref;payS.ref='';paySave();render();
+}
+function openPayments(){
+  const last=payS.done;
+  const s=openSheet('<h2>Payments</h2><div class="card"><b>Try a payment</b><div class="muted" style="margin-top:4px">A real KES 10 by M-PESA, to check that paying works. It shows in Money Out.</div>'+(last?'<div class="muted" style="margin-top:8px;color:var(--accent-ink)">Last test confirmed. Reference '+esc(last)+'.</div>':'')+'</div>'
+   +(payS.ref?'<button class="btn" id="pk-w">Check my waiting payment</button>':'')
+   +'<button class="btn pri" id="pk-b">Pay KES 10</button><div class="muted" style="margin-top:10px">The yearly plan comes later. Paying uses the internet.</div><button class="btn" id="pk-c">Close</button>');
+  s.querySelector('#pk-c').onclick=closeSheet;
+  s.querySelector('#pk-b').onclick=tryPayForm;
+  const w=s.querySelector('#pk-w');if(w)w.onclick=()=>payWait(payS.ref);
+}
+function tryPayForm(){
+  const s=openSheet('<h2>Pay with M-PESA</h2><div style="font-size:30px;font-weight:700;margin:2px 0 12px">KES 10</div><label for="pk-p">M-PESA number</label><input id="pk-p" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" value="'+esc(payS.phone||'')+'"><label for="pk-e">Email for your receipt</label><input id="pk-e" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(payS.email||'')+'"><div class="ferr" id="pk-er" hidden></div><button class="btn pri" id="pk-s">Send M-PESA prompt</button><button class="btn" id="pk-x">Cancel</button>');
+  const er=s.querySelector('#pk-er'),show=m=>{er.textContent=m;er.hidden=!m;};
+  s.querySelector('#pk-x').onclick=closeSheet;
+  const go=s.querySelector('#pk-s');
+  go.onclick=async()=>{
+    const ph=s.querySelector('#pk-p').value.trim(),em=s.querySelector('#pk-e').value.trim();
+    const d=ph.replace(/[^0-9]/g,'');
+    if(!/^(0|254)?[17][0-9]{8}$/.test(d)){show('Enter a Safaricom number such as 0712 345 678.');return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){show('Enter your email so Paystack can send a receipt.');return;}
+    show('');go.textContent='Sending…';go.disabled=true;
+    try{
+      const r=await payCall({action:'start',purpose:'test10',phone:ph,email:em});
+      payS.phone=ph;payS.email=em;payS.ref=r.ref;paySave();payWait(r.ref);
+    }catch(e){go.disabled=false;go.textContent='Send M-PESA prompt';show(payErrText(e));}
+  };
+}
+function payWait(ref){
+  const my=++payTok;
+  const s=openSheet('<h2>Check your phone</h2><div class="muted" id="pw-t" style="margin:4px 0 14px">Enter your M-PESA PIN to pay KES 10.</div><div class="muted" id="pw-s">Waiting for confirmation…</div><div style="height:4px;background:var(--accent-soft);border-radius:2px;margin:12px 0"><div id="pw-bar" style="width:5%;height:4px;background:var(--accent);border-radius:2px;transition:width 1s linear"></div></div><div class="muted">You can close this. Tap Payments later to check.</div><div id="pw-b"></div><button class="btn" id="pw-x">Close</button>');
+  s.querySelector('#pw-x').onclick=()=>{payTok++;closeSheet();};
+  const live=()=>my===payTok&&document.body.contains(s);
+  const fail=(msg,again)=>{if(!live())return;s.querySelector('#pw-s').textContent=msg;s.querySelector('#pw-bar').style.width='0%';s.querySelector('#pw-b').innerHTML=again?'<button class="btn pri" id="pw-r">'+again+'</button>':'';const r=s.querySelector('#pw-r');if(r)r.onclick=again==='Try again'?()=>{payS.ref='';paySave();tryPayForm();}:()=>payWait(ref);};
+  (async()=>{
+    for(let i=0;i<40;i++){
+      if(!live())return;
+      s.querySelector('#pw-bar').style.width=Math.min(95,5+i*2.4)+'%';
+      let r=null;
+      try{r=await payCall({action:'check',ref});}catch(e){if(i>2&&!spOffline(e)){fail(payErrText(e),'Check again');return;}}
+      if(!live())return;
+      if(r&&r.status==='paid'){payAddEntry(ref,r.amount);payDone(ref,r.amount);return;}
+      if(r&&(r.status==='failed'||r.status==='none')){payS.ref='';paySave();fail('The payment didn’t go through. Nothing was taken.','Try again');return;}
+      await new Promise(f=>setTimeout(f,3000));
+    }
+    fail('Still waiting. If you entered your PIN, check again in a moment.','Check again');
+  })();
+}
+function payDone(ref,amount){
+  const s=openSheet('<h2>Payment confirmed</h2><div class="muted">KES '+esc(String(Math.round(Number(amount)||0)/100))+' · M-PESA · reference '+esc(ref)+'</div><div class="card" style="margin-top:12px"><b>Twimali test payment</b><div class="muted">Added to Money Out.</div></div><button class="btn pri" id="pd-x">Done</button>');
+  s.querySelector('#pd-x').onclick=closeSheet;
+}
 function openMenu(){
   const s=openSheet('<h2>More</h2><div class="menu">'
    +'<button class="btn" id="m-calc">Calculator</button>'
    +'<button class="btn" id="m-pin">PIN lock</button>'
+   +'<button class="btn" id="m-pay">Payments</button>'
    +'<button class="btn" id="m-csv">Export as spreadsheet (CSV)</button>'
    +'<button class="btn" id="m-bak">Back up entries and photos</button>'
    +'<button class="btn" id="m-bak2">Back up entries only (small file)</button>'
@@ -3180,6 +3261,7 @@ function openMenu(){
    +'<button class="btn" id="cx">Close</button></div>');
   s.querySelector('#cx').onclick=closeSheet;
   s.querySelector('#m-pin').onclick=openPinMenu;
+  s.querySelector('#m-pay').onclick=openPayments;
   s.querySelector('#m-wel').onclick=()=>{closeSheet();showWelcome(false);};
   s.querySelector('#m-csv').onclick=()=>{
     const rows=[['Date','Time','Amount','Transaction cost','Total','Your share','Who bears it','Shared with or covered by','Place','Medium','Importance','Regular or irregular','Reason','Reference']];
