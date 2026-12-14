@@ -555,6 +555,14 @@ header>*{grid-row:1}
 .kuse{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .kuse .btn{margin:0}
 
+.cfs{font-size:calc(12px*var(--fs,1));font-weight:600;margin-top:3px}
+.cf-c{color:var(--accent)}.cf-p{color:#b7791f}.cf-x{color:var(--danger)}
+.tcf{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--card)}
+.tcft{font-weight:700;margin-bottom:6px}
+.tcr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.tcr:first-of-type{border-top:0}
+.tcl{flex:1;min-width:0}.tcl .s{color:var(--muted);font-size:calc(13px*var(--fs,1))}
+.tcb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.tcb .btn{margin:0;padding:8px 12px;width:auto}
 .onl{border-bottom:1px solid var(--line);padding:12px 0}
 .onh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
 .onb{display:flex;gap:8px}
@@ -1409,7 +1417,7 @@ const TY=[
  {k:'regular',t:'Regular contributions',d:'Everyone pays in every month, like a family plan. See who is behind.'}];
 function cleanOn(o){
   const b={};if(o.b&&typeof o.b==='object')Object.keys(o.b).slice(0,6000).forEach(k=>{if(typeof o.b[k]==='string')b[k]=o.b[k];});
-  return {owner:o.owner!==false,cid:String(o.cid||'o').slice(0,40),code:typeof o.code==='string'?o.code.slice(0,40):'',people:(Array.isArray(o.people)?o.people:[]).slice(0,60).map(p=>({id:String(p.id||'').slice(0,40),owner:!!p.owner})),mine:(Array.isArray(o.mine)?o.mine:[]).slice(0,6000).map(String),b,mh:typeof o.mh==='string'?o.mh:'',tot:Number(o.tot)>0?Number(o.tot):0,net:Number.isFinite(Number(o.net))?Number(o.net):0,err:['access','gone'].includes(o.err)?o.err:'',last:Number(o.last)||0};
+  return {owner:o.owner!==false,cid:String(o.cid||'o').slice(0,40),code:typeof o.code==='string'?o.code.slice(0,40):'',people:(Array.isArray(o.people)?o.people:[]).slice(0,60).map(p=>({id:String(p.id||'').slice(0,40),owner:!!p.owner})),mine:(Array.isArray(o.mine)?o.mine:[]).slice(0,6000).map(String),b,mh:typeof o.mh==='string'?o.mh:'',mn:typeof o.mn==='string'?o.mn.slice(0,30):'',tot:Number(o.tot)>0?Number(o.tot):0,net:Number.isFinite(Number(o.net))?Number(o.net):0,err:['access','gone'].includes(o.err)?o.err:'',last:Number(o.last)||0};
 }
 function normSpace(x){
   if(!x||typeof x!=='object'||!x.id)return null;
@@ -1419,7 +1427,7 @@ function normSpace(x){
   const ms=(Array.isArray(x.members)?x.members:[]).filter(m=>m&&m.id).slice(0,40).map(m=>({id:String(m.id),name:String(m.name||'').trim().slice(0,30)||'Person'}));
   if(!ms.some(m=>m.id==='me'))ms.unshift({id:'me',name:'You'});
   const has=id=>ms.some(m=>m.id===id);
-  const items=(Array.isArray(x.items)?x.items:[]).filter(i=>i&&i.id&&Number(i.amount)>0).slice(0,5000).map(i=>({id:String(i.id),kind:KINDS.includes(i.kind)?i.kind:'spend',mid:has(i.mid)?i.mid:'me',to:has(i.to)?i.to:null,wth:Array.isArray(i.wth)?i.wth.filter(has):null,amount:r2(Number(i.amount)),what:String(i.what||'').slice(0,120),ts:Number(i.ts)||Date.now(),...(i.pf?{pf:true}:{}),...(i.msg?{msg:String(i.msg).slice(0,600)}:{})}));
+  const items=(Array.isArray(x.items)?x.items:[]).filter(i=>i&&i.id&&Number(i.amount)>0).slice(0,5000).map(i=>({id:String(i.id),kind:KINDS.includes(i.kind)?i.kind:'spend',mid:has(i.mid)?i.mid:'me',to:has(i.to)?i.to:null,wth:Array.isArray(i.wth)?i.wth.filter(has):null,amount:r2(Number(i.amount)),what:String(i.what||'').slice(0,120),ts:Number(i.ts)||Date.now(),...(i.pf?{pf:true}:{}),...(i.msg?{msg:String(i.msg).slice(0,600)}:{}),...(i.cf&&['p','c','x'].includes(i.cf.s)?{cf:{s:i.cf.s,by:String(i.cf.by||'').slice(0,30),ts:Number(i.cf.ts)||0}}:{})}));
   const alloc={};if(x.alloc&&typeof x.alloc==='object')ms.forEach(m=>{const v=Number(x.alloc[m.id]);if(v>0)alloc[m.id]=r2(v);});
   const t0=Number(x.ts)||Date.now();
   return {id:String(x.id),name:String(x.name||'Untitled').trim().slice(0,60)||'Untitled',type,side,who:['all','me','one'].includes(x.who)?x.who:'all',adder:has(x.adder)?x.adder:null,members:ms,items,alloc,goal:Number(x.goal)>0?r2(Number(x.goal)):0,each:Number(x.each)>0?r2(Number(x.each)):0,bill:Number(x.bill)>0?r2(Number(x.bill)):0,start:/^\d{4}-\d{2}$/.test(x.start)?x.start:ymKey(new Date(t0)),ts:t0,...(x.on&&typeof x.on==='object'?{on:cleanOn(x.on)}:{})};
@@ -1428,6 +1436,7 @@ try{const a=JSON.parse(localStorage.getItem(SKEY)||'[]');if(Array.isArray(a))spa
 function persistSpaces(noQ){let ok=true;try{localStorage.setItem(SKEY,JSON.stringify(spaces));}catch(e){toast('Couldn’t save your spaces.');ok=false;}syncShared();if(!noQ&&spaces.some(x=>x.on))spQueue();return ok;}
 const nmOf=(sp,id)=>(sp.members.find(m=>m.id===id)||{name:'?'}).name;
 const otherId=sp=>(sp.members.find(m=>m.id!=='me')||{id:'me'}).id;
+const cfOf=i=>(i.cf&&i.cf.s)||'c';
 function spCalc(sp){
   const r={by:{},inn:0,spent:0,back:0,give:0,paid:0};
   sp.members.forEach(m=>{r.by[m.id]=0;});
@@ -1457,10 +1466,10 @@ function spCalc(sp){
   if(sp.type==='regular'){
     const months=Math.max(0,monDiff(sp.start,ymKey(new Date()))+1);r.months=months;
     r.rows=sp.members.filter(m=>m.id!==spOrg(sp)).map(m=>{
-      const paid=r2(sp.items.filter(i=>i.kind==='pay'&&i.mid===m.id).reduce((a,i)=>a+i.amount,0)),due=r2(sp.each*months),arrears=r2(due-paid);
+      const paid=r2(sp.items.filter(i=>i.kind==='pay'&&i.mid===m.id&&cfOf(i)==='c').reduce((a,i)=>a+i.amount,0)),pend=r2(sp.items.filter(i=>i.kind==='pay'&&i.mid===m.id&&cfOf(i)==='p').reduce((a,i)=>a+i.amount,0)),due=r2(sp.each*months),arrears=r2(due-paid);
       const idx=sp.each>0?Math.floor((paid+0.004)/sp.each):0;
-      return {id:m.id,name:m.name,paid,due,arrears,since:arrears>0.004?monLab(monAdd(sp.start,idx)):''};});
-    r.owed=r2(r.rows.reduce((a,x)=>a+Math.max(0,x.arrears),0));
+      return {id:m.id,name:m.name,paid,pend,due,arrears,since:arrears>0.004?monLab(monAdd(sp.start,idx)):''};});
+    r.owed=r2(r.rows.reduce((a,x)=>a+Math.max(0,x.arrears),0));r.toConf=sp.items.filter(i=>i.kind==='pay'&&cfOf(i)==='p').length;
   }
   return r;
 }
@@ -1483,8 +1492,8 @@ function spSummary(sp,c){
   if(sp.type==='pool')return {bar:c.total>0?Math.max(0,Math.min(100,c.left/c.total*100)):null,text:'Left KES '+money(c.left)+' of '+money(c.total)};
   if(sp.type==='fund')return {bar:sp.goal>0?Math.min(100,c.give/sp.goal*100):null,text:'Raised KES '+money(c.give)+' of '+money(sp.goal)};
   if(sp.type==='cost')return {bar:null,text:(!sp.items.length&&!spIsJoiner(sp))?'No costs yet':(c.me>0.004?'You are owed KES '+money(c.me):(c.me<-0.004?'You owe KES '+money(-c.me):'All square'))};
-  if(spIsJoiner(sp)){const my=c.rows.find(x=>x.id==='me'),a=my?Math.max(0,my.arrears):0;return {bar:null,text:a>0.004?'You owe KES '+money(a):'All paid up'};}
-  return {bar:null,text:c.owed>0.004?'Owed to you KES '+money(c.owed):'All paid up'};
+  if(spIsJoiner(sp)){const my=c.rows.find(x=>x.id==='me'),a=my?Math.max(0,my.arrears):0;return {bar:null,text:(a>0.004?'You owe KES '+money(a):'All paid up')+(my&&my.pend>0.004?' · KES '+money(my.pend)+' waiting':'')};}
+  return {bar:null,text:(c.owed>0.004?'Owed to you KES '+money(c.owed):'All paid up')+(c.toConf?' · '+c.toConf+' to confirm':'')};
 }
 function renderSpaceList(el){
   let h='';
@@ -1498,15 +1507,15 @@ function renderSpaceList(el){
 }
 function rowOf(sp,i,withDate){
   const d=new Date(i.ts),time=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),dt=withDate?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · '+time:time;
-  const who=nmOf(sp,i.mid),oth=nmOf(sp,otherId(sp));let t,s,a=money(i.amount),cls='';
+  const who=nmOf(sp,i.mid),oth=nmOf(sp,otherId(sp));let t,s,a=money(i.amount),cls='',cfx='';
   if(i.kind==='in'){t=(sp.side==='recv'?'From ':'To ')+oth;s=(i.what?i.what+' · ':'')+dt;a='+'+a;cls=' in';}
   else if(i.kind==='spend'){t=i.what||'Spending';s=who+' · '+dt;}
   else if(i.kind==='back'){t=sp.side==='recv'?'Paid back':'Got back';s=(i.what?i.what+' · ':'')+dt;}
   else if(i.kind==='give'){t=who;s=(i.what||'Contribution')+' · '+dt;}
   else if(i.kind==='paid'){const n=(i.wth&&i.wth.length)||sp.members.length;t=i.what||'Cost';s='Paid by '+who+' · split '+n+' · '+dt;}
-  else if(sp.type==='regular'){t=who;s='Payment'+(i.what?' · '+i.what:'')+' · '+dt;a='+'+a;cls=' in';}
+  else if(sp.type==='regular'){t=who;s='Payment'+(i.what?' · '+i.what:'')+' · '+dt;a='+'+a;cls=' in';if(i.cf){const q=i.cf.s;cfx='<div class="cfs cf-'+q+'">'+esc(q==='c'?'Confirmed by '+(i.cf.by||nmOf(sp,'o')):(q==='p'?(spIsJoiner(sp)?'Waiting for '+nmOf(sp,'o')+' to confirm':'Waiting for you to confirm'):'Not received'))+'</div>';}}
   else{t='Paid back';s=who+' → '+nmOf(sp,i.to||'me')+(i.what?' · '+i.what:'')+' · '+dt;}
-  return '<button type="button" class="srow" data-it="'+esc(i.id)+'"><span><div class="p">'+esc(t)+'</div><div class="s">'+esc(s+(pfHas(i)?' · Proof':''))+'</div></span><span class="a'+cls+'">'+esc(a)+'</span></button>';
+  return '<button type="button" class="srow" data-it="'+esc(i.id)+'"><span><div class="p">'+esc(t)+'</div><div class="s">'+esc(s+(pfHas(i)?' · Proof':''))+'</div>'+cfx+'</span><span class="a'+cls+'">'+esc(a)+'</span></button>';
 }
 function sect(left,right,rows){return '<div class="blk"><div class="day"><span>'+esc(left)+'</span><span>'+(right?esc(right):'')+'</span></div>'+rows+'</div>';}
 function dayBlocks(sp,kinds){
@@ -1542,7 +1551,9 @@ function renderSpace(el,sp){
     h+='<div class="shbtns">'+addBtn('paid','Add a cost',1)+addBtn('pay','Paid back')+'</div>'+dayBlocks(sp,['paid','pay']);
   }else{
     const jr=spIsJoiner(sp),myr=c.rows.find(x=>x.id==='me'),mya=myr?Math.max(0,myr.arrears):0;
-    h+='<div class="shhero"><div class="shl">'+(jr?'You owe':'Owed to you')+'</div><div class="shbig'+((jr?mya:c.owed)>0.004?' neg':'')+'">'+esc(fmt(jr?mya:c.owed))+'</div><div class="shs">Each pays '+money(sp.each)+' a month · since '+esc(monLab(sp.start))+(c.months?' · '+c.months+(c.months===1?' month':' months'):'')+'</div></div>';
+    h+='<div class="shhero"><div class="shl">'+(jr?'You owe':'Owed to you')+'</div><div class="shbig'+((jr?mya:c.owed)>0.004?' neg':'')+'">'+esc(fmt(jr?mya:c.owed))+'</div><div class="shs">Each pays '+money(sp.each)+' a month · since '+esc(monLab(sp.start))+(c.months?' · '+c.months+(c.months===1?' month':' months'):'')+'</div>'+(jr&&myr&&myr.pend>0.004?'<div class="shs cf-p">KES '+money(myr.pend)+' waiting for '+esc(nmOf(sp,'o'))+' to confirm</div>':'')+'</div>';
+    if(!jr){const q=sp.items.filter(i=>i.kind==='pay'&&cfOf(i)!=='c').sort((x,y)=>x.ts-y.ts);
+      if(q.length)h+='<div class="tcf"><div class="tcft">To confirm ('+q.length+')</div>'+q.map(i=>'<div class="tcr"><div class="tcl" data-it="'+esc(i.id)+'"><b>'+esc(nmOf(sp,i.mid))+'</b> · KES '+money(i.amount)+'<div class="s">'+esc((i.what?i.what+' · ':'')+stDay(i.ts)+(pfHas(i)?' · Proof':'')+(cfOf(i)==='x'?' · Not received':''))+'</div></div><div class="tcb"><button type="button" class="btn pri" data-cf="c" data-id="'+esc(i.id)+'">Confirm</button>'+(cfOf(i)==='p'?'<button type="button" class="btn" data-cf="x" data-id="'+esc(i.id)+'">Not received</button>':'')+'</div></div>').join('')+'</div>';}
     if(!jr)h+='<div class="shbal">'+c.rows.map(x=>'<div class="shrw"><span><b>'+esc(x.name)+'</b></span><span>'+(x.arrears>0.004?'<span class="neg">owes '+money(x.arrears)+'</span><small> since '+esc(x.since)+'</small>':(x.arrears<-0.004?'ahead by '+money(-x.arrears):'paid up'))+'</span></div>').join('')+'</div>';
     h+='<div class="shbtns">'+addBtn('pay',spIsJoiner(sp)?'Add my payment':'Payment received',1)+'</div>'+dayBlocks(sp,['pay']);
   }
@@ -1551,7 +1562,7 @@ function renderSpace(el,sp){
   el.innerHTML=h;
 }
 function shClick(e){
-  const b=e.target.closest('[data-sh],[data-open],[data-it],[data-add]');if(!b)return;
+  const b=e.target.closest('[data-sh],[data-open],[data-it],[data-add],[data-cf]');if(!b)return;
   const sp=spaces.find(x=>x.id===curSp);
   if(b.dataset.open){curSp=b.dataset.open;renderShared();window.scrollTo(0,0);return;}
   const a=b.dataset.sh;
@@ -1561,8 +1572,9 @@ function shClick(e){
   if(a==='inv')return openOnlineSheet(sp.id);
   if(a==='stm')return openStatement(sp);
   if(a==='set')return openSpaceSettings(sp);
+  if(b.dataset.cf){const it=sp.items.find(x=>x.id===b.dataset.id);if(it&&!spIsJoiner(sp)){it.cf={s:b.dataset.cf,by:spOwnerName(),ts:Date.now()};persistSpaces();renderShared();toast(b.dataset.cf==='c'?'Confirmed':'Marked as not received');}return;}
   if(b.dataset.add)return openItemForm(sp,null,b.dataset.add);
-  if(b.dataset.it){const it=sp.items.find(x=>x.id===b.dataset.it);if(it){if(!spCanEdit(sp,it)){toast('Only the person who added this can change it');return;}openItemForm(sp,it,it.kind);}}
+  if(b.dataset.it){const it=sp.items.find(x=>x.id===b.dataset.it);if(it){if(spIsJoiner(sp)&&sp.type==='regular'&&it.cf&&it.cf.s==='c'){openReceipt(sp,it);return;}if(!spCanEdit(sp,it)){toast('Only the person who added this can change it');return;}openItemForm(sp,it,it.kind);}}
 }
 function chipsOf(list,sel,id,multi){return '<div class="chips" id="'+id+'">'+list.map(m=>'<button type="button" class="chip'+((multi?sel.has(m.id):m.id===sel)?' on':'')+'" data-m="'+esc(m.id)+'">'+esc(m.name)+'</button>').join('')+'</div>';}
 function openItemForm(sp,it,kind){
@@ -1605,9 +1617,14 @@ function openItemForm(sp,it,kind){
     if(kind==='pay'&&sp.type==='cost'&&who===to)return err('Pick two different people');
     const dp=(s.querySelector('#sf-d').value||dv).split('-').map(Number),d=new Date(it?it.ts:Date.now());d.setFullYear(dp[0],dp[1]-1,dp[2]);
     const sb=s.querySelector('#sf-s');if(sb.dataset.b)return;sb.dataset.b='1';const pf=await pfCommit(pfKey(iid),box);
-    const rec={id:iid,pf:pf.pf,msg:pf.msg,kind,mid,to:kind==='pay'?(sp.type==='cost'?to:'me'):null,wth:kind==='paid'?mids.filter(x=>wth.has(x)):null,amount:amt,what:s.querySelector('#sf-w').value.trim().slice(0,120),ts:d.getTime()};
+    const rec={id:iid,pf:pf.pf,msg:pf.msg,kind,mid,to:kind==='pay'?(sp.type==='cost'?to:(spIsJoiner(sp)?'o':'me')):null,wth:kind==='paid'?mids.filter(x=>wth.has(x)):null,amount:amt,what:s.querySelector('#sf-w').value.trim().slice(0,120),ts:d.getTime()};
+    if(kind==='pay'&&sp.type==='regular'){
+      if(spIsJoiner(sp))rec.cf={s:'p',by:'',ts:Date.now()};
+      else if(it&&it.cf)rec.cf=it.cf;
+      else if(sp.on)rec.cf={s:'c',by:spOwnerName(),ts:Date.now()};
+    }
     if(it)sp.items[sp.items.findIndex(x=>x.id===it.id)]=rec;else sp.items.push(rec);
-    persistSpaces();closeSheet();renderShared();toast('Saved');
+    persistSpaces();closeSheet();renderShared();toast(kind==='pay'&&sp.type==='regular'&&spIsJoiner(sp)?'Sent. Waiting for '+nmOf(sp,'o')+' to confirm':'Saved');
   };
   setTimeout(()=>{const a=s.querySelector('#sf-a');if(a&&!it)a.focus();},50);
 }
@@ -1778,7 +1795,7 @@ const spOrg=sp=>spIsJoiner(sp)?'o':'me';
 const spCid=(sp,id)=>id==='me'?(spIsJoiner(sp)?sp.on.cid:'o'):id;
 const spOwnerName=()=>(getIss()||'').trim().slice(0,30)||'Owner';
 function spCanonItem(sp,i){
-  return {id:i.id,kind:i.kind,mid:spCid(sp,i.mid),to:i.to?spCid(sp,i.to):null,wth:i.wth?i.wth.map(x=>spCid(sp,x)):null,amount:i.amount,what:i.what||'',ts:i.ts,msg:i.msg||''};
+  return {id:i.id,kind:i.kind,mid:spCid(sp,i.mid),to:i.to?spCid(sp,i.to):null,wth:i.wth?i.wth.map(x=>spCid(sp,x)):null,amount:i.amount,what:i.what||'',ts:i.ts,msg:i.msg||'',...(i.cf?{cf:i.cf}:{})};
 }
 function spCanonMeta(sp){
   const al={};Object.keys(sp.alloc||{}).forEach(k=>{al[spCid(sp,k)]=sp.alloc[k];});
@@ -1793,8 +1810,9 @@ function spBuild(base,st){
   const al={};Object.keys(m.alloc||{}).forEach(k=>{al[L(k)]=m.alloc[k];});
   let who='all',adder=null;
   if(m.who==='one'){const a=L(String(m.adder||''));if(a==='me')who='me';else{who='one';adder=a;}}
-  const items=(st.items||[]).map(x=>{const c=x.d||{};return {id:c.id,kind:c.kind,mid:L(c.mid),to:c.to?L(c.to):null,wth:Array.isArray(c.wth)?c.wth.map(L):null,amount:c.amount,what:c.what||'',ts:c.ts,...(c.msg?{msg:c.msg}:{})};});
-  const on={owner,cid,code:'',tot:Number(st.tot&&st.tot.give)||0,net:Number(st.net)||0,people:(st.people||[]).map(p=>({id:L(String(p.member_id)),owner:!!p.owner})),mine:(st.items||[]).filter(x=>x.mine).map(x=>x.d.id),b:{},mh:'',err:'',last:Date.now()};
+  const items=(st.items||[]).map(x=>{const c=x.d||{};return {id:c.id,kind:c.kind,mid:L(c.mid),to:c.to?L(c.to):null,wth:Array.isArray(c.wth)?c.wth.map(L):null,amount:c.amount,what:c.what||'',ts:c.ts,...(c.msg?{msg:c.msg}:{}),...(c.cf?{cf:c.cf}:{})};});
+  const selfm=(Array.isArray(m.members)?m.members:[]).find(x=>L(String(x.id))==='me');
+  const on={owner,cid,mn:owner?'':String(selfm&&selfm.name||'').slice(0,30),code:'',tot:Number(st.tot&&st.tot.give)||0,net:Number(st.net)||0,people:(st.people||[]).map(p=>({id:L(String(p.member_id)),owner:!!p.owner})),mine:(st.items||[]).filter(x=>x.mine).map(x=>x.d.id),b:{},mh:'',err:'',last:Date.now()};
   const side=(m.type==='money'&&!owner)?(m.side==='recv'?'sent':'recv'):m.side;
   const sp=normSpace({id:base.id,ts:base.ts||Date.now(),name:m.name,type:m.type,side,who,adder,members,alloc:al,goal:m.goal,each:m.each,bill:m.bill,start:m.start,items,on});
   if(!sp)return null;
@@ -2402,7 +2420,7 @@ function stModel(sp,pid,iss){
     const rows=c.rows.filter(x=>!only||x.id===only),owed=rows.reduce((a,x)=>a+Math.max(0,x.arrears),0);
     B.push({k:'sum',rows:[['Each pays a month','KES '+K(sp.each)],['Counting from',monLab(sp.start)],['Months so far',String(c.months)],[only?'Owed':'Owed in total','KES '+K(owed)]]});
     tbl('Per person',['Person','Due','Paid','Owes'],['l','r','r','r'],rows.map(x=>[N(x.id),K(x.due),K(x.paid),K(Math.max(0,x.arrears))]));
-    tbl('Payments',['Date','Person','Note','Amount'],['l','l','l','r'],asc(byP(sp.items.filter(i=>i.kind==='pay'))).map(i=>[stDay(i.ts),N(i.mid),i.what||'',K(i.amount)]));
+    tbl('Payments',['Date','Person','Note','Amount'],['l','l','l','r'],asc(byP(sp.items.filter(i=>i.kind==='pay'))).map(i=>[stDay(i.ts),N(i.mid),(i.what||'')+(i.cf?((i.what?' · ':'')+(i.cf.s==='c'?'Confirmed by '+(i.cf.by||'manager'):(i.cf.s==='p'?'Not yet confirmed':'Not received'))):''),K(i.amount)]));
     const bad=rows.filter(x=>x.arrears>0.004);
     B.push({k:'key',lines:bad.length?bad.map(x=>stOwes(sp,x.id,'me',x.arrears,iss)+(x.since?' (since '+x.since+')':'')):['All paid up']});
   }
@@ -2413,15 +2431,15 @@ function rcModel(sp,it,iss){
   if(it.kind==='in'){from=recv?N(oth):N('me');to=recv?N('me'):N(oth);}
   else if(it.kind==='back'){from=recv?N('me'):N(oth);to=recv?N(oth):N('me');}
   else if(it.kind==='give'){from=N(it.mid);to=sp.name;}
-  else{from=N(it.mid);to=sp.type==='regular'?N('me'):N(it.to||'me');}
+  else{from=N(it.mid);to=sp.type==='regular'?(spIsJoiner(sp)?N('o'):N('me')):N(it.to||'me');}
   const no='R-'+ymd(it.ts).replace(/-/g,'').slice(2)+'-'+String(it.id).slice(-3).toUpperCase();
   const m={title:sp.name,tag:'Receipt',sub:typeLabel(sp),by:iss,blocks:[]};
   m.blocks.push({k:'big',text:'KES '+money(it.amount)});
-  m.blocks.push({k:'sum',rows:[['From',from],['To',to],['For',it.what||sp.name],['Date',stDate(it.ts)+', '+stTime(it.ts)]].concat(pfRef(it)?[['Reference',pfRef(it)]]:[],[['Receipt no.',no]])});
+  m.blocks.push({k:'sum',rows:[['From',from],['To',to],['For',it.what||sp.name],['Date',stDate(it.ts)+', '+stTime(it.ts)]].concat(it.cf&&sp.type==='regular'?[['Status',it.cf.s==='c'?'Confirmed by '+(it.cf.by||'the manager')+(it.cf.ts?', '+stDate(it.cf.ts):''):(it.cf.s==='p'?'Not yet confirmed':'Not received')]]:[],pfRef(it)?[['Reference',pfRef(it)]]:[],[['Receipt no.',no]])});
   const sub=Object.assign({},sp,{items:sp.items.filter(x=>x.ts<=it.ts)}),c=spCalc(sub);let line='';
   if(sp.type==='money'){const hd=moneyHead(sub,c),youOwe=recv===(c.bal>0);line=hd.amt?(youOwe?stOwes(sp,'me',oth,hd.amt,iss):stOwes(sp,oth,'me',hd.amt,iss)):'All square';}
   else if(sp.type==='fund'){line=c.need>0?'Raised KES '+money(c.give)+' of '+money(sp.goal)+' · still needed KES '+money(c.need):'Goal reached';}
-  else if(sp.type==='regular'){const r=c.rows.find(x=>x.id===it.mid);if(r)line=r.arrears>0.004?stOwes(sp,it.mid,'me',r.arrears,iss)+' after this payment':(r.arrears<-0.004?N(it.mid)+' is ahead by KES '+money(-r.arrears):N(it.mid)+' is paid up');}
+  else if(sp.type==='regular'){const r=c.rows.find(x=>x.id===it.mid);if(r){const me=it.mid==='me'&&!iss;line=r.arrears>0.004?stOwes(sp,it.mid,'me',r.arrears,iss)+' after this payment':(r.arrears<-0.004?(me?'I am':N(it.mid)+' is')+' ahead by KES '+money(-r.arrears):(me?'I am':N(it.mid)+' is')+' paid up');}}
   if(line)m.blocks.push({k:'key',lines:[line]});
   return m;
 }
@@ -2517,7 +2535,7 @@ async function shareFile(blob,name,type){
 }
 const fileSafe=s=>String(s).replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,60)||'Twimali';
 function openDoc(o){
-  let iss=getIss()||(o.sp&&nmOf(o.sp,'me')!=='You'?nmOf(o.sp,'me'):''),pid='all';
+  let iss=(o.sp&&spIsJoiner(o.sp)&&o.sp.on.mn)?o.sp.on.mn:(getIss()||(o.sp&&nmOf(o.sp,'me')!=='You'?nmOf(o.sp,'me'):'')),pid='all';
   const s=openSheet('<h2>'+esc(o.head)+'</h2>'+(o.people?'<label>Show</label><div class="chips" id="st-who"><button type="button" class="chip on" data-p="all">Whole space</button>'+o.people.map(x=>'<button type="button" class="chip" data-p="'+esc(x.id)+'">'+esc(x.name)+'</button>').join('')+'</div>':'')
     +'<label for="st-iss">Your name on it</label><input id="st-iss" maxlength="30" autocomplete="off" placeholder="For example Marcus" value="'+esc(iss)+'"><div class="muted">So it reads “owes Marcus” and not “owes me”.</div>'
     +'<div class="stm" id="st-pv"></div><button type="button" class="btn pri" id="st-wa">Share on WhatsApp</button><div class="row2"><button type="button" class="btn" id="st-img">Image</button><button type="button" class="btn" id="st-pdf">PDF</button></div><button type="button" class="btn" id="st-x">Close</button>');
