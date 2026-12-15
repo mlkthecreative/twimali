@@ -513,7 +513,7 @@ header>*{grid-row:1}
 .stm th{color:#6b6b6b;font-weight:600}
 .stm .r{text-align:right;white-space:nowrap}
 .stm .ky{margin-top:12px;font-weight:700;color:#0f6e56;font-size:calc(15px*var(--fs,1))}
-.stm .ft{margin-top:12px;color:#8a8a8a;font-size:calc(11px*var(--fs,1))}
+.stm .ft{margin-top:14px;padding-top:10px;border-top:1px solid #e4ded4}.stm .ftl svg{display:block;height:30px;width:auto;color:#0F6E56}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row2 .btn{margin-top:10px}
 .xd .xe{margin:14px 10px 8px 0}
@@ -650,6 +650,9 @@ body.guest #ghBtn{pointer-events:none}
 .gdots i.on{background:var(--accent)}
 .gn{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--btn-ink);align-items:center;justify-content:center;font-size:15px;margin-right:10px;vertical-align:middle}
 .gdp{line-height:1.55;margin:6px 0 4px}
+textarea.pyn{min-height:48px;resize:none;overflow:hidden;line-height:1.4}.chip.tk{width:100%;text-align:left;margin-top:12px}
+.gxs{background:var(--tint);border:1px solid var(--tint-line);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:calc(14px*var(--fs,1));box-shadow:var(--sh)}.gxs b{display:block;margin-bottom:4px}.gxs .r{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.gxs .m{color:var(--muted);margin-top:6px;font-size:calc(13px*var(--fs,1))}
+.shr{font-size:calc(15px*var(--fs,1));display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.shr .rgn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shb{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:18px;line-height:1;color:var(--ink);padding:0}.shp{min-width:50px;text-align:center}.sha{min-width:64px;text-align:right;color:var(--muted)}.shtot{border-top:1px solid var(--line);padding-top:8px;color:var(--accent-ink);font-weight:600}.shtot.bad{color:var(--danger)}
 .gex{background:var(--tint);border:1px solid var(--tint-line);border-radius:12px;padding:12px 14px;margin:12px 0;position:relative;box-shadow:var(--sh)}
 .gex b{display:block}
 .gex .gexa{position:absolute;right:14px;top:12px;font-weight:600}
@@ -855,6 +858,8 @@ let veil=true;
 function drawPx(){const c=document.getElementById('pxc');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle=getComputedStyle(document.body).color;x.font='700 5px IN, system-ui, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(c.dataset.t,c.width/2,c.height/2+.5);}
 let view=new Date();view=new Date(view.getFullYear(),view.getMonth(),1);
 const LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -9 248 99" role="img" aria-label="Twimali"><path fill="currentColor" d="M45.72 32.0 46.22 42.85H44.09Q43.90 39.59 42.93 37.79Q41.97 35.99 40.22 35.28Q38.47 34.56 35.80 34.56Q33.29 34.56 32.00 34.68Q30.72 34.81 30.32 35.15Q29.93 35.50 29.93 36.09V61.95Q29.93 64.07 30.37 65.38Q30.82 66.69 32.25 67.31Q33.68 67.92 36.59 68.02V70.0H15.91V68.02Q18.88 67.92 20.31 67.31Q21.74 66.69 22.21 65.38Q22.68 64.07 22.68 61.95V36.09Q22.68 35.50 22.33 35.15Q21.98 34.81 20.90 34.68Q19.81 34.56 17.59 34.56Q15.82 34.56 14.19 34.76Q12.56 34.96 11.32 35.72Q10.09 36.49 9.35 38.16Q8.61 39.84 8.51 42.85H6.59L7.08 32.0Z"/><path fill="currentColor" d="M60.75 70.49 53.99 50.21Q53.50 48.63 52.86 47.69Q52.22 46.75 51.38 46.31Q50.54 45.86 49.40 45.81V43.84H63.52V45.81Q61.74 45.86 61.05 46.33Q60.36 46.80 60.36 47.94Q60.36 48.43 60.53 49.1Q60.70 49.76 60.90 50.60L64.01 62.15H64.21L71.12 43.84H75.16L80.35 62.15H80.59L84.54 51.93Q84.89 51.09 85.06 50.43Q85.23 49.76 85.33 49.19Q85.43 48.63 85.43 48.18Q85.43 46.90 84.59 46.36Q83.75 45.81 82.32 45.81V43.84H92.93V45.81Q92.04 45.81 91.45 46.01Q90.86 46.21 90.29 46.95Q89.72 47.69 89.01 49.22Q88.29 50.75 87.25 53.41L80.44 70.49H76.55L71.31 52.97H71.12L64.45 70.49Z"/><path fill="currentColor" d="M107.86 43.35V61.90Q107.86 64.52 108.13 65.80Q108.41 67.08 109.34 67.50Q110.28 67.92 112.16 68.02V70.0H96.61V68.02Q98.49 67.92 99.42 67.45Q100.36 66.98 100.68 65.78Q101.00 64.57 101.00 62.25V56.18Q101.00 53.31 100.90 51.44Q100.81 49.56 100.66 48.92Q100.41 47.69 99.55 47.29Q98.68 46.90 96.41 46.90V45.22Z"/><g transform="translate(104.09,40.95) scale(1.27)"><path d="M-1.15,-13.8 L-1.8,-17.2 M1.15,-13.8 L1.8,-17.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" fill="none"/><circle cx="-1.85" cy="-17.7" r="1.0" fill="currentColor"/><circle cx="1.85" cy="-17.7" r="1.0" fill="currentColor"/><path d="M-2.7,-11.8 C-4.6,-13.4 -7.2,-14.4 -9.5,-14 C-8.5,-11.5 -5.6,-10 -2.8,-10 Z" fill="currentColor"/><path d="M2.7,-11.8 C4.6,-13.4 7.2,-14.4 9.5,-14 C8.5,-11.5 5.6,-10 2.8,-10 Z" fill="currentColor"/><path d="M3.7,-11.3 C5.6,-12.3 7.5,-13 8.6,-13.3 M-3.7,-11.3 C-5.6,-12.3 -7.5,-13 -8.6,-13.3" stroke="var(--bgc,#fff)" stroke-width=".55" stroke-linecap="round" fill="none"/><path d="M-1.5,-1.2 C-1.5,-.3 -.8,0 0,0 C.8,0 1.5,-.3 1.5,-1.2 C1.6,-3.5 1.9,-5.5 2.4,-7.5 C2.9,-9.5 3.1,-11 2.9,-12.2 C2.7,-13.5 1.6,-14.2 0,-14.2 C-1.6,-14.2 -2.7,-13.5 -2.9,-12.2 C-3.1,-11 -2.9,-9.5 -2.4,-7.5 C-1.9,-5.5 -1.6,-3.5 -1.5,-1.2 Z" fill="currentColor"/><ellipse cx="-1.9" cy="-10.3" rx=".6" ry=".42" fill="var(--bgc,#fff)" transform="rotate(-12 -1.9 -10.3)"/><ellipse cx="1.9" cy="-10.3" rx=".6" ry=".42" fill="var(--bgc,#fff)" transform="rotate(12 1.9 -10.3)"/><ellipse cx="-.62" cy="-1.5" rx=".26" ry=".42" fill="var(--bgc,#fff)"/><ellipse cx=".62" cy="-1.5" rx=".26" ry=".42" fill="var(--bgc,#fff)"/><ellipse cx="0" cy="-12.4" rx="0.55" ry="0.38" fill="var(--bgc,#fff)" transform="rotate(25 0 -12.4)"/><ellipse cx="-0.9" cy="-8.2" rx="0.62" ry="0.45" fill="var(--bgc,#fff)" transform="rotate(25 -0.9 -8.2)"/><ellipse cx="1.05" cy="-7.2" rx="0.55" ry="0.42" fill="var(--bgc,#fff)" transform="rotate(25 1.05 -7.2)"/><ellipse cx="-0.1" cy="-4.6" rx="0.5" ry="0.62" fill="var(--bgc,#fff)" transform="rotate(25 -0.1 -4.6)"/></g><path fill="currentColor" d="M127.93 55.34V61.85Q127.93 64.57 128.17 65.85Q128.42 67.13 129.31 67.50Q130.20 67.87 132.17 68.02V70.0H116.58V68.02Q118.55 67.87 119.49 67.48Q120.43 67.08 120.72 65.90Q121.02 64.71 121.02 62.25V56.13Q121.02 53.31 120.94 51.41Q120.87 49.51 120.67 48.87Q120.38 47.59 119.61 47.24Q118.85 46.90 116.48 46.90V45.22L126.00 43.35L126.60 47.64H126.89Q128.96 45.32 131.09 44.33Q133.21 43.35 135.92 43.35Q139.18 43.35 141.30 44.48Q143.42 45.62 144.51 47.74H144.71Q146.48 45.67 148.98 44.51Q151.47 43.35 154.23 43.35Q157.14 43.35 159.36 44.09Q161.58 44.83 162.82 46.21Q163.81 47.29 164.27 49.17Q164.74 51.04 164.74 54.25V61.85Q164.74 64.57 165.01 65.82Q165.29 67.08 166.20 67.48Q167.11 67.87 169.04 68.02V70.0H153.44V68.02Q155.42 67.92 156.35 67.53Q157.29 67.13 157.56 65.92Q157.83 64.71 157.83 62.25V55.78Q157.83 50.65 156.60 48.60Q155.37 46.55 152.31 46.55Q150.58 46.55 149.47 47.39Q148.36 48.23 147.62 49.56Q147.22 50.30 146.93 51.24Q146.63 52.18 146.48 53.19Q146.34 54.20 146.34 55.34V61.85Q146.34 64.57 146.58 65.82Q146.83 67.08 147.74 67.48Q148.65 67.87 150.68 68.02V70.0H135.03V68.02Q137.01 67.87 137.95 67.48Q138.88 67.08 139.15 65.90Q139.43 64.71 139.43 62.25V55.78Q139.43 52.33 138.88 50.30Q138.34 48.28 137.11 47.42Q135.87 46.55 133.70 46.55Q132.07 46.55 131.01 47.34Q129.95 48.13 129.26 49.47Q128.87 50.25 128.54 51.19Q128.22 52.13 128.08 53.19Q127.93 54.25 127.93 55.34Z"/><path fill="currentColor" d="M194.33 70.49Q192.06 70.49 190.85 69.13Q189.64 67.77 189.64 65.21H189.40Q188.07 67.68 185.75 69.06Q183.43 70.44 180.66 70.44Q178.39 70.44 176.81 69.58Q175.23 68.71 174.44 67.33Q173.65 65.95 173.65 64.37Q173.65 61.95 175.65 60.05Q177.65 58.15 182.04 56.28L188.95 53.31V51.24Q188.95 48.43 187.94 47.10Q186.93 45.76 184.86 45.76Q183.43 45.76 182.69 46.48Q181.95 47.2 181.25 49.07Q180.86 50.21 180.02 50.95Q179.18 51.69 177.80 51.69Q176.42 51.69 175.65 50.87Q174.89 50.06 174.89 48.68Q174.89 46.16 177.50 44.75Q180.12 43.35 185.20 43.35Q190.83 43.35 193.20 45.32Q195.57 47.29 195.57 52.03V62.84Q195.57 65.01 195.99 66.02Q196.41 67.03 197.34 67.03Q197.74 67.03 198.16 66.89Q198.58 66.74 198.97 66.39L199.71 67.82Q199.07 69.01 197.59 69.75Q196.11 70.49 194.33 70.49ZM183.72 65.85Q185.10 65.85 186.29 65.16Q187.47 64.47 188.21 63.26Q188.95 62.05 188.95 60.62V55.93Q185.84 57.41 184.02 58.55Q182.19 59.68 181.40 60.72Q180.61 61.75 180.61 62.94Q180.61 64.27 181.45 65.06Q182.29 65.85 183.72 65.85Z"/><path fill="currentColor" d="M214.69 29.03V61.90Q214.69 64.52 214.97 65.80Q215.24 67.08 216.17 67.50Q217.11 67.92 218.99 68.02V70.0H203.44V68.02Q205.32 67.92 206.25 67.45Q207.19 66.98 207.51 65.78Q207.83 64.57 207.83 62.25V41.87Q207.83 39.00 207.74 37.13Q207.64 35.25 207.49 34.61Q207.24 33.38 206.38 32.98Q205.51 32.59 203.24 32.59V30.91Z"/><path fill="currentColor" d="M234.91 43.35V61.90Q234.91 64.52 235.18 65.80Q235.45 67.08 236.39 67.50Q237.32 67.92 239.20 68.02V70.0H223.65V68.02Q225.53 67.92 226.47 67.45Q227.41 66.98 227.73 65.78Q228.05 64.57 228.05 62.25V56.18Q228.05 53.31 227.95 51.44Q227.85 49.56 227.70 48.92Q227.45 47.69 226.59 47.29Q225.73 46.90 223.46 46.90V45.22ZM227.65 32.83Q227.65 31.25 228.76 30.14Q229.87 29.03 231.50 29.03Q233.08 29.03 234.19 30.14Q235.30 31.25 235.30 32.83Q235.30 34.46 234.19 35.57Q233.08 36.68 231.50 36.68Q229.87 36.68 228.76 35.57Q227.65 34.46 227.65 32.83Z"/></svg>';
+const LOGO_SRC='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LOGO.replace('<svg ','<svg width="248" height="99" ').replace(/currentColor/g,'#0F6E56'));
+const logoImg=new Image();const logoReady=new Promise(r=>{logoImg.onload=()=>r(true);logoImg.onerror=()=>r(false);});logoImg.src=LOGO_SRC;
 let page='home';
 const openIds=new Set();let sortedNow=new Set(),showAllPlaces=false;
 let income=0;try{income=Number(localStorage.getItem('wiw.income.v1'))||0;}catch(e){income=0;}
@@ -1469,6 +1474,7 @@ const sid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const r2=n=>Math.round((n||0)*100)/100;
 const money=n=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(r2(n));
 const STYPES=['money','pool','fund','cost','regular','journey'];
+const spShares=sp=>sp.type==='regular'&&Object.keys(sp.alloc||{}).length>0;
 const KINDS=['in','spend','back','give','paid','pay'];
 const monLab=k=>{const p=k.split('-');return new Date(+p[0],+p[1]-1,1).toLocaleDateString('en-GB',{month:'short',year:'numeric'});};
 const monAdd=(k,n)=>{const p=k.split('-');return ymKey(new Date(+p[0],+p[1]-1+n,1));};
@@ -1544,9 +1550,9 @@ function spCalc(sp){
   if(sp.type==='regular'){
     const months=Math.max(0,monDiff(sp.start,ymKey(new Date()))+1);r.months=months;
     r.rows=sp.members.filter(m=>m.id!==spOrg(sp)).map(m=>{
-      const paid=r2(sp.items.filter(i=>i.kind==='pay'&&i.mid===m.id&&cfOf(i)==='c').reduce((a,i)=>a+i.amount,0)),pend=r2(sp.items.filter(i=>i.kind==='pay'&&i.mid===m.id&&cfOf(i)==='p').reduce((a,i)=>a+i.amount,0)),due=r2(sp.each*months),arrears=r2(due-paid);
-      const idx=sp.each>0?Math.floor((paid+0.004)/sp.each):0;
-      return {id:m.id,name:m.name,paid,pend,due,arrears,since:arrears>0.004?monLab(monAdd(sp.start,idx)):''};});
+      const paid=r2(sp.items.filter(i=>i.kind==='pay'&&i.mid===m.id&&cfOf(i)==='c').reduce((a,i)=>a+i.amount,0)),pend=r2(sp.items.filter(i=>i.kind==='pay'&&i.mid===m.id&&cfOf(i)==='p').reduce((a,i)=>a+i.amount,0)),mo=(sp.alloc&&sp.alloc[m.id]>0)?sp.alloc[m.id]:sp.each,due=r2(mo*months),arrears=r2(due-paid);
+      const idx=mo>0?Math.floor((paid+0.004)/mo):0;
+      return {id:m.id,name:m.name,mo,paid,pend,due,arrears,since:arrears>0.004?monLab(monAdd(sp.start,idx)):''};});
     r.owed=r2(r.rows.reduce((a,x)=>a+Math.max(0,x.arrears),0));r.toConf=sp.items.filter(i=>i.kind==='pay'&&cfOf(i)==='p').length;
   }
   return r;
@@ -1704,10 +1710,10 @@ function renderSpace(el,sp){
     h+='<div class="shbtns">'+addBtn('paid','Add a cost',1)+addBtn('pay','Paid back')+'</div>'+dayBlocks(sp,['paid','pay']);
   }else{
     const jr=spIsJoiner(sp),myr=c.rows.find(x=>x.id==='me'),mya=myr?Math.max(0,myr.arrears):0;
-    h+='<div class="shhero"><div class="shl">'+(jr?'You owe':'Owed to you')+'</div><div class="shbig'+((jr?mya:c.owed)>0.004?' neg':'')+'">'+esc(fmt(jr?mya:c.owed))+'</div><div class="shs">Each pays '+money(sp.each)+' a month · since '+esc(monLab(sp.start))+(c.months?' · '+c.months+(c.months===1?' month':' months'):'')+'</div>'+(jr&&myr&&myr.pend>0.004?'<div class="shs cf-p">KES '+money(myr.pend)+' waiting for '+esc(nmOf(sp,'o'))+' to confirm</div>':'')+'</div>';
+    h+='<div class="shhero"><div class="shl">'+(jr?'You owe':'Owed to you')+'</div><div class="shbig'+((jr?mya:c.owed)>0.004?' neg':'')+'">'+esc(fmt(jr?mya:c.owed))+'</div><div class="shs">'+(jr?'You pay '+money(myr?myr.mo:sp.each)+' a month':(spShares(sp)?'Shares set by you · '+money(sp.bill)+' a month':'Each pays '+money(sp.each)+' a month'))+' · since '+esc(monLab(sp.start))+(c.months?' · '+c.months+(c.months===1?' month':' months'):'')+'</div>'+(jr&&myr&&myr.pend>0.004?'<div class="shs cf-p">KES '+money(myr.pend)+' waiting for '+esc(nmOf(sp,'o'))+' to confirm</div>':'')+'</div>';
     if(!jr){const q=sp.items.filter(i=>i.kind==='pay'&&cfOf(i)!=='c').sort((x,y)=>x.ts-y.ts);
       if(q.length)h+='<div class="tcf"><div class="tcft">To confirm ('+q.length+')</div>'+q.map(i=>'<div class="tcr"><div class="tcl" data-it="'+esc(i.id)+'"><b>'+esc(nmOf(sp,i.mid))+'</b> · KES '+money(i.amount)+'<div class="s">'+esc((i.what?i.what+' · ':'')+stDay(i.ts)+(pfHas(i)?' · Proof':'')+(cfOf(i)==='x'?' · Not received':''))+'</div></div><div class="tcb"><button type="button" class="btn pri" data-cf="c" data-id="'+esc(i.id)+'">Confirm</button>'+(cfOf(i)==='p'?'<button type="button" class="btn" data-cf="x" data-id="'+esc(i.id)+'">Not received</button>':'')+'</div></div>').join('')+'</div>';}
-    if(!jr)h+='<div class="shbal">'+c.rows.map(x=>'<div class="shrw"><span><b>'+esc(x.name)+'</b></span><span>'+(x.arrears>0.004?'<span class="neg">owes '+money(x.arrears)+'</span><small> since '+esc(x.since)+'</small>':(x.arrears<-0.004?'ahead by '+money(-x.arrears):'paid up'))+'</span></div>').join('')+'</div>';
+    if(!jr)h+='<div class="shbal">'+c.rows.map(x=>'<div class="shrw"><span><b>'+esc(x.name)+'</b>'+(spShares(sp)?'<small> '+money(x.mo)+' a month</small>':'')+'</span><span>'+(x.arrears>0.004?'<span class="neg">owes '+money(x.arrears)+'</span><small> since '+esc(x.since)+'</small>':(x.arrears<-0.004?'ahead by '+money(-x.arrears):'paid up'))+'</span></div>').join('')+'</div>';
     h+='<div class="shbtns">'+addBtn('pay',spIsJoiner(sp)?'Add my payment':'Payment received',1)+'</div>'+dayBlocks(sp,['pay']);
   }
   if(sp.type!=='money'&&sp.type!=='journey'&&!sp.items.length)h+='<div class="empty"><b>Nothing recorded yet</b>Use the button above to add the first entry.</div>';
@@ -1802,6 +1808,33 @@ function peopleEditor(s,draft,guard,after){
 }
 function cleanNames(draft){const seen=new Set();return draft.map(m=>{const n=m.name.trim().slice(0,30)||(m.id==='me'?'You':'Person');let k=n,i=2;while(seen.has(k.toLowerCase())){k=n+' '+i++;}seen.add(k.toLowerCase());return {id:m.id,name:k};});}
 const numOf=v=>Number(String(v||'').replace(/[,\s]/g,''))||0;
+function shareEd(s,draft,st,getT){
+  const box=s.querySelector('#rg-s'),chips=s.querySelector('#rg-m'),eqb=s.querySelector('#rg-e');
+  const pf=x=>String(Math.round(x*10)/10).replace(/\.0$/,'')+'%';
+  const sum=()=>r2(draft.reduce((a,m)=>a+(st.amt[m.id]||0),0));
+  const eq=()=>{const T=getT(),n=draft.length;st.amt={};st.T=T;if(!(T>0)||!n)return;const e=r2(T/n);draft.forEach(m=>{st.amt[m.id]=e;});st.amt[draft[0].id]=r2(T-e*(n-1));};
+  const draw=()=>{
+    chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',(c.dataset.rm==='adj')===!!st.adj));
+    if(eqb)eqb.hidden=!!st.adj;
+    const er=s.querySelector('#ns-e2,#st-e');if(er)er.hidden=true;
+    const T=getT();
+    if(!st.adj){box.innerHTML='';return;}
+    if(!(T>0)){box.innerHTML='<div class="muted">Enter the monthly bill first.</div>';return;}
+    const d=r2(T-sum()),ok=Math.abs(d)<0.005;
+    box.innerHTML='<div class="muted">Only the manager can change shares. Tap − or + to move a share by 5%.</div>'+draft.map(m=>{const a=st.amt[m.id]||0;return '<div class="shr"><span class="rgn">'+esc(m.name||'?')+(m.id==='me'?' (manager)':'')+'</span><button type="button" class="shb" data-sd="'+esc(m.id)+'" aria-label="Lower share">−</button><b class="shp">'+pf(a/T*100)+'</b><button type="button" class="shb" data-su="'+esc(m.id)+'" aria-label="Raise share">+</button><span class="sha">'+esc(money(a))+'</span></div>';}).join('')
+      +'<div class="shtot'+(ok?'':' bad')+'">'+(ok?'Total 100% · KES '+money(T):pf(Math.abs(d)/T*100)+(d>0?' short':' over')+' (KES '+money(Math.abs(d))+')')+'</div>';
+  };
+  chips.onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;st.adj=b.dataset.rm==='adj';if(st.adj&&!Object.keys(st.amt).length)eq();draw();};
+  box.onclick=e=>{const b=e.target.closest('[data-sd],[data-su]');if(!b)return;const T=getT(),step=r2(T*0.05),id=b.dataset.sd||b.dataset.su,dir=b.dataset.su?1:-1,cur=st.amt[id]||0;
+    if(dir<0&&cur-step<0.005){toast('A share can’t be zero. Remove the person instead');return;}
+    st.amt[id]=r2(cur+dir*step);draw();};
+  if(st.adj&&!Object.keys(st.amt).length)eq();
+  st.T=st.T||getT();draw();
+  return {
+    sync(){if(st.adj){eq();draw();}},
+    onT(){if(!st.adj)return;const T=getT(),o=st.T;if(T>0&&o>0&&Object.keys(st.amt).length){const k=T/o;draft.forEach(m=>{st.amt[m.id]=r2((st.amt[m.id]||0)*k);});st.amt[draft[0].id]=r2((st.amt[draft[0].id]||0)+(T-sum()));st.T=T;}else eq();draw();}
+  };
+}
 function openNewSpace(){
   const s=openSheet('');
   const chooser=()=>{
@@ -1819,12 +1852,13 @@ function openNewSpace(){
     if(type==='pool')h+='<label for="ns-a">Total amount (KES)</label><input id="ns-a" inputmode="decimal" autocomplete="off" placeholder="20,000"><div class="muted">Shared equally to start. You can change each amount in Settings.</div>';
     if(type==='fund'||type==='journey')h+='<label for="ns-g">'+(type==='journey'?'How much to raise (KES)':'Goal (KES)')+'</label><input id="ns-g" inputmode="decimal" autocomplete="off" placeholder="5,000">';
     if(type==='cost')h+='<label for="ns-a">What you paid (KES, optional)</label><input id="ns-a" inputmode="decimal" autocomplete="off" placeholder="8,000"><div class="muted">It is split equally between everyone below.</div>';
-    if(type==='regular')h+='<label for="ns-b">Monthly bill (KES, optional)</label><input id="ns-b" inputmode="decimal" autocomplete="off" placeholder="1,300"><label for="ns-e">Each person pays a month (KES)</label><input id="ns-e" inputmode="decimal" autocomplete="off" placeholder="325"><div class="muted">Leave this blank to share the bill equally.</div><label for="ns-m">Counting from</label>'+pkField('ns-m','month',ymKey(new Date()))+'';
+    if(type==='regular')h+='<label for="ns-b">Monthly bill (KES)</label><input id="ns-b" inputmode="decimal" autocomplete="off" placeholder="18,000"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip on" data-rm="eq">Equally</button><button type="button" class="chip" data-rm="adj">Adjust shares</button></div><div id="rg-e"><label for="ns-e">Each person pays a month (KES)</label><input id="ns-e" inputmode="decimal" autocomplete="off" placeholder="6,000"><div class="muted">Leave this blank to share the bill equally.</div></div><div id="rg-s"></div><label for="ns-m">Counting from</label>'+pkField('ns-m','month',ymKey(new Date()))+'';
     if(type!=='money'&&type!=='fund'&&type!=='journey')h+='<label>People (you are the first)</label><div id="pe-box"></div>';
     h+='<div class="ferr" id="ns-e2" hidden></div><button class="btn pri" id="ns-s">Create space</button><button class="btn" id="ns-b2">Back</button>';
     s.innerHTML=h;pkWire(s);
     if(type==='money')s.querySelector('#ns-sd').onclick=e=>{const b=e.target.closest('[data-sd]');if(!b)return;side=b.dataset.sd;s.querySelectorAll('#ns-sd .chip').forEach(x=>x.classList.toggle('on',x===b));s.querySelector('#ns-pl').textContent=side==='recv'?'Who is it from':'Who is it going to';};
-    if(type!=='money'&&type!=='fund'&&type!=='journey')peopleEditor(s,draft);
+    if(type==='regular'){const st={adj:false,amt:{},T:0};s._rg=st;s._se=shareEd(s,draft,st,()=>numOf(s.querySelector('#ns-b').value));s.querySelector('#ns-b').oninput=()=>s._se.onT();}
+    if(type!=='money'&&type!=='fund'&&type!=='journey')peopleEditor(s,draft,null,()=>{if(s._se)s._se.sync();});
     s.querySelector('#ns-b2').onclick=chooser;
     s.querySelector('#ns-s').onclick=()=>{
       const er=m=>{const x=s.querySelector('#ns-e2');x.textContent=m;x.hidden=false;};
@@ -1844,9 +1878,17 @@ function openNewSpace(){
         if(type==='pool'){if(!(A>0))return er('Enter the total amount');const n=base.members.length,each=r2(A/n);base.alloc={};base.members.forEach(m=>{base.alloc[m.id]=each;});base.alloc.me=r2(A-each*(n-1));}
         if(type==='cost'&&A>0)base.items.push({id:sid(),kind:'paid',mid:'me',to:null,wth:base.members.map(m=>m.id),amount:A,what:nameV,ts:now});
         if(type==='regular'){
-          const b=numOf(s.querySelector('#ns-b').value);let e=numOf(s.querySelector('#ns-e').value);if(!(e>0)&&b>0)e=r2(b/base.members.length);
-          if(!(e>0))return er('Enter what each person pays a month');
-          base.bill=b;base.each=e;base.start=s.querySelector('#ns-m').value||ymKey(new Date());
+          const b=numOf(s.querySelector('#ns-b').value),st=s._rg;
+          if(st&&st.adj){
+            if(!(b>0))return er('Enter the monthly bill to adjust shares');
+            const tot=r2(base.members.reduce((a,m)=>a+(st.amt[m.id]||0),0));if(Math.abs(b-tot)>=0.005)return er('The shares must add up to the bill');
+            base.alloc={};base.members.forEach(m=>{base.alloc[m.id]=r2(st.amt[m.id]);});base.bill=b;base.each=r2(b/base.members.length);
+          }else{
+            let e=numOf(s.querySelector('#ns-e').value);if(!(e>0)&&b>0)e=r2(b/base.members.length);
+            if(!(e>0))return er('Enter what each person pays a month');
+            base.bill=b;base.each=e;
+          }
+          base.start=s.querySelector('#ns-m').value||ymKey(new Date());
         }
       }
       const sp=normSpace(base);spaces.unshift(sp);persistSpaces();curSp=sp.id;closeSheet();renderShared();window.scrollTo(0,0);
@@ -1862,7 +1904,7 @@ function openSpaceSettings(sp){
   let h='<h2>Space settings</h2><label for="st-n">Name</label><input id="st-n" maxlength="60" value="'+esc(sp.name)+'">';
   if(sp.type==='money')h+='<label for="st-o">'+(sp.side==='recv'?'Money is from':'Money went to')+'</label><input id="st-o" maxlength="30" value="'+esc(nmOf(sp,otherId(sp)))+'">';
   if(sp.type==='fund'||sp.type==='journey')h+='<label for="st-g">Goal (KES)</label><input id="st-g" inputmode="decimal" value="'+esc(String(sp.goal))+'">';
-  if(sp.type==='regular')h+='<label for="st-e">Each person pays a month (KES)</label><input id="st-e" inputmode="decimal" value="'+esc(String(sp.each))+'"><label for="st-b">Monthly bill (KES, optional)</label><input id="st-b" inputmode="decimal" value="'+(sp.bill?esc(String(sp.bill)):'')+'"><label for="st-m">Counting from</label>'+pkField('st-m','month',sp.start)+'<div class="muted">Changing the amount changes every month, including past ones.</div>';
+  if(sp.type==='regular'){const adj=spShares(sp);h+='<label for="st-b">Monthly bill (KES'+(adj?'':', optional')+')</label><input id="st-b" inputmode="decimal" value="'+(sp.bill?esc(String(sp.bill)):'')+'"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip'+(adj?'':' on')+'" data-rm="eq">Equally</button><button type="button" class="chip'+(adj?' on':'')+'" data-rm="adj">Adjust shares</button></div><div id="rg-e"'+(adj?' hidden':'')+'><label for="st-ea">Each person pays a month (KES)</label><input id="st-ea" inputmode="decimal" value="'+esc(String(sp.each))+'"></div><div id="rg-s"></div><label for="st-m">Counting from</label>'+pkField('st-m','month',sp.start)+'<div class="muted">Changing the amount changes every month, including past ones.</div>';}
   h+='<label>Who can add</label><div id="st-wb"></div><div class="muted">Saved now, and it takes effect once people use their own phones.</div>';
   if(sp.type!=='money'&&sp.type!=='fund'&&sp.type!=='journey')h+='<label>People</label><div id="pe-box"></div>';
   if(sp.type==='pool')h+='<label>What each person was given</label><div id="al-box"></div>';
@@ -1873,7 +1915,8 @@ function openSpaceSettings(sp){
   const others=()=>draft.filter(m=>m.id!=='me');
   const drawW=()=>{const b=s.querySelector('#st-wb');b.innerHTML='<div class="chips" id="st-w"><button type="button" class="chip'+(who==='all'?' on':'')+'" data-w="all">Everyone</button><button type="button" class="chip'+(who==='me'?' on':'')+'" data-w="me">Only me</button>'+others().map(m=>'<button type="button" class="chip'+(who==='one:'+m.id?' on':'')+'" data-w="one:'+esc(m.id)+'">Only '+esc(m.name||'?')+'</button>').join('')+'</div>';b.onclick=e=>{const c=e.target.closest('[data-w]');if(!c)return;who=c.dataset.w;drawW();};};drawW();
   const drawA=()=>{const b=s.querySelector('#al-box');if(!b)return;b.innerHTML=draft.map(m=>'<div class="ppl"><span style="flex:1">'+esc(m.name||'?')+'</span><input data-al="'+esc(m.id)+'" inputmode="decimal" style="width:130px" value="'+(al[m.id]?esc(String(al[m.id])):'')+'" placeholder="0"></div>').join('');b.querySelectorAll('[data-al]').forEach(i=>i.oninput=()=>{al[i.dataset.al]=numOf(i.value);});};drawA();
-  if(s.querySelector('#pe-box'))peopleEditor(s,draft,id=>{if(sp.on&&(sp.on.people||[]).some(p=>p.id===id)){toast('They have joined. Remove their access under Online sharing first');return false;}if(used(id)){toast('That person has entries, so they can’t be removed');return false;}if(who==='one:'+id)who='all';},()=>{drawW();drawA();});
+  if(sp.type==='regular'){const st={adj:spShares(sp),amt:{},T:sp.bill||0};draft.forEach(m=>{if(sp.alloc&&sp.alloc[m.id]>0)st.amt[m.id]=sp.alloc[m.id];});s._rg=st;s._se=shareEd(s,draft,st,()=>numOf(s.querySelector('#st-b').value));s.querySelector('#st-b').oninput=()=>s._se.onT();}
+  if(s.querySelector('#pe-box'))peopleEditor(s,draft,id=>{if(sp.on&&(sp.on.people||[]).some(p=>p.id===id)){toast('They have joined. Remove their access under Online sharing first');return false;}if(used(id)){toast('That person has entries, so they can’t be removed');return false;}if(who==='one:'+id)who='all';},()=>{drawW();drawA();if(s._se)s._se.sync();});
   s.querySelector('#st-c').onclick=closeSheet;
   s.querySelector('#st-on').onclick=()=>openOnlineSheet(sp.id);
   s.querySelector('#st-s').onclick=()=>{
@@ -1882,7 +1925,18 @@ function openSpaceSettings(sp){
     const pe=s.querySelector('#pe-new');if(pe&&pe.value.trim())draft.push({id:sid(),name:pe.value.trim().slice(0,30)});
     if(sp.type==='money'){const o=s.querySelector('#st-o').value.trim();if(!o)return er('Say who the money is with');const k=draft.find(m=>m.id!=='me');k.name=o;}
     if(sp.type==='fund'||sp.type==='journey'){const g=numOf(s.querySelector('#st-g').value);if(!(g>0))return er('Enter the goal amount');sp.goal=g;}
-    if(sp.type==='regular'){const e=numOf(s.querySelector('#st-e').value);if(!(e>0))return er('Enter what each person pays a month');sp.each=e;sp.bill=numOf(s.querySelector('#st-b').value);sp.start=s.querySelector('#st-m').value||sp.start;}
+    if(sp.type==='regular'){
+      const b=numOf(s.querySelector('#st-b').value),st=s._rg;
+      if(st.adj){
+        if(!(b>0))return er('Enter the monthly bill to adjust shares');
+        const dr=cleanNames(draft),tot=r2(dr.reduce((a,m)=>a+(st.amt[m.id]||0),0));if(Math.abs(b-tot)>=0.005)return er('The shares must add up to the bill');
+        sp.alloc={};dr.forEach(m=>{sp.alloc[m.id]=r2(st.amt[m.id]);});sp.bill=b;sp.each=r2(b/dr.length);
+      }else{
+        const e=numOf(s.querySelector('#st-ea').value);if(!(e>0))return er('Enter what each person pays a month');
+        sp.alloc={};sp.each=e;sp.bill=b;
+      }
+      sp.start=s.querySelector('#st-m').value||sp.start;
+    }
     sp.name=nv;sp.members=cleanNames(draft);
     if(sp.type==='pool'){sp.alloc={};sp.members.forEach(m=>{if(al[m.id]>0)sp.alloc[m.id]=r2(al[m.id]);});}
     if(who.startsWith('one:')&&sp.members.some(m=>m.id===who.slice(4))){sp.who='one';sp.adder=who.slice(4);}else{sp.who=who==='me'?'me':'all';sp.adder=null;}
@@ -2117,7 +2171,7 @@ function openOnlineSheet(id){
 }
 function openJoinerSettings(sp){
   const id=sp.id;
-  const s=openSheet('<h2>'+esc(sp.name)+'</h2>'+spStatusLine(sp)+'<div class="muted">Shared by '+esc(nmOf(sp,'o'))+'. '+esc(spCanAdd(sp)?'You can add entries here.':spWhoNote(sp))+' You can change only the entries you added.</div><div class="ferr" id="jl-e" hidden></div><button class="btn" id="jl-l" style="color:var(--danger)">Leave this space</button><button class="btn" id="jl-x">Close</button>');
+  const s=openSheet('<h2>'+esc(sp.name)+'</h2>'+spStatusLine(sp)+'<div class="muted">Shared by '+esc(nmOf(sp,'o'))+'. '+esc(spCanAdd(sp)?'You can add entries here.':spWhoNote(sp))+' You can change only the entries you added. Only the manager can change the space itself.</div><div class="ferr" id="jl-e" hidden></div><button class="btn" id="jl-l" style="color:var(--danger)">Leave this space</button><button class="btn" id="jl-x">Close</button>');
   s.querySelector('#jl-x').onclick=closeSheet;
   let armed=false;
   s.querySelector('#jl-l').onclick=async function(){
@@ -2201,7 +2255,7 @@ function normLoan(x){
   if(!x||typeof x!=='object'||!x.id)return null;
   const amount=Number(x.amount);if(!(amount>0))return null;
   const rate=Number(x.rate)>0?Math.min(1000,Number(x.rate)):0;
-  const pays=(Array.isArray(x.pays)?x.pays:[]).filter(p=>p&&p.id&&Number(p.amount)>0&&isFinite(Number(p.ts))).slice(0,2000).map(p=>({id:String(p.id),amount:r2(Number(p.amount)),ts:Number(p.ts),note:String(p.note||'').slice(0,80),...(p.pf?{pf:true}:{}),...(p.msg?{msg:String(p.msg).slice(0,600)}:{})}));
+  const pays=(Array.isArray(x.pays)?x.pays:[]).filter(p=>p&&p.id&&Number(p.amount)>0&&isFinite(Number(p.ts))).slice(0,2000).map(p=>({id:String(p.id),amount:r2(Number(p.amount)),ts:Number(p.ts),note:String(p.note||'').slice(0,300),...(p.pf?{pf:true}:{}),...(p.msg?{msg:String(p.msg).slice(0,600)}:{}),...(p.mo?{mo:true}:{}),...(p.pl?{pl:String(p.pl).slice(0,80)}:{}),...(p.code?{code:String(p.code).slice(0,40)}:{}),...(Number(p.fee)>0?{fee:r2(Number(p.fee))}:{}),...(p.md&&MEDIA.includes(p.md)?{md:p.md}:{})}));
   return {id:String(x.id),side:x.side==='lent'?'lent':'borrowed',who:String(x.who||'').trim().slice(0,40)||'Someone',amount:r2(amount),why:String(x.why||'').slice(0,120),where:String(x.where||'').slice(0,80),medium:MEDIA.includes(x.medium)?x.medium:'M-Pesa',ts:isFinite(Number(x.ts))?Number(x.ts):Date.now(),due:/^\d{4}-\d{2}-\d{2}$/.test(x.due||'')?x.due:'',rate,mode:['once','month','year'].includes(x.mode)?x.mode:'once',pays,...(x.pf?{pf:true}:{}),...(x.msg?{msg:String(x.msg).slice(0,600)}:{}),...(x.src?{src:String(x.src).slice(0,40)}:{})};
 }
 try{const a=JSON.parse(localStorage.getItem(LKEY)||'[]');if(Array.isArray(a))loans=a.map(normLoan).filter(Boolean);}catch(e){loans=[];}
@@ -2221,22 +2275,24 @@ function lnWant(){
   const want=new Map();
   for(const l of loans){
     if(l.side==='lent')want.set('ln_'+l.id,{amount:l.amount,ts:l.ts,place:('Lent to '+l.who).slice(0,80),reason:l.why||('Loan to '+l.who),medium:l.medium,tag:'Lent',lid:l.id});
-    else for(const p of lnCalc(l).pays)if(p.ip>0)want.set('ln_'+p.id,{amount:p.ip,ts:p.ts,place:('Loan interest · '+l.who).slice(0,80),reason:'Interest on a loan from '+l.who+(l.why?' ('+l.why+')':''),medium:l.medium,tag:'Interest',lid:l.id});
+    else{const cp=lnCalc(l).pays;for(const p of l.pays){const c=cp.find(x=>x.id===p.id)||{ip:0};
+      if(p.mo)want.set('lp_'+p.id,{amount:p.amount,ts:p.ts,place:(p.pl||('Loan payment · '+l.who)).slice(0,80),reason:p.note||('Payment on the loan from '+l.who),medium:p.md||l.medium,tag:'Payment',lid:l.id,fee:p.fee||0,code:p.code||''});
+      else if(c.ip>0)want.set('ln_'+p.id,{amount:c.ip,ts:p.ts,place:('Loan interest · '+l.who).slice(0,80),reason:'Interest on a loan from '+l.who+(l.why?' ('+l.why+')':''),medium:l.medium,tag:'Interest',lid:l.id});}}
   }
   return want;
 }
 function syncLoans(){
   const want=lnWant();let ch=false;const keep=[];
   for(const e of entries){
-    if(String(e.id).startsWith('ln_')){
+    if(String(e.id).startsWith('ln_')||String(e.id).startsWith('lp_')){
       const w=want.get(e.id);if(!w){ch=true;continue;}want.delete(e.id);
-      const v={amount:w.amount,ts:w.ts,place:w.place,medium:w.medium,lid:w.lid,ltag:w.tag,bear:'mine',fee:0,people:0,myShare:0,who:'',feeMine:false,source:'loan'};
+      const v={amount:w.amount,ts:w.ts,place:w.place,medium:w.medium,lid:w.lid,ltag:w.tag,bear:'mine',fee:w.fee||0,people:0,myShare:0,who:'',feeMine:!!w.fee,source:'loan',code:w.code||''};
       for(const k in v){if(e[k]!==v[k]){e[k]=v[k];ch=true;}}
       if(!e.reason&&w.reason){e.reason=w.reason;ch=true;}
     }
     keep.push(e);
   }
-  for(const [id,w] of want){keep.push({id,amount:w.amount,fee:0,place:w.place,medium:w.medium,imp:'',person:false,bear:'mine',people:0,myShare:0,who:'',feeMine:false,ts:w.ts,reason:w.reason,code:'',source:'loan',lid:w.lid,ltag:w.tag});ch=true;}
+  for(const [id,w] of want){keep.push({id,amount:w.amount,fee:w.fee||0,place:w.place,medium:w.medium,imp:'',person:false,bear:'mine',people:0,myShare:0,who:'',feeMine:!!w.fee,ts:w.ts,reason:w.reason,code:w.code||'',source:'loan',lid:w.lid,ltag:w.tag});ch=true;}
   if(ch){entries=keep;persist();}
 }
 function persistLoans(){let ok=true;try{localStorage.setItem(LKEY,JSON.stringify(loans));}catch(e){toast('Couldn’t save your loans.');ok=false;}syncLoans();return ok;}
@@ -2245,6 +2301,7 @@ const lnWho=l=>l.side==='lent'?l.who+' owes you':'You owe '+l.who;
 function lnBadge(e){
   if(e.ltag==='Lent')return ' <span class="tag">Lent</span>';
   if(e.ltag==='Interest')return ' <span class="tag">Loan interest</span>';
+  if(e.ltag==='Payment')return ' <span class="tag">Loan payment</span>';
   if(e.fromLoan){const l=loans.find(x=>x.id===e.fromLoan);if(l)return ' <span class="tag">Loan · '+esc(l.who)+'</span>';}
   return '';
 }
@@ -2252,6 +2309,7 @@ function lnWhat(e){
   const l=loans.find(x=>x.id===(e.lid||e.fromLoan));if(!l)return '';
   if(e.ltag==='Lent')return 'Lent to '+esc(l.who);
   if(e.ltag==='Interest')return 'Interest on the loan from '+esc(l.who);
+  if(e.ltag==='Payment')return 'Payment on the loan from '+esc(l.who);
   return 'Paid with a loan from '+esc(l.who);
 }
 function lnYesNoHtml(d,ex){
@@ -2619,7 +2677,7 @@ function mText(m){
     else if(b.k==='tbl'){L.push('');L.push('*'+b.title+'*');b.rows.forEach(r=>L.push(r.filter(x=>x!=='').join(' · ')));}
     else if(b.k==='key'){L.push('');b.lines.forEach(x=>L.push('*'+x+'*'));}
   }
-  L.push('');L.push('Made with Twimali');return L.join('\n');
+  L.push('');L.push('Twimali');return L.join('\n');
 }
 function mHtml(m){
   let h='<div class="tg2">'+esc(m.tag)+'</div><h3>'+esc(m.title)+'</h3><div class="sb">'+esc(m.sub)+(m.by?'<br>Issued by '+esc(m.by):'')+'</div>';
@@ -2629,7 +2687,7 @@ function mHtml(m){
     else if(b.k==='tbl')h+='<h4>'+esc(b.title)+'</h4><table><tr>'+b.head.map((x,i)=>'<th'+(b.al[i]==='r'?' class="r"':'')+'>'+esc(x)+'</th>').join('')+'</tr>'+b.rows.map(r=>'<tr>'+r.map((x,i)=>'<td'+(b.al[i]==='r'?' class="r"':'')+'>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table>';
     else if(b.k==='key')h+=b.lines.map(x=>'<div class="ky">'+esc(x)+'</div>').join('');
   }
-  return h+'<div class="ft">Made with Twimali</div>';
+  return h+'<div class="ft"><span class="ftl">'+LOGO+'</span></div>';
 }
 function mCanvases(m,pageH){
   const W=900,PX=48,SC=1.5,mc=document.createElement('canvas').getContext('2d');
@@ -2663,7 +2721,7 @@ function mCanvases(m,pageH){
     }
     else if(b.k==='key'){y+=6;for(const x of b.lines)for(const l of wrap(x,F(700,28),W-PX*2)){nl(42);T(PX,y+30,l,F(700,28),ACC);y+=40;}y+=10;}
   }
-  nl(70);y+=16;Ln(y,LN);T(PX,y+36,'Made with Twimali',F(500,20),MUT);y+=60;
+  nl(120);y+=16;Ln(y,LN);cur().push({t:'i',x:PX,y:y+22,w:150,h:60});y+=110;
   const H=pageH||Math.ceil(y);
   return pages.map(ops=>{
     const cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;const g=cv.getContext('2d');g.scale(SC,SC);
@@ -2671,6 +2729,7 @@ function mCanvases(m,pageH){
     for(const o of ops){
       if(o.t==='r'){g.fillStyle=o.col;g.fillRect(o.x,o.y,o.w,o.h);}
       else if(o.t==='l'){g.fillStyle=o.col;g.fillRect(PX,o.y,W-PX*2,o.col===INK?1.5:1);}
+      else if(o.t==='i'){if(logoImg.complete&&logoImg.naturalWidth)g.drawImage(logoImg,o.x,o.y,o.w,o.h);else{g.font=F(700,30);g.fillStyle=ACC;g.textAlign='left';g.fillText('Twimali',o.x,o.y+36);}}
       else{g.font=o.font;g.fillStyle=o.col;g.textAlign=o.al;g.textBaseline='alphabetic';g.fillText(o.s,o.x,o.y);}
     }
     return cv;
@@ -2715,8 +2774,8 @@ function openDoc(o){
   s.querySelector('#st-x').onclick=closeSheet;
   s.querySelector('#st-wa').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(mText(model())),'_blank');};
   const fn=()=>fileSafe(o.file+(pid!=='all'&&o.people?' '+nmOf(o.sp,pid):'')+' '+stDate(Date.now()));
-  s.querySelector('#st-img').onclick=async()=>{try{await document.fonts.ready;const cv=mCanvases(model(),0)[0];cv.toBlob(b=>{if(b)shareFile(b,fn()+'.png','image/png');},'image/png');}catch(e){toast('Couldn’t make the image.');}};
-  s.querySelector('#st-pdf').onclick=async()=>{try{await document.fonts.ready;const cvs=mCanvases(model(),Math.round(900*842/595));shareFile(mkPdf(cvs),fn()+'.pdf','application/pdf');}catch(e){toast('Couldn’t make the PDF.');}};
+  s.querySelector('#st-img').onclick=async()=>{try{await document.fonts.ready;await logoReady;const cv=mCanvases(model(),0)[0];cv.toBlob(b=>{if(b)shareFile(b,fn()+'.png','image/png');},'image/png');}catch(e){toast('Couldn’t make the image.');}};
+  s.querySelector('#st-pdf').onclick=async()=>{try{await document.fonts.ready;await logoReady;const cvs=mCanvases(model(),Math.round(900*842/595));shareFile(mkPdf(cvs),fn()+'.pdf','application/pdf');}catch(e){toast('Couldn’t make the PDF.');}};
   return s;
 }
 function openStatement(sp){return openDoc({sp,head:'Statement',file:'Statement '+sp.name,people:sp.members.filter(x=>!(sp.type==='regular'&&x.id==='me')),model:(p,i)=>stModel(sp,p,i)});}
@@ -2880,16 +2939,21 @@ function openLoanForm(l,sideIn){
 function openPayForm(l,p){
   const pid=p?p.id:uid();
   const c=lnCalc(l),b=l.side==='borrowed';let armed=false;
-  const s=openSheet('<h2>'+(p?'Edit payment':(b?'Add a payment':'Payment received'))+'</h2><div class="muted">'+esc(lnWho(l))+' · '+(c.done?'nothing left':'KES '+esc(money(c.remaining))+' left')+'</div><label for="py-a">Amount (KES)</label><input id="py-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(p?esc(String(p.amount)):'')+'">'+(!p&&!c.done?'<div class="chips" style="margin-top:8px"><button type="button" class="chip" id="py-all">All of it · '+esc(money(c.remaining))+'</button></div>':'')+'<label for="py-d">Date</label>'+pkField('py-d','date',ymd(p?p.ts:Date.now()))+'<label for="py-n">Note (optional)</label><input id="py-n" maxlength="80" autocomplete="off" value="'+esc(p?p.note:'')+'"><div id="py-pf"></div><div class="ferr" id="py-e" hidden></div><button type="button" class="btn pri" id="py-s">Save</button>'+(p?'<button type="button" class="btn" id="py-r">Receipt</button><button type="button" class="btn" id="py-x" style="color:var(--danger)">Delete payment</button>':'')+'<button type="button" class="btn" id="py-c">Cancel</button>');
+  const s=openSheet('<h2>'+(p?'Edit payment':(b?'Add a payment':'Payment received'))+'</h2><div class="muted">'+esc(lnWho(l))+' · '+(c.done?'nothing left':'KES '+esc(money(c.remaining))+' left')+'</div><label for="py-a">Amount (KES)</label><input id="py-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(p?esc(String(p.amount)):'')+'">'+(!p&&!c.done?'<div class="chips" style="margin-top:8px"><button type="button" class="chip" id="py-all">All of it · '+esc(money(c.remaining))+'</button></div>':'')+'<label for="py-d">Date</label>'+pkField('py-d','date',ymd(p?p.ts:Date.now()))+'<label for="py-n">Note (optional)</label><textarea id="py-n" class="pyn" rows="2" maxlength="300" autocomplete="off">'+esc(p?p.note:'')+'</textarea><div class="muted" id="py-nc" style="text-align:right;font-size:12px"></div><div id="py-pf"></div>'+(b?'<button type="button" class="chip tk" id="py-mo" aria-pressed="false">Also record in Money Out</button><div class="muted" style="margin-top:4px">Adds this payment to Money Out as a loan payment. Edit or delete the payment and the entry follows.</div>':'')+'<div class="ferr" id="py-e" hidden></div><button type="button" class="btn pri" id="py-s">Save</button>'+(p?'<button type="button" class="btn" id="py-r">Receipt</button><button type="button" class="btn" id="py-x" style="color:var(--danger)">Delete payment</button>':'')+'<button type="button" class="btn" id="py-c">Cancel</button>');
   pkWire(s);const q=x=>s.querySelector(x);
+  const pm={pl:(p&&p.pl)||'',code:(p&&p.code)||'',fee:(p&&p.fee)||0,md:(p&&p.md)||''};let mo=b?(p?!!p.mo:true):false;
+  const nt=q('#py-n'),grow=()=>{nt.style.height='auto';nt.style.height=Math.max(48,nt.scrollHeight)+'px';q('#py-nc').textContent=nt.value.length+' of 300';};
+  nt.oninput=grow;setTimeout(grow,0);
+  const mt=q('#py-mo'),dm=()=>{if(!mt)return;mt.classList.toggle('on',mo);mt.textContent=(mo?'✓ ':'')+'Also record in Money Out';mt.setAttribute('aria-pressed',String(mo));};dm();if(mt)mt.onclick=()=>{mo=!mo;dm();};
   const al=q('#py-all');if(al)al.onclick=()=>{q('#py-a').value=String(c.remaining);};
-  const box=pfBox(q('#py-pf'),pfKey(pid),p,'Proof of payment',(m,hd)=>{if(!(numOf(q('#py-a').value)>0))q('#py-a').value=String(m.amount);if(hd)pkSet(q('#py-d'),ymd(m.ts));if(m.code&&!q('#py-n').value.trim())q('#py-n').value=m.code;});
+  const box=pfBox(q('#py-pf'),pfKey(pid),p,'Proof of payment',(m,hd)=>{if(!(numOf(q('#py-a').value)>0))q('#py-a').value=String(m.amount);if(hd)pkSet(q('#py-d'),ymd(m.ts));const gen=['M-Pesa payment','Bank payment','Card purchase'].includes(m.place);pm.pl=gen?'':m.place;pm.code=m.code||'';pm.fee=m.fee||0;pm.md=m.medium||'';
+    if(!nt.value.trim()){const t=(pm.pl?(m.person?'Sent to ':'Paid to ')+pm.pl:'')+(m.code?(pm.pl?' · ':'')+m.code:'');if(t){nt.value=t;grow();}}});
   q('#py-c').onclick=()=>{closeSheet();openLoan(l.id);};
   q('#py-s').onclick=async()=>{
     const a=numOf(q('#py-a').value);const e=q('#py-e');
     if(!(a>0)){e.textContent='Enter the amount.';e.hidden=false;return;}
     const sb=q('#py-s');if(sb.dataset.b)return;sb.dataset.b='1';const pf=await pfCommit(pfKey(pid),box);
-    const o={id:pid,pf:pf.pf,msg:pf.msg,amount:r2(a),ts:lnTs(q('#py-d').value||ymd(Date.now()),p&&p.ts),note:q('#py-n').value.trim()};
+    const o={id:pid,pf:pf.pf,msg:pf.msg,amount:r2(a),ts:lnTs(q('#py-d').value||ymd(Date.now()),p&&p.ts),note:q('#py-n').value.trim(),...(mo?{mo:true}:{}),...(pm.pl?{pl:pm.pl}:{}),...(pm.code?{code:pm.code}:{}),...(pm.fee>0?{fee:pm.fee}:{}),...(pm.md?{md:pm.md}:{})};
     l.pays=p?l.pays.map(x=>x.id===o.id?o:x):l.pays.concat([o]);persistLoans();closeSheet();if(page==='loans')renderLoans();openLoan(l.id);
   };
   const rb=q('#py-r');if(rb)rb.onclick=()=>openDoc({sp:null,head:'Receipt',file:'Loan receipt '+l.who,model:(pp,i)=>lnRcModel(l,p,i)});
@@ -3444,6 +3508,7 @@ function exportCsv(){
     download('spending-'+new Date().toISOString().slice(0,10)+'.csv','text/csv',rows.map(r=>r.map(csvCell).join(',')).join('\n'));toast('Spreadsheet downloaded');}
 function pickRestore(){noLockOnce();$('#restoreIn').value='';$('#restoreIn').click();}
 const CONTACT='';
+const gx=(t,rows,n)=>()=>'<div class="gxs"><b>'+t+'</b>'+rows.map(r=>'<div class="r"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('')+(n?'<div class="m">'+n+'</div>':'')+'</div>';
 const GUIDES={
  money:{title:'Learn how to use Money Out',steps:[
   {h:'Note it straight away',p:()=>'Tap <b>+ Add</b> the moment you pay. Waiting makes you forget, and forgotten spending is where money quietly disappears.'},
@@ -3453,9 +3518,15 @@ const GUIDES={
   {h:'What the 10 bob buys',p:()=>'<b>One month of Twimali Long</b>. You can put shared spaces online and learn how they work with other people. The try-out is once per person. Paying is never required: Money Out, I.O.U and Brainstorm stay free.',act:()=>planActive()?{note:planLine(planNow)}:((planNow&&planNow.trial_used)?{note:'You have used your one-month try-out.'}:{label:'See the KES 10 try-out',go:()=>{closeSheet();openPayments();}})},
   {h:'Next: shared spaces',p:()=>'A shared space keeps track of money a group handles together. The next guide shows how it works.',act:()=>({label:'Open the shared spaces guide',go:()=>openGuide('spaces',0)})}]},
  spaces:{title:'Learn shared spaces',steps:[
-  {h:'What a shared space is',p:()=>'A shared space is one place where a group keeps track of money together: a trip, a fundraiser, a family plan. Everyone sees the same numbers.'},
-  {h:'Pick what is happening',p:()=>'Tap <b>New space</b> and choose what is happening: money given to spend, money shared out for a goal, fundraising, splitting a cost, regular contributions, or a journey in steps.'},
-  {h:'Add people and entries',p:()=>'Add the people, then record what each person paid, gave or spent. Twimali shows who owes whom and what is left.'},
+  {h:'What a shared space is',p:()=>'A shared space is one place where a group keeps track of money together: a trip, a fundraiser, a family plan, the rent. Everyone sees the same numbers. There are six kinds, and the next steps go through each with an example.'},
+  {h:'The manager and the members',p:()=>'Whoever creates a space is its <b>manager</b>. Only the manager sets it up, changes its details, shares and people, and confirms payments. The people you add are <b>members</b>. They see their own part and can add or update their own payments, so they stay in the know without being able to change the plan.'},
+  {h:'Money given to spend',p:()=>'Use it when someone sends money for a purpose and you spend it for them. You see what it was for, what was spent and what is left to return. Money you must pay back as a loan belongs in I.O.U.',ex:gx('Example: school fees',[['Rhoda sent','40,000'],['Spent on fees','31,500'],['Left to return','8,500']])},
+  {h:'Money shared out for a goal',p:()=>'Use it when a sum is divided between people to use for something. You see what each person used and what is left.',ex:gx('Example: youth camp, KES 20,000',[['Each of four given','5,000'],['Marcus used','3,200'],['Marcus has left','1,800']])},
+  {h:'Fundraising',p:()=>'Use it when people give towards a target. You see who gave and what is still needed.',ex:gx('Example: church tent, goal KES 50,000',[['Hassan gave','5,000'],['Rhoda gave','27,000'],['Still needed','18,000']])},
+  {h:'Splitting a cost',p:()=>'Use it when one person pays and everyone shares the cost. Twimali shows who owes whom, so nobody keeps a list in their head.',ex:gx('Example: hall deposit, KES 12,000',[['Marcus paid','12,000'],['Shared by four','3,000 each'],['Rhoda owes Marcus','3,000']])},
+  {h:'A bill that comes round every month',p:()=>'Use it when a group must meet the same cost again and again, and each person pays towards it. It could be rent, a streaming plan, WiFi, or water and security fees. Twimali shows who has paid, who is behind and since when.',ex:gx('Examples',[['House rent shared by housemates',''],['Spotify or Netflix family plan',''],['Monthly WiFi between friends',''],['Plot water or security fees','']])},
+  {h:'Shares that are not equal',p:()=>'Shares start equal. When people can afford different amounts, the manager taps <b>Adjust shares</b> and raises or lowers anyone\'s percentage. The total must still add up to the bill. Members only see their own amount, and only the manager can change it.',ex:gx('Example: rent, KES 18,000 a month',[['You, the manager (40%)','7,200'],['Marcus (35%)','6,300'],['Rhoda (25%)','4,500']],'Each month the space shows who is behind on their own amount.')},
+  {h:'A journey in steps',p:()=>'Use it for a trip or a project with stages, each with its own amount. Spending is recorded against the step it belongs to, so you see what each stage cost and what is left.',ex:gx('Example: trip to the coast',[['Step 1 · Fares','8,000'],['Step 2 · Stay','12,000'],['Step 3 · Food','5,000']])},
   {h:'Invite with a private link',p:()=>'To share a space, put it online (this needs Twimali Long) and send the private link. People you invite just tap it. There is no sign-up and <b>they never pay</b>. Anyone with the link can open the space, so send it only to people you trust.'},
   {h:'If your plan ends',p:()=>'Spaces already online stay readable and keep syncing. Putting a <b>new</b> space online waits until you renew. Spaces that live only on your phone are never affected.',act:()=>({label:'Open Shared expense',go:()=>{closeSheet();showPage('shared');}})}]}
 };
