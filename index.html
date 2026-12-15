@@ -45,8 +45,9 @@ h1{font-size:calc(18px*var(--fs,1));font-weight:600;margin:0}
 .empty{text-align:center;padding:36px 12px;color:var(--muted)}
 .empty b{display:block;color:var(--ink);font-size:calc(18px*var(--fs,1));margin-bottom:4px}
 .fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(18px + env(safe-area-inset-bottom));background:var(--accent);color:var(--btn-ink);border:0;border-radius:28px;padding:14px 22px;font-weight:700;font-size:calc(16px*var(--fs,1));box-shadow:0 4px 14px rgba(0,0,0,.45)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--bg);width:100%;max-width:560px;max-height:94vh;max-height:94%;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:center;justify-content:center;padding:14px 12px 9vh}
+.ov:has(.sheet.nfull){padding:0}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:100%;overflow:auto;border-radius:18px;padding:16px 16px 20px}
 .sheet h2{font-size:calc(18px*var(--fs,1));margin:0 0 10px;font-weight:600}
 .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:8px}
 .opt .ic{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:calc(20px*var(--fs,1));flex:0 0 auto}
@@ -157,11 +158,11 @@ header .monthnav b{min-width:120px}
 .xt .a small{display:block;font-weight:400;color:var(--muted);font-size:calc(12px*var(--fs,1))}
 .cv{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 6px 4px 4px;flex:none;transition:transform .15s}
 .xr.o .cv{transform:rotate(-135deg);margin-bottom:-2px}
-.xd{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin:0 2px 12px}
+.xd{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:0 2px 12px}
 .xr.o .xd{display:block}
-.dl{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:calc(14px*var(--fs,1))}
+.dl{display:flex;justify-content:space-between;gap:16px;padding:11px 0;line-height:1.5;font-size:calc(14px*var(--fs,1))}
 .dl span:first-child{color:var(--muted);flex:none}
-.dl span:last-child{text-align:right;overflow-wrap:anywhere}
+.dl span:last-child{text-align:right;overflow-wrap:anywhere;white-space:pre-wrap}
 .tag{font-size:calc(12px*var(--fs,1));padding:1px 8px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
 .xe{margin:6px 0 8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 24px;font-weight:600}
 .vlink{background:none;border:0;color:var(--accent);font-weight:600;padding:0}
@@ -194,7 +195,7 @@ header>*{grid-row:1}
 .bta{width:100%;min-height:130px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;font-size:calc(16px*var(--fs,1));resize:vertical}
 .card,.xd,.chip,.pc,.btn,input,textarea,select,.bdata,.guide{border-color:var(--edge)}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
-.sheet{border-top:1px solid var(--edge)}
+.sheet{border:1px solid var(--edge)}
 .drh svg{width:176px;height:auto;display:block;color:var(--ink);--bgc:var(--bg)}
 .drh{margin:6px 10px 22px}
 .drb{padding:15px 14px;border-radius:10px}
@@ -521,12 +522,12 @@ header>*{grid-row:1}
 .lseg{display:flex;gap:8px;margin:4px 0 10px}
 .lseg button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;color:var(--muted)}
 .lseg button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
-.ldl{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:calc(15px*var(--fs,1))}
+.ldl{display:flex;justify-content:space-between;gap:14px;padding:12px 0;line-height:1.5;border-bottom:1px solid var(--line);font-size:calc(15px*var(--fs,1))}.ldl span:last-child{white-space:pre-wrap}.srow .s{white-space:pre-line}
 .ldl span:first-child{color:var(--muted);flex:none}
 .ldl span:last-child{text-align:right;font-weight:600}
 .xr .s .tag{margin-left:4px}
 .ldl.w,.dl.w{display:block}
-.ldl.w span:last-child,.dl.w span:last-child{display:block;text-align:left;margin-top:3px;overflow-wrap:anywhere}
+.ldl.w span:last-child,.dl.w span:last-child{display:block;text-align:left;margin-top:6px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
 .pfm{margin-top:6px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:calc(13px*var(--fs,1));color:var(--muted);overflow-wrap:anywhere}
 .pfn{margin-top:6px;font-size:calc(13px*var(--fs,1));color:var(--accent)}
 .pfb{display:flex;gap:8px;margin-top:8px}
@@ -717,7 +718,7 @@ function parseWhen(text,now){
   else if(hh!==null){dt=new Date(now.getFullYear(),now.getMonth(),now.getDate(),hh,mm);}
   else dt=new Date(now);
   if(isNaN(+dt))dt=new Date(now);
-  return {ts:+dt,exact:found||hh!==null};
+  return {ts:+dt,exact:found||hh!==null,timed:hh!==null};
 }
 
 function firstAmount(text){
@@ -2257,7 +2258,7 @@ function normLoan(x){
   const amount=Number(x.amount);if(!(amount>0))return null;
   const rate=Number(x.rate)>0?Math.min(1000,Number(x.rate)):0;
   const pays=(Array.isArray(x.pays)?x.pays:[]).filter(p=>p&&p.id&&Number(p.amount)>0&&isFinite(Number(p.ts))).slice(0,2000).map(p=>({id:String(p.id),amount:r2(Number(p.amount)),ts:Number(p.ts),note:String(p.note||'').slice(0,300),...(p.pf?{pf:true}:{}),...(p.msg?{msg:String(p.msg).slice(0,600)}:{}),...(p.mo?{mo:true}:{}),...(p.pl?{pl:String(p.pl).slice(0,80)}:{}),...(p.code?{code:String(p.code).slice(0,40)}:{}),...(Number(p.fee)>0?{fee:r2(Number(p.fee))}:{}),...(p.md&&MEDIA.includes(p.md)?{md:p.md}:{})}));
-  return {id:String(x.id),side:x.side==='lent'?'lent':'borrowed',who:String(x.who||'').trim().slice(0,40)||'Someone',amount:r2(amount),why:String(x.why||'').slice(0,120),where:String(x.where||'').slice(0,80),medium:MEDIA.includes(x.medium)?x.medium:'M-Pesa',ts:isFinite(Number(x.ts))?Number(x.ts):Date.now(),due:/^\d{4}-\d{2}-\d{2}$/.test(x.due||'')?x.due:'',rate,mode:['once','month','year'].includes(x.mode)?x.mode:'once',pays,...(x.pf?{pf:true}:{}),...(x.msg?{msg:String(x.msg).slice(0,600)}:{}),...(x.src?{src:String(x.src).slice(0,40)}:{})};
+  return {id:String(x.id),side:x.side==='lent'?'lent':'borrowed',who:String(x.who||'').trim().slice(0,40)||'Someone',amount:r2(amount),why:String(x.why||'').slice(0,300),where:String(x.where||'').slice(0,80),medium:MEDIA.includes(x.medium)?x.medium:'M-Pesa',ts:isFinite(Number(x.ts))?Number(x.ts):Date.now(),due:/^\d{4}-\d{2}-\d{2}$/.test(x.due||'')?x.due:'',rate,mode:['once','month','year'].includes(x.mode)?x.mode:'once',pays,...(x.pf?{pf:true}:{}),...(x.msg?{msg:String(x.msg).slice(0,600)}:{}),...(x.src?{src:String(x.src).slice(0,40)}:{})};
 }
 try{const a=JSON.parse(localStorage.getItem(LKEY)||'[]');if(Array.isArray(a))loans=a.map(normLoan).filter(Boolean);}catch(e){loans=[];}
 function lnMonths(a,b){const x=new Date(a),y=new Date(b);let m=(y.getFullYear()-x.getFullYear())*12+(y.getMonth()-x.getMonth());if(y.getDate()<x.getDate())m--;return Math.max(0,m);}
@@ -2847,7 +2848,7 @@ function pfBox(host,key,rec,label,onRead){
     else if(a==='no'){st.edit=false;draw();}
     else if(a==='use'){
       const t=host.querySelector('#pf-t').value.trim().slice(0,600);st.msg=t;st.note='';st.edit=false;
-      if(t){const p=parseMessage(t);if(p.amount!==null){const w=parseWhen(t);st.note='Message read: KES '+money(p.amount)+(w.exact?' · '+stDate(p.ts):'')+(p.code?' · '+p.code:'');if(onRead)onRead(p,w.exact);}else st.note='Saved. No amount found in that message, so nothing was filled in.';}
+      if(t){const p=parseMessage(t);if(p.amount!==null){const w=parseWhen(t);st.note='Message read: KES '+money(p.amount)+(w.exact?' · '+stDate(p.ts):'')+(p.code?' · '+p.code:'');if(onRead)onRead(p,w.exact,w);}else st.note='Saved. No amount found in that message, so nothing was filled in.';}
       draw();
     }
     else if(a==='photo'){
@@ -2901,7 +2902,7 @@ function openLoanForm(l,sideIn){
    +'<label for="ln-who" id="ln-wl"></label><input id="ln-who" maxlength="40" autocomplete="off" placeholder="Marcus" value="'+esc(l?l.who:'')+'">'
    +(names.length?'<div class="chips" id="ln-nm" style="margin-top:8px">'+names.map(n=>chip(false,n,n)).join('')+'</div>':'')
    +'<label for="ln-a">Amount (KES)</label><input id="ln-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(l?esc(String(l.amount)):'')+'">'
-   +'<label for="ln-why">Why</label><input id="ln-why" maxlength="120" autocomplete="off" placeholder="Birthday present" value="'+esc(l?l.why:'')+'">'
+   +'<label for="ln-why">Why</label><textarea id="ln-why" class="pyn" rows="2" maxlength="300" placeholder="Birthday present">'+esc(l?l.why:'')+'</textarea>'
    +'<label for="ln-wh">Where it went (optional)</label><input id="ln-wh" maxlength="80" autocomplete="off" placeholder="Hardware shop" value="'+esc(l?l.where:'')+'">'
    +'<label>How it was sent</label><div class="chips" id="ln-med">'+MEDIA.map(m=>chip(m===med,m,m)).join('')+'</div>'
    +'<label for="ln-d">Date</label>'+pkField('ln-d','date',ymd(l?l.ts:Date.now()))
@@ -2910,6 +2911,7 @@ function openLoanForm(l,sideIn){
    +'<div id="ln-ib"'+(useInt?'':' hidden')+'><label for="ln-r">Percentage</label><input id="ln-r" inputmode="decimal" autocomplete="off" placeholder="10" value="'+(l&&l.rate>0?esc(String(l.rate)):'')+'"><label>Charged</label><div class="chips" id="ln-md">'+chip(mode==='once','once','Once')+chip(mode==='month','month','Every month')+chip(mode==='year','year','Every year')+'</div><div class="muted" id="ln-ip" style="margin-top:8px"></div></div>'
    +'<div id="ln-pf"></div><div class="ferr" id="ln-e" hidden></div><button type="button" class="btn pri" id="ln-s">Save</button>'+(l?'<button type="button" class="btn" id="ln-x" style="color:var(--danger)">Delete loan</button>':'')+'<button type="button" class="btn" id="ln-c">Cancel</button>');
   pkWire(s);
+  s.querySelectorAll('textarea.pyn').forEach(t=>{const g=()=>{t.style.height='auto';t.style.height=Math.max(48,t.scrollHeight)+'px';};t.addEventListener('input',g);setTimeout(g,0);});
   const q=x=>s.querySelector(x),er=m=>{const e=q('#ln-e');e.textContent=m;e.hidden=false;};
   const lab=()=>{q('#ln-wl').textContent=side==='borrowed'?'Borrowed from (who)':'Lent to (who)';};lab();
   const grp=(id,fn)=>{const c=q(id);if(c)c.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;fn(b.dataset.v,b);if(id!=='#ln-nm')c.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));};};
@@ -2920,7 +2922,8 @@ function openLoanForm(l,sideIn){
   grp('#ln-int',v=>{useInt=v==='yes';q('#ln-ib').hidden=!useInt;prev();});grp('#ln-md',v=>{mode=v;prev();});
   q('#ln-a').oninput=prev;q('#ln-r').oninput=prev;prev();
   q('#ln-nodue').onclick=()=>pkSet(q('#ln-due'),'');
-  const box=pfBox(q('#ln-pf'),pfKey(lid),l,'Proof of payment',(p,hd)=>{if(!(numOf(q('#ln-a').value)>0)){q('#ln-a').value=String(p.amount);prev();}if(hd)pkSet(q('#ln-d'),ymd(p.ts));if(side==='lent'&&p.person&&!q('#ln-who').value.trim())q('#ln-who').value=p.place;});
+  let pts=0;
+  const box=pfBox(q('#ln-pf'),pfKey(lid),l,'Proof of payment',(p,hd,w)=>{pts=(w&&w.timed)?p.ts:0;if(!(numOf(q('#ln-a').value)>0)){q('#ln-a').value=String(p.amount);prev();}if(hd)pkSet(q('#ln-d'),ymd(p.ts));if(side==='lent'&&p.person&&!q('#ln-who').value.trim())q('#ln-who').value=p.place;});
   q('#ln-c').onclick=()=>{closeSheet();if(l)openLoan(l.id);};
   q('#ln-s').onclick=async()=>{
     const who=q('#ln-who').value.trim(),a=numOf(q('#ln-a').value),r=parseFloat(String(q('#ln-r').value).replace(',','.'));
@@ -2928,7 +2931,7 @@ function openLoanForm(l,sideIn){
     if(!(a>0))return er('Enter the amount.');
     if(useInt&&!(r>0))return er('Enter the interest percentage, or choose No interest.');
     const sb=q('#ln-s');if(sb.dataset.b)return;sb.dataset.b='1';const pf=await pfCommit(pfKey(lid),box);
-    const o=normLoan({id:lid,pf:pf.pf,msg:pf.msg,side,who,amount:a,why:q('#ln-why').value.trim(),where:q('#ln-wh').value.trim(),medium:med,ts:lnTs(q('#ln-d').value||ymd(Date.now()),l&&l.ts),due:q('#ln-due').value||'',rate:useInt?r:0,mode,pays:l?l.pays:[]});
+    const o=normLoan({id:lid,pf:pf.pf,msg:pf.msg,side,who,amount:a,why:q('#ln-why').value.trim(),where:q('#ln-wh').value.trim(),medium:med,ts:(pts&&ymd(pts)===q('#ln-d').value)?pts:lnTs(q('#ln-d').value||ymd(Date.now()),l&&l.ts),due:q('#ln-due').value||'',rate:useInt?r:0,mode,pays:l?l.pays:[]});
     if(l)loans=loans.map(x=>x.id===o.id?o:x);else loans.push(o);
     persistLoans();closeSheet();lnTab=o.side==='borrowed'?'owe':'me';if(page!=='loans')showPage('loans');else renderLoans();openLoan(o.id);
   };
@@ -2942,14 +2945,14 @@ function openPayForm(l,p){
   const c=lnCalc(l),b=l.side==='borrowed';let armed=false;
   const s=openSheet('<h2>'+(p?'Edit payment':(b?'Add a payment':'Payment received'))+'</h2><div class="muted">'+esc(lnWho(l))+' · '+(c.done?'nothing left':'KES '+esc(money(c.remaining))+' left')+'</div><label for="py-a">Amount (KES)</label><input id="py-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(p?esc(String(p.amount)):'')+'">'+(!p&&!c.done?'<div class="chips" style="margin-top:8px"><button type="button" class="chip" id="py-all">All of it · '+esc(money(c.remaining))+'</button></div>':'')+'<label for="py-d">Date</label>'+pkField('py-d','date',ymd(p?p.ts:Date.now()))+'<div id="py-rd"></div><label for="py-n">Note (optional)</label><textarea id="py-n" class="pyn" rows="2" maxlength="300" autocomplete="off">'+esc(p?p.note:'')+'</textarea><div class="muted" id="py-nc" style="text-align:right;font-size:12px"></div><div id="py-pf"></div>'+(b?'<button type="button" class="chip tk" id="py-mo" aria-pressed="false">Also record in Money Out</button><div class="muted" style="margin-top:4px">Adds this payment to Money Out as a loan payment. Edit or delete the payment and the entry follows.</div>':'')+'<div class="ferr" id="py-e" hidden></div><button type="button" class="btn pri" id="py-s">Save</button>'+(p?'<button type="button" class="btn" id="py-r">Receipt</button><button type="button" class="btn" id="py-x" style="color:var(--danger)">Delete payment</button>':'')+'<button type="button" class="btn" id="py-c">Cancel</button>');
   pkWire(s);const q=x=>s.querySelector(x);
-  const pm={pl:(p&&p.pl)||'',code:(p&&p.code)||'',fee:(p&&p.fee)||0,md:(p&&p.md)||'',person:false,ts:0};
+  const pm={pl:(p&&p.pl)||'',code:(p&&p.code)||'',fee:(p&&p.fee)||0,md:(p&&p.md)||'',person:false,ts:0,tm:0};
   const rd=()=>{const h=q('#py-rd');if(!(pm.pl||pm.code||pm.fee>0)){h.innerHTML='';return;}const amt=numOf(q('#py-a').value);
-    h.innerHTML='<div class="rdc"><b>Read from your message</b>'+(pm.pl?'<div><span>'+(pm.person?'Sent to':'Paid to')+'</span><span>'+esc(pm.pl)+'</span></div>':'')+(amt>0?'<div><span>Amount</span><span>KES '+esc(money(amt))+'</span></div>':'')+(pm.fee>0?'<div><span>Fee</span><span>KES '+esc(money(pm.fee))+'</span></div>':'')+((pm.md||pm.ts)?'<div><span>How</span><span>'+esc((pm.md||'')+(pm.ts?(pm.md?' · ':'')+stDate(pm.ts)+', '+stTime(pm.ts):''))+'</span></div>':'')+(pm.code?'<div><span>Code</span><span>'+esc(pm.code)+'</span></div>':'')+'</div>';};let mo=b?(p?!!p.mo:true):false;
+    h.innerHTML='<div class="rdc"><b>Read from your message</b>'+(pm.pl?'<div><span>'+(pm.person?'Sent to':'Paid to')+'</span><span>'+esc(pm.pl)+'</span></div>':'')+(amt>0?'<div><span>Amount</span><span>KES '+esc(money(amt))+'</span></div>':'')+(pm.fee>0?'<div><span>Fee</span><span>KES '+esc(money(pm.fee))+'</span></div>':'')+((pm.md||pm.ts)?'<div><span>How</span><span>'+esc((pm.md||'')+(pm.ts?(pm.md?' · ':'')+stDate(pm.ts)+(pm.tm?', '+stTime(pm.tm):''):''))+'</span></div>':'')+(pm.code?'<div><span>Code</span><span>'+esc(pm.code)+'</span></div>':'')+'</div>';};let mo=b?(p?!!p.mo:true):false;
   const nt=q('#py-n'),grow=()=>{nt.style.height='auto';nt.style.height=Math.max(48,nt.scrollHeight)+'px';q('#py-nc').textContent=nt.value.length+' of 300';};
   nt.oninput=grow;setTimeout(grow,0);q('#py-a').addEventListener('input',()=>rd());rd();
   const mt=q('#py-mo'),dm=()=>{if(!mt)return;mt.classList.toggle('on',mo);mt.textContent=(mo?'✓ ':'')+'Also record in Money Out';mt.setAttribute('aria-pressed',String(mo));};dm();if(mt)mt.onclick=()=>{mo=!mo;dm();};
   const al=q('#py-all');if(al)al.onclick=()=>{q('#py-a').value=String(c.remaining);};
-  const box=pfBox(q('#py-pf'),pfKey(pid),p,'Proof of payment',(m,hd)=>{if(!(numOf(q('#py-a').value)>0))q('#py-a').value=String(m.amount);if(hd)pkSet(q('#py-d'),ymd(m.ts));const gen=['M-Pesa payment','Bank payment','Card purchase'].includes(m.place);pm.pl=gen?'':m.place;pm.code=m.code||'';pm.fee=m.fee||0;pm.md=m.medium||'';pm.person=!!m.person;pm.ts=hd?m.ts:0;
+  const box=pfBox(q('#py-pf'),pfKey(pid),p,'Proof of payment',(m,hd,w)=>{if(!(numOf(q('#py-a').value)>0))q('#py-a').value=String(m.amount);if(hd)pkSet(q('#py-d'),ymd(m.ts));const gen=['M-Pesa payment','Bank payment','Card purchase'].includes(m.place);pm.pl=gen?'':m.place;pm.code=m.code||'';pm.fee=m.fee||0;pm.md=m.medium||'';pm.person=!!m.person;pm.ts=hd?m.ts:0;pm.tm=(w&&w.timed)?m.ts:0;
     if(!nt.value.trim()){let t;
       if(b){const parts=[pm.md,pm.code,pm.fee>0?'fee KES '+money(pm.fee):''].filter(Boolean);t=(pm.pl?(m.person?'Sent to ':'Spent at ')+pm.pl:'Paid')+(parts.length?' ('+parts.join(', ')+')':'')+'. Counts as a payment on the loan from '+l.who+'.';}
       else t=(pm.pl?'Paid to '+pm.pl:'')+(m.code?(pm.pl?' · ':'')+m.code:'');
@@ -2960,7 +2963,7 @@ function openPayForm(l,p){
     const a=numOf(q('#py-a').value);const e=q('#py-e');
     if(!(a>0)){e.textContent='Enter the amount.';e.hidden=false;return;}
     const sb=q('#py-s');if(sb.dataset.b)return;sb.dataset.b='1';const pf=await pfCommit(pfKey(pid),box);
-    const o={id:pid,pf:pf.pf,msg:pf.msg,amount:r2(a),ts:lnTs(q('#py-d').value||ymd(Date.now()),p&&p.ts),note:q('#py-n').value.trim(),...(mo?{mo:true}:{}),...(pm.pl?{pl:pm.pl}:{}),...(pm.code?{code:pm.code}:{}),...(pm.fee>0?{fee:pm.fee}:{}),...(pm.md?{md:pm.md}:{})};
+    const o={id:pid,pf:pf.pf,msg:pf.msg,amount:r2(a),ts:(pm.tm&&ymd(pm.tm)===q('#py-d').value)?pm.tm:lnTs(q('#py-d').value||ymd(Date.now()),p&&p.ts),note:q('#py-n').value.trim(),...(mo?{mo:true}:{}),...(pm.pl?{pl:pm.pl}:{}),...(pm.code?{code:pm.code}:{}),...(pm.fee>0?{fee:pm.fee}:{}),...(pm.md?{md:pm.md}:{})};
     l.pays=p?l.pays.map(x=>x.id===o.id?o:x):l.pays.concat([o]);persistLoans();closeSheet();if(page==='loans')renderLoans();openLoan(l.id);
   };
   const rb=q('#py-r');if(rb)rb.onclick=()=>openDoc({sp:null,head:'Receipt',file:'Loan receipt '+l.who,model:(pp,i)=>lnRcModel(l,p,i)});
