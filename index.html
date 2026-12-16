@@ -349,6 +349,8 @@ header>*{grid-row:1}
 .spw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .spn{opacity:0}.spn svg{display:block;width:100%;height:auto;color:var(--ink)}
 .sph{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;color:var(--ink)}
+.spr{position:absolute;left:0;top:0;border-radius:50%;border:2px solid #9FAF70;opacity:0;pointer-events:none}
+.spf{position:absolute;inset:0;background:#9FAF70;opacity:0;pointer-events:none}
 .wtop{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 20px 0}
 .wtop svg{width:86px;height:auto;display:block;color:var(--ink);--bgc:var(--bg)}
 .wtrack{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -1424,31 +1426,51 @@ function openDrawer(){
   document.body.appendChild(d);
 }
 const SPL_HEADRE=/<g transform="translate\(104\.09,40\.95\) scale\(1\.27\)">([\s\S]*?)<\/g>/;
+const SPL_KEY='wiw.splash.v1',SPL_FLASH='#9FAF70';
 function showSplash(){
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||(!/[?&]splash=1/.test(location.search)&&navigator.webdriver))return;
+  const sm=location.search.match(/[?&]splash=(\w+)/);
+  if(reduce||(!sm&&navigator.webdriver))return;
+  if(/[#&]j=/.test(location.hash)||/[?&](title|text|url)=/.test(location.search))return;
   const hm=LOGO.match(SPL_HEADRE);if(!hm||!document.body.animate)return;
+  const day=new Date().toLocaleDateString('en-CA');let last='';try{last=localStorage.getItem(SPL_KEY)||'';}catch(e){}
+  const short=sm&&(sm[1]==='1'||sm[1]==='2')?sm[1]==='2':last===day;
+  if(!short){try{localStorage.setItem(SPL_KEY,day);}catch(e){}}
   const probe=document.createElement('div');probe.style.background='var(--bg)';document.body.appendChild(probe);
   const bc=(getComputedStyle(probe).backgroundColor.match(/\d+/g)||[244,238,228]).map(Number);probe.remove();
   const dark=(0.2126*bc[0]+0.7152*bc[1]+0.0722*bc[2])<90;
   const cols=dark?['#1f8f72','#B8962F','#9A6E4A']:['#2bb38c','#EBC75A','#C9936A'],ops=dark?[.8,.75,.75]:[.85,.9,.85],mb=dark?'normal':'multiply';
+  const BL=[[66,120,66,1],[118,168,58,2.3],[58,200,50,4.1]];
   const blob=(cx,cy,r,sd)=>{let d='';for(let i=0;i<64;i++){const a=i/64*6.2832,k=1+.16*Math.sin(3*a+sd)+.09*Math.sin(5*a+sd*2)+.05*Math.sin(9*a+sd*3);d+=(i?'L':'M')+(cx+Math.cos(a)*r*k).toFixed(1)+' '+(cy+Math.sin(a)*r*k).toFixed(1);}return d+'Z';};
   const W=innerWidth,H=innerHeight,Wm=Math.min(W*.78,300);
   const ov=document.createElement('div');ov.className='spl';ov.setAttribute('aria-hidden','true');
-  ov.innerHTML='<svg class="spd" viewBox="0 0 170 300" preserveAspectRatio="xMidYMid slice"><path d="'+blob(70,110,66,1)+'" fill="'+cols[0]+'" opacity="'+ops[0]+'" style="mix-blend-mode:'+mb+'"/><path d="'+blob(115,160,58,2.3)+'" fill="'+cols[1]+'" opacity="'+ops[1]+'" style="mix-blend-mode:'+mb+'"/><path d="'+blob(60,195,50,4.1)+'" fill="'+cols[2]+'" opacity="'+ops[2]+'" style="mix-blend-mode:'+mb+'"/></svg>'
-    +'<div class="spw"><div class="spn" style="width:'+Wm+'px">'+LOGO.replace(SPL_HEADRE,'<circle id="spdot" cx="104.09" cy="29" r="4.6" fill="currentColor"/>')+'</div></div>'
-    +'<svg class="sph" viewBox="-10.5 -19.2 21 19.6" aria-hidden="true">'+hm[1]+'</svg>';
+  ov.innerHTML='<svg class="spd" viewBox="0 0 170 300" preserveAspectRatio="xMidYMid slice">'+BL.map((b,i)=>'<path d="'+blob(b[0],b[1],b[2],b[3])+'" fill="'+cols[i]+'" style="mix-blend-mode:'+mb+';opacity:0"/>').join('')+'</svg>'
+    +'<div class="spw"><div class="spn" style="width:'+Wm+'px">'+LOGO.replace(SPL_HEADRE,'<circle id="spdot" cx="104.09" cy="29" r="4.6" fill="none"/>')+'</div></div>'
+    +'<svg class="sph" viewBox="-10.5 -19.2 21 19.6" aria-hidden="true">'+hm[1]+'</svg><div class="spr"></div><div class="spf"></div>';
   document.body.appendChild(ov);
-  const nm=ov.querySelector('.spn'),hd=ov.querySelector('.sph'),dot=ov.querySelector('#spdot'),pr=ov.querySelectorAll('.spd path');
+  const nm=ov.querySelector('.spn'),hd=ov.querySelector('.sph'),dot=ov.querySelector('#spdot'),pr=[...ov.querySelectorAll('.spd path')],rg=ov.querySelector('.spr'),fl=ov.querySelector('.spf');
+  const ink=getComputedStyle(hd).color;
   const dr=dot.getBoundingClientRect(),dcx=dr.left+dr.width/2,dcy=dr.top+dr.height/2;
-  const w0=Math.min(W*.4,170),h0=w0*19.6/21,sx=W/2-w0/2,sy=H*.2,fw=21*1.27*Wm/248,k=fw/w0,tx=dcx-k*w0/2,ty=dcy-k*h0/2;
+  const w0=Math.min(W*.4,170),h0=w0*19.6/21,hx=W/2,hy=H*.45,sx=hx-w0/2,sy=hy-h0/2,fw=21*1.27*Wm/248,k=fw/w0,tx=dcx-k*w0/2,ty=dcy-k*h0/2;
   hd.style.width=w0+'px';hd.style.height=h0+'px';
-  const T=2800,dy=H*.27,ez='cubic-bezier(.45,0,.2,1)',tr=(x,y,sc)=>'translate('+x+'px,'+y+'px) scale('+sc+')';
-  pr.forEach((e,i)=>e.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:900,delay:i*120,easing:'ease-out',fill:'both'}));
-  nm.animate([{offset:0,opacity:0,transform:'translateY('+(dy+12)+'px)'},{offset:.18,opacity:0,transform:'translateY('+(dy+12)+'px)',easing:'ease-out'},{offset:.34,opacity:1,transform:'translateY('+dy+'px)'},{offset:.4,opacity:1,transform:'translateY('+dy+'px)',easing:ez},{offset:.72,opacity:1,transform:'none'},{offset:1,opacity:1,transform:'none'}],{duration:T,fill:'both'});
-  hd.animate([{offset:0,opacity:0,transform:tr(sx,sy,1)},{offset:.04,opacity:1,transform:tr(sx,sy,1)},{offset:.4,opacity:1,transform:tr(sx,sy,1),easing:ez},{offset:.72,opacity:1,transform:tr(tx,ty,k)},{offset:1,opacity:1,transform:tr(tx,ty,k)}],{duration:T,fill:'both'});
-  dot.animate([{offset:0,opacity:1},{offset:.7,opacity:1},{offset:.74,opacity:0},{offset:1,opacity:0}],{duration:T,fill:'both'});
-  const out=ov.animate([{offset:0,opacity:1},{offset:.9,opacity:1},{offset:1,opacity:0}],{duration:T,fill:'both'});
+  const FULL=8800,T=short?2200:FULL,o=ms=>+(ms/FULL).toFixed(5),io='cubic-bezier(.45,0,.2,1)',eo='cubic-bezier(.2,.7,.2,1)';
+  const tr=(x,y,sc)=>'translate('+x+'px,'+y+'px) scale('+sc+')',opt={duration:T,fill:'both'};
+  const S=tr(sx,sy,1),F=tr(tx,ty,k),Pk=tr(dcx-k*w0*.65,dcy-k*h0*.65,k*1.3);
+  const hk=(ms,tf,op,bl,col,ease)=>{const x={offset:o(ms),transform:tf,opacity:op,filter:'blur('+bl+'px)',color:col};if(ease)x.easing=ease;return x;};
+  hd.animate([hk(0,S,0,10,ink),hk(1100,S,0,10,ink,eo),hk(2600,S,1,0,ink),hk(4000,S,1,0,cols[0]),hk(4250,S,1,0,cols[1]),hk(4500,S,1,0,cols[2]),hk(4900,S,1,0,ink,io),hk(5950,S,1,0,ink,io),hk(7350,F,1,0,ink,'ease-out'),hk(7500,Pk,1,0,ink,'ease-in'),hk(7700,F,1,0,ink),hk(8400,F,1,0,ink),hk(8800,F,0,0,ink)],opt);
+  const dy=H*.17,fu=H*.03,ty0='translateY('+(dy+fu)+'px)',ty1='translateY('+dy+'px)';
+  nm.animate([{offset:0,opacity:0,transform:ty0},{offset:o(5100),opacity:0,transform:ty0,easing:'ease-out'},{offset:o(5800),opacity:1,transform:ty1},{offset:o(5950),opacity:1,transform:ty1,easing:io},{offset:o(7350),opacity:1,transform:'translateY(0px)'},{offset:1,opacity:1,transform:'translateY(0px)'}],opt);
+  const sc=Math.max(W/170,H/300),ox=(W-170*sc)/2,oy=(H-300*sc)/2;
+  pr.forEach((e,j)=>{
+    const b=BL[j],dx=(hx-(ox+b[0]*sc))/sc,dy2=(hy-(oy+b[1]*sc))/sc,st=200+700*j,ss=3000+250*j,op=ops[j];
+    const A='translate(0px,0px) scale(0)',B='translate(0px,0px) scale(1)',C='translate('+dx+'px,'+dy2+'px) scale(.05)';
+    e.animate([{offset:0,opacity:0,transform:A},{offset:o(st),opacity:op,transform:A,easing:eo},{offset:o(st+1300),opacity:op,transform:B},{offset:o(ss),opacity:op,transform:B,easing:io},{offset:o(ss+1000),opacity:op,transform:C},{offset:o(ss+1050),opacity:0,transform:C},{offset:1,opacity:0,transform:C}],opt);
+  });
+  const rs=Math.max(44,Math.round(fw*2.4)),rt=z=>tr(dcx-rs/2,dcy-rs/2,z);
+  rg.style.width=rg.style.height=rs+'px';
+  rg.animate([{offset:0,opacity:0,transform:rt(.4)},{offset:o(7350),opacity:0,transform:rt(.4)},{offset:o(7500),opacity:.9,transform:rt(.9)},{offset:o(8100),opacity:0,transform:rt(4.5)},{offset:1,opacity:0,transform:rt(4.5)}],opt);
+  fl.animate([{offset:0,opacity:0},{offset:o(7350),opacity:0},{offset:o(7500),opacity:.7},{offset:o(7950),opacity:0},{offset:1,opacity:0}],opt);
+  const out=ov.animate([{offset:0,opacity:1},{offset:o(8400),opacity:1},{offset:1,opacity:0}],opt);
   out.onfinish=()=>ov.remove();ov.onclick=()=>ov.remove();setTimeout(()=>{if(ov.parentNode)ov.remove();},T+700);
 }
 function showWelcome(withSplash){
