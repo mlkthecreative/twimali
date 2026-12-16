@@ -324,8 +324,9 @@ header>*{grid-row:1}
 .heroln{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px}
 .hic{display:flex;justify-content:center;gap:26px;margin:14px 0 4px}
 .hib{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted)}
-.hio{width:46px;height:46px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
-.hio svg{width:23px;height:23px}
+.hio{position:relative;width:62px;height:62px;color:var(--accent);display:flex;align-items:center;justify-content:center}
+.hio .spt{position:absolute;inset:0;width:100%;height:100%;fill:var(--accent-soft);stroke:var(--accent-soft);stroke-width:7;stroke-linejoin:round}
+.hio .ic{position:relative;width:26px;height:26px}
 .hil{font-size:calc(12px*var(--fs,1));font-weight:600}
 .ysum{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:10px 0 4px}
 .ysum .yr{padding:9px 0;align-items:center}.ysum .yr:last-child{border:0}
@@ -341,10 +342,13 @@ header>*{grid-row:1}
 .pchips .chip{padding:7px 12px;font-size:calc(14px*var(--fs,1))}
 /* welcome flow */
 .wel{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;overflow:hidden}
-.wsplash{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:var(--bg);animation:wsout .6s ease 1.5s forwards}
-.wsplash svg{width:230px;height:auto;display:block;color:var(--ink);--bgc:var(--bg);animation:wsin .7s ease both}
-@keyframes wsin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-@keyframes wsout{to{opacity:0;visibility:hidden}}
+/* splash */
+.spl{position:fixed;inset:0;z-index:100000;background:var(--bg);color:var(--ink);--bgc:var(--bg);overflow:hidden}
+.spd{position:absolute;inset:0;width:100%;height:100%}
+.spd path{transform-box:fill-box;transform-origin:center}
+.spw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.spn{opacity:0}.spn svg{display:block;width:100%;height:auto;color:var(--ink)}
+.sph{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;color:var(--ink)}
 .wtop{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 20px 0}
 .wtop svg{width:86px;height:auto;display:block;color:var(--ink);--bgc:var(--bg)}
 .wtrack{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -951,7 +955,7 @@ function renderHome(list){
       ?'<button type="button" class="pxb" data-act="reveal" aria-label="Total is hidden. Tap to show it"><canvas id="pxc" width="'+pw+'" height="7" data-t="'+esc(amtTxt)+'" style="width:'+(pw*6)+'px"></canvas></button>'
       :'<button type="button" class="pxb" data-act="reveal" aria-label="Tap to hide the total"><span class="heroamt">'+esc(amtTxt)+'</span></button>')
     +'<div class="herosub">Money out · '+list.length+(list.length===1?' entry':' entries')+'</div>'
-    +'<div class="hic">'+(not>0.004?'<button type="button" class="hib" data-act="yours" aria-label="Yours and not yours"><span class="hio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-7M12 13l-6-6M12 13l6-6M6 7v3M6 7h3M18 7v3M18 7h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hil">Yours</span></button>':'')+'<button type="button" class="hib" data-act="brk" aria-label="Breakdown"><span class="hio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 4.2A8.5 8.5 0 1 0 19.8 14H10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="hil">Breakdown</span></button><button type="button" class="hib" data-act="learn" aria-label="Learn how to use"><span class="hio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9M12 17v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="hil">Guide</span></button></div></div>';
+    +'<div class="hic">'+(not>0.004?'<button type="button" class="hib" data-act="yours" aria-label="Yours and not yours"><span class="hio"><svg class="spt" viewBox="0 0 64 64" aria-hidden="true"><polygon points="14,10 38,6 54,18 52,42 34,54 12,46 6,26"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5M14 10.5a1.5 1.5 0 0 1 3 0v1.5M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7a70 70 0 0 1-.196-.3c-.312-.479-1.407-2.388-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.867 1.867 0 0 1 2.28.28l1.47 1.47" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hil">Yours</span></button>':'')+'<button type="button" class="hib" data-act="brk" aria-label="Breakdown"><span class="hio"><svg class="spt" viewBox="0 0 64 64" aria-hidden="true"><polygon points="10,14 30,6 50,12 56,32 44,52 22,54 8,40"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.5V5.5A8 8 0 1 0 18.5 13.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.5 10.5V2.5A8 8 0 0 1 21.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="hil">Breakdown</span></button><button type="button" class="hib" data-act="learn" aria-label="Learn how to use"><span class="hio"><svg class="spt" viewBox="0 0 64 64" aria-hidden="true"><polygon points="8,20 26,8 46,10 56,28 48,50 28,56 10,44"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9M12 17v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="hil">Guide</span></button></div></div>';
   if(veil){drawPx();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawPx);}
   let h='',cur='';const dayTot={};
   for(const e of list){const k=new Date(e.ts).toDateString();dayTot[k]=(dayTot[k]||0)+tot(e);}
@@ -1419,6 +1423,34 @@ function openDrawer(){
   d.onclick=e=>{const b=e.target.closest('[data-p],[data-x]');if(b||e.target===d)d.remove();if(b)navGo(b);};
   document.body.appendChild(d);
 }
+const SPL_HEADRE=/<g transform="translate\(104\.09,40\.95\) scale\(1\.27\)">([\s\S]*?)<\/g>/;
+function showSplash(){
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||(!/[?&]splash=1/.test(location.search)&&navigator.webdriver))return;
+  const hm=LOGO.match(SPL_HEADRE);if(!hm||!document.body.animate)return;
+  const probe=document.createElement('div');probe.style.background='var(--bg)';document.body.appendChild(probe);
+  const bc=(getComputedStyle(probe).backgroundColor.match(/\d+/g)||[244,238,228]).map(Number);probe.remove();
+  const dark=(0.2126*bc[0]+0.7152*bc[1]+0.0722*bc[2])<90;
+  const cols=dark?['#1f8f72','#B8962F','#9A6E4A']:['#2bb38c','#EBC75A','#C9936A'],ops=dark?[.8,.75,.75]:[.85,.9,.85],mb=dark?'normal':'multiply';
+  const blob=(cx,cy,r,sd)=>{let d='';for(let i=0;i<64;i++){const a=i/64*6.2832,k=1+.16*Math.sin(3*a+sd)+.09*Math.sin(5*a+sd*2)+.05*Math.sin(9*a+sd*3);d+=(i?'L':'M')+(cx+Math.cos(a)*r*k).toFixed(1)+' '+(cy+Math.sin(a)*r*k).toFixed(1);}return d+'Z';};
+  const W=innerWidth,H=innerHeight,Wm=Math.min(W*.78,300);
+  const ov=document.createElement('div');ov.className='spl';ov.setAttribute('aria-hidden','true');
+  ov.innerHTML='<svg class="spd" viewBox="0 0 170 300" preserveAspectRatio="xMidYMid slice"><path d="'+blob(70,110,66,1)+'" fill="'+cols[0]+'" opacity="'+ops[0]+'" style="mix-blend-mode:'+mb+'"/><path d="'+blob(115,160,58,2.3)+'" fill="'+cols[1]+'" opacity="'+ops[1]+'" style="mix-blend-mode:'+mb+'"/><path d="'+blob(60,195,50,4.1)+'" fill="'+cols[2]+'" opacity="'+ops[2]+'" style="mix-blend-mode:'+mb+'"/></svg>'
+    +'<div class="spw"><div class="spn" style="width:'+Wm+'px">'+LOGO.replace(SPL_HEADRE,'<circle id="spdot" cx="104.09" cy="29" r="4.6" fill="currentColor"/>')+'</div></div>'
+    +'<svg class="sph" viewBox="-10.5 -19.2 21 19.6" aria-hidden="true">'+hm[1]+'</svg>';
+  document.body.appendChild(ov);
+  const nm=ov.querySelector('.spn'),hd=ov.querySelector('.sph'),dot=ov.querySelector('#spdot'),pr=ov.querySelectorAll('.spd path');
+  const dr=dot.getBoundingClientRect(),dcx=dr.left+dr.width/2,dcy=dr.top+dr.height/2;
+  const w0=Math.min(W*.4,170),h0=w0*19.6/21,sx=W/2-w0/2,sy=H*.2,fw=21*1.27*Wm/248,k=fw/w0,tx=dcx-k*w0/2,ty=dcy-k*h0/2;
+  hd.style.width=w0+'px';hd.style.height=h0+'px';
+  const T=2800,dy=H*.27,ez='cubic-bezier(.45,0,.2,1)',tr=(x,y,sc)=>'translate('+x+'px,'+y+'px) scale('+sc+')';
+  pr.forEach((e,i)=>e.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:900,delay:i*120,easing:'ease-out',fill:'both'}));
+  nm.animate([{offset:0,opacity:0,transform:'translateY('+(dy+12)+'px)'},{offset:.18,opacity:0,transform:'translateY('+(dy+12)+'px)',easing:'ease-out'},{offset:.34,opacity:1,transform:'translateY('+dy+'px)'},{offset:.4,opacity:1,transform:'translateY('+dy+'px)',easing:ez},{offset:.72,opacity:1,transform:'none'},{offset:1,opacity:1,transform:'none'}],{duration:T,fill:'both'});
+  hd.animate([{offset:0,opacity:0,transform:tr(sx,sy,1)},{offset:.04,opacity:1,transform:tr(sx,sy,1)},{offset:.4,opacity:1,transform:tr(sx,sy,1),easing:ez},{offset:.72,opacity:1,transform:tr(tx,ty,k)},{offset:1,opacity:1,transform:tr(tx,ty,k)}],{duration:T,fill:'both'});
+  dot.animate([{offset:0,opacity:1},{offset:.7,opacity:1},{offset:.74,opacity:0},{offset:1,opacity:0}],{duration:T,fill:'both'});
+  const out=ov.animate([{offset:0,opacity:1},{offset:.9,opacity:1},{offset:1,opacity:0}],{duration:T,fill:'both'});
+  out.onfinish=()=>ov.remove();ov.onclick=()=>ov.remove();setTimeout(()=>{if(ov.parentNode)ov.remove();},T+700);
+}
 function showWelcome(withSplash){
   const steps=[['1','Note it straight away','Make sure you note your ‘money out’ immediately to avoid forgetfulness.'],['2','Say why','This will ensure that you give a clear explanation why you spent what you did.']];
   const how=['Tap <b>+ Add</b> at the bottom of the screen.','Photograph a receipt, or paste an M-Pesa or bank message.','Check what was read, say why, and save.','Tap an entry to see its details. Your monthly total starts hidden. Tap it to show it.'];
@@ -1426,8 +1458,7 @@ function showWelcome(withSplash){
   const done=()=>{try{localStorage.setItem(WKEY,'1');}catch(e){}ov.remove();};
   const slides=steps.map(st=>'<section class="wslide"><h2><span class="wn">'+st[0]+'</span>'+esc(st[1])+'</h2><p>'+esc(st[2])+'</p></section>').join('')
     +'<section class="wslide"><h2><span class="wn">3</span>How it works</h2><ol class="wsteps">'+how.map((t,i)=>'<li><i>'+(i+1)+'</i><span>'+t+'</span></li>').join('')+'</ol></section>';
-  ov.innerHTML=(withSplash?'<div class="wsplash">'+LOGO+'</div>':'')
-    +'<div class="wtop">'+LOGO+'<button type="button" class="link" id="ws">Skip</button></div>'
+  ov.innerHTML='<div class="wtop">'+LOGO+'<button type="button" class="link" id="ws">Skip</button></div>'
     +'<div class="wtrack" id="wt">'+slides+'</div>'
     +'<div class="wbot"><div class="wdots" id="wd">'+[0,1,2].map(i=>'<button type="button" data-i="'+i+'" aria-label="Page '+(i+1)+'"><i></i></button>').join('')+'</div>'
     +'<div class="whint" id="wh">Swipe to continue ›</div><button type="button" class="btn pri wgo" id="wgo" hidden>Anza</button></div>';
@@ -1439,7 +1470,6 @@ function showWelcome(withSplash){
   dots.forEach(d=>d.onclick=()=>tr.scrollTo({left:+d.dataset.i*tr.clientWidth,behavior:'smooth'}));
   go.onclick=done;ov.querySelector('#ws').onclick=done;
   upd();
-  if(withSplash){const sp=ov.querySelector('.wsplash');setTimeout(()=>{if(sp.parentNode)sp.remove();},2300);}
 }
 function bearFields(x){
   const bear=(x.bear==='shared'||x.bear==='covered')?x.bear:'mine';
@@ -3847,6 +3877,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 (function init(){
+  showSplash();
   if(getPinRec())lockApp();
   if(isGuest())showPage('shared');else{renderSide();render();}
   let seen=false;try{seen=!!localStorage.getItem(WKEY);}catch(e){}
