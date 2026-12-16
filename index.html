@@ -723,12 +723,12 @@ textarea.pyn{min-height:48px;resize:none;overflow:hidden;line-height:1.4}.chip.t
 .spf{position:absolute;inset:0;background:#9FAF70;opacity:0;pointer-events:none}.spr{position:absolute;left:0;top:0;border-radius:50%;border:2px solid #9FAF70;opacity:0;pointer-events:none}
 
 /* build 39 */
-:root{--spt:#C6E9D8;--tint:#E2E1D6;--tint-line:#C9C8B8;--n-brown:#E2E1D6;--muted:#5E5D4E;--sh:0 1px 2px rgba(34,34,28,.08),0 10px 22px -10px rgba(34,34,28,.28)}
+:root{--sel:#D3D2C3;--sel-line:#8B8A78;--sel-ink:#34342B;--spt:#C6E9D8;--tint:#E2E1D6;--tint-line:#C9C8B8;--n-brown:#E2E1D6;--muted:#5E5D4E;--sh:0 1px 2px rgba(34,34,28,.08),0 10px 22px -10px rgba(34,34,28,.28)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--spt:#0f2b24;--tint:#22221C;--tint-line:#34342B;--n-brown:#22221C;--muted:#ABAA98;--sh:none}}
 :root[data-theme=dark]{--spt:#0f2b24;--tint:#22221C;--tint-line:#34342B;--n-brown:#22221C;--muted:#ABAA98;--sh:none}
-:root[data-cards=brown]{--tint:#EBDBC8;--tint-line:#D8C4AA;--n-brown:#EBDBC8;--muted:#625a4e;--sh:0 1px 2px rgba(80,50,20,.08),0 10px 22px -10px rgba(80,50,20,.28)}
-@media (prefers-color-scheme:dark){:root[data-cards=brown]:not([data-theme=light]){--tint:#2A241E;--tint-line:#3C3329;--n-brown:#2A241E;--muted:#a09e96;--sh:none}}
-:root[data-cards=brown][data-theme=dark]{--tint:#2A241E;--tint-line:#3C3329;--n-brown:#2A241E;--muted:#a09e96;--sh:none}
+:root[data-cards=brown]{--sel:#EBD9C2;--sel-line:#9A6A3A;--sel-ink:#5A3A1A;--tint:#EBDBC8;--tint-line:#D8C4AA;--n-brown:#EBDBC8;--muted:#625a4e;--sh:0 1px 2px rgba(80,50,20,.08),0 10px 22px -10px rgba(80,50,20,.28)}
+@media (prefers-color-scheme:dark){:root[data-cards=brown]:not([data-theme=light]){--sel:#0f2b24;--sel-line:#2bb38c;--sel-ink:#9fe1cb;--tint:#2A241E;--tint-line:#3C3329;--n-brown:#2A241E;--muted:#a09e96;--sh:none}}
+:root[data-cards=brown][data-theme=dark]{--sel:#0f2b24;--sel-line:#2bb38c;--sel-ink:#9fe1cb;--tint:#2A241E;--tint-line:#3C3329;--n-brown:#2A241E;--muted:#a09e96;--sh:none}
 .gn,.wn,.wsteps li i{position:relative;display:inline-flex;align-items:center;justify-content:center;background:none;border-radius:0;color:var(--accent);font-weight:700}
 .gn svg,.wn svg,.wsteps li i svg{position:absolute;inset:0;width:100%;height:100%}
 .gn polygon,.wn polygon,.wsteps li i polygon{fill:var(--spt);stroke:var(--spt);stroke-width:.22;stroke-linejoin:round}
@@ -736,6 +736,7 @@ textarea.pyn{min-height:48px;resize:none;overflow:hidden;line-height:1.4}.chip.t
 .gn{width:38px;height:38px;margin-right:12px;font-size:16px}
 .wn{width:46px;height:46px;margin-right:14px;font-size:calc(22px*var(--fs,1))}
 .wsteps li i{width:32px;height:32px;margin-top:-4px;font-size:calc(14px*var(--fs,1))}
+.cdprev{transition:none!important;margin-top:10px;padding:10px 12px;border-radius:12px}
 .spo{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;color:var(--ink)}
 </style>
 </head>
@@ -1550,7 +1551,7 @@ function showSplash(){
   const ov=document.createElement('div');ov.className='spl';ov.setAttribute('aria-hidden','true');ov.dataset.mode=mode;
   ov.innerHTML=(full?'<svg class="spd" viewBox="0 0 170 300" preserveAspectRatio="xMidYMid slice">'+BL.map((b,i)=>'<path d="'+blob(b[0],b[1],b[2],b[3])+'" fill="'+cols[i]+'" style="mix-blend-mode:'+mb+';opacity:0"/>').join('')+'</svg>':'')
     +('<div class="spw"><div class="spn" style="width:'+Wm+'px">'+LOGO.replace(SPL_HEADRE,'<circle id="spdot" cx="104.09" cy="29" r="4.6" fill="none"/>')+'</div></div>')
-    +'<svg class="sph" viewBox="-10.5 -19.2 21 19.6" aria-hidden="true">'+hm[1]+'</svg>'+(full?'<svg class="spo" viewBox="-10.5 -19.2 21 19.6" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".42" stroke-linejoin="round" stroke-linecap="round">'+hm[1].replace(/<ellipse[^>]*var\(--bgc[^>]*\/>/g,'').replace(/<path[^>]*stroke="var\(--bgc[^>]*\/>/g,'').replace(/fill="currentColor"/g,'fill="none"').replace('stroke-width="1.25"','stroke-width=".5"')+'</g></svg>':'')+'<div class="spr"></div><div class="spf"></div>';
+    +'<svg class="sph" viewBox="-10.5 -19.2 21 19.6" aria-hidden="true">'+hm[1]+'</svg>'+(full?'<svg class="spo" viewBox="-10.5 -19.2 21 19.6" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".2" stroke-linejoin="round" stroke-linecap="round">'+hm[1].replace(/<ellipse[^>]*var\(--bgc[^>]*\/>/g,'').replace(/<path[^>]*stroke="var\(--bgc[^>]*\/>/g,'').replace(/fill="currentColor"/g,'fill="none"').replace('stroke-width="1.25"','stroke-width=".28"')+'</g></svg>':'')+'<div class="spr"></div><div class="spf"></div>';
   document.body.appendChild(ov);
   const nm=ov.querySelector('.spn'),hd=ov.querySelector('.sph'),ou=ov.querySelector('.spo'),dot=ov.querySelector('#spdot'),pr=[...ov.querySelectorAll('.spd path')],rg=ov.querySelector('.spr'),fl=ov.querySelector('.spf');
   const ink=getComputedStyle(hd).color;
@@ -3771,7 +3772,7 @@ function renderSettings(){
   else st='<div class="muted" id="st-st">You’re not on a plan. Everything in Twimali is free except putting a shared space online.</div>';
   const pin=!!getPinRec();
   const op=openingGet();
-  el.innerHTML='<div class="sect">Appearance</div><div class="card"><div class="chips" id="st-th">'+[['auto','Automatic'],['light','Light'],['dark','Dark']].map(a=>'<button type="button" class="chip'+(th===a[0]?' on':'')+'" data-th="'+a[0]+'">'+a[1]+'</button>').join('')+'</div><div class="muted" style="margin-top:8px">Automatic follows your phone or computer.</div><div class="muted" style="margin:14px 0 6px">Shade of the cards</div><div class="chips" id="st-cd">'+[['grey','Grey'],['brown','Brown']].map(a=>'<button type="button" class="chip'+(cardsGet()===a[0]?' on':'')+'" data-cd="'+a[0]+'">'+a[1]+'</button>').join('')+'</div></div>'
+  el.innerHTML='<div class="sect">Appearance</div><div class="card"><div class="chips" id="st-th">'+[['auto','Automatic'],['light','Light'],['dark','Dark']].map(a=>'<button type="button" class="chip'+(th===a[0]?' on':'')+'" data-th="'+a[0]+'">'+a[1]+'</button>').join('')+'</div><div class="muted" style="margin-top:8px">Automatic follows your phone or computer.</div><div class="muted" style="margin:14px 0 6px">Shade of the cards</div><div class="chips" id="st-cd">'+[['grey','Grey'],['brown','Brown']].map(a=>'<button type="button" class="chip'+(cardsGet()===a[0]?' on':'')+'" data-cd="'+a[0]+'">'+a[1]+'</button>').join('')+'</div><div class="blk cdprev"><div class="xr" style="display:flex;justify-content:space-between;border:0;padding:2px 0"><b>Monday 14 Dec</b><b>KES 2,335</b></div><div class="muted" style="font-size:13px">This is how a day card looks</div></div></div>'
    +'<div class="sect">When Twimali opens</div><div class="card" id="st-op">'+[['full','Full animation','About 12 seconds. The head fades in as it takes in the colours, then the name, then the flash.'],['name','Twimali words','The whole name, with the head as the dot of the first i, in plain black on light, white on dark, then the flash. About 3 seconds.']].map(a=>'<button type="button" class="opc'+(op===a[0]?' on':'')+'" data-op="'+a[0]+'" role="radio" aria-checked="'+(op===a[0])+'"><span class="rd"></span><span><b>'+a[1]+'</b><small>'+a[2]+'</small></span></button>').join('')+'<div class="muted" style="margin-top:8px">The soft olive flash happens in both. Tap the screen at any time to skip. The very first time you open Twimali, you always see the full animation.</div></div>'
    +'<div class="sect">Twimali Long</div><div class="card">'+st+'<button type="button" class="btn" id="st-pl">See plans</button><button type="button" class="btn" id="st-py">Your payments</button><button type="button" class="btn" id="st-rs">Restore my plan</button><button type="button" class="link" id="st-oc">Have an owner code?</button></div>'
    +'<div class="sect">Security</div><div class="card"><button type="button" class="btn" id="st-pin">PIN lock · '+(pin?'on':'off')+'</button><div class="muted" style="margin-top:8px">Asks for a PIN when you open Twimali.</div></div>'
