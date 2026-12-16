@@ -1511,7 +1511,7 @@ function openDrawer(){
 }
 const SPL_HEADRE=/<g transform="translate\(104\.09,40\.95\) scale\(1\.27\)">([\s\S]*?)<\/g>/;
 const OPK='wiw.opening.v1',SEENK='wiw.opened.v1';
-function openingGet(){let v='full';try{v=localStorage.getItem(OPK)||'full';}catch(e){}return v==='head'||v==='name'?v:'full';}
+function openingGet(){let v='full';try{v=localStorage.getItem(OPK)||'full';}catch(e){}return v==='name'?v:'full';}
 function openingSet(v){try{localStorage.setItem(OPK,v);}catch(e){}}
 function showSplash(){
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1520,7 +1520,7 @@ function showSplash(){
   if(/[#&]j=/.test(location.hash)||/[?&](title|text|url)=/.test(location.search))return;
   const hm=LOGO.match(SPL_HEADRE);if(!hm||!document.body.animate)return;
   let seen=false;try{seen=!!localStorage.getItem(SEENK);}catch(e){}
-  const forced=sm&&({'1':'full','head':'head','name':'name'})[sm[1]];
+  const forced=sm&&({'1':'full','name':'name'})[sm[1]];
   const mode=forced||(seen?openingGet():'full');
   try{localStorage.setItem(SEENK,'1');}catch(e){}
   const full=mode==='full';
@@ -1533,12 +1533,12 @@ function showSplash(){
   const W=innerWidth,H=innerHeight,Wm=Math.min(W*.78,300);
   const ov=document.createElement('div');ov.className='spl';ov.setAttribute('aria-hidden','true');ov.dataset.mode=mode;
   ov.innerHTML=(full?'<svg class="spd" viewBox="0 0 170 300" preserveAspectRatio="xMidYMid slice">'+BL.map((b,i)=>'<path d="'+blob(b[0],b[1],b[2],b[3])+'" fill="'+cols[i]+'" style="mix-blend-mode:'+mb+';opacity:0"/>').join('')+'</svg>':'')
-    +(mode==='head'?'':'<div class="spw"><div class="spn" style="width:'+Wm+'px">'+LOGO.replace(SPL_HEADRE,'<circle id="spdot" cx="104.09" cy="29" r="4.6" fill="none"/>')+'</div></div>')
+    +('<div class="spw"><div class="spn" style="width:'+Wm+'px">'+LOGO.replace(SPL_HEADRE,'<circle id="spdot" cx="104.09" cy="29" r="4.6" fill="none"/>')+'</div></div>')
     +'<svg class="sph" viewBox="-10.5 -19.2 21 19.6" aria-hidden="true">'+hm[1]+'</svg><div class="spr"></div><div class="spf"></div>';
   document.body.appendChild(ov);
   const nm=ov.querySelector('.spn'),hd=ov.querySelector('.sph'),dot=ov.querySelector('#spdot'),pr=[...ov.querySelectorAll('.spd path')],rg=ov.querySelector('.spr'),fl=ov.querySelector('.spf');
   const ink=getComputedStyle(hd).color;
-  const w0=mode==='head'?Math.min(W*.34,140):Math.min(W*.4,170),h0=w0*19.6/21,hx=W/2,hy=mode==='head'?H/2:H*.45,sx=hx-w0/2,sy=hy-h0/2;
+  const w0=Math.min(W*.4,170),h0=w0*19.6/21,hx=W/2,hy=H*.45,sx=hx-w0/2,sy=hy-h0/2;
   let dcx=hx,dcy=hy,k=1,tx=sx,ty=sy;
   if(dot){const dr=dot.getBoundingClientRect(),fw=21*1.27*Wm/248;dcx=dr.left+dr.width/2;dcy=dr.top+dr.height/2;k=fw/w0;tx=dcx-k*w0/2;ty=dcy-k*h0/2;}
   hd.style.width=w0+'px';hd.style.height=h0+'px';
@@ -1549,21 +1549,32 @@ function showSplash(){
   const rs=Math.max(44,Math.round(Math.max(k*w0,W*.1)*(full?2.4:1.6))),rt=z=>tr(dcx-rs/2,dcy-rs/2,z);
   rg.style.width=rg.style.height=rs+'px';
   if(full){
-    const Pk=pls(tx,ty,k,1.3);
-    hd.animate([hk(0,S,0,10,ink),hk(1200,S,0,10,ink,eo),hk(2800,S,1,0,ink),hk(3800,S,1,0,ink),hk(4400,S,1,0,cols[0]),hk(5000,S,1,0,cols[0]),hk(5500,S,1,0,cols[1]),hk(6000,S,1,0,cols[1]),hk(6600,S,1,0,cols[2]),hk(7300,S,1,0,cols[2]),hk(7900,S,1,0,ink),hk(8900,S,1,0,ink,io),hk(10500,F,1,0,ink,'ease-out'),hk(10650,Pk,1,0,ink,'ease-in'),hk(10850,F,1,0,ink),hk(11600,F,1,0,ink),hk(12000,F,0,0,ink)],opt);
+    const hexv=c=>[1,3,5].map(q=>parseInt(c.substr(q,2),16)),mixc=(a,b,t)=>{const x=hexv(a);return 'rgb('+x.map((v,q)=>Math.round(v*(1-t)+b[q]*t)).join(',')+')';};
+    const cl=v=>Math.max(0,Math.min(1,v)),colAt=ms=>ms<5500?cols[0]:(ms<6600?cols[1]:(ms<7700?cols[2]:cols[Math.floor((ms-7700)/700)%3]));
+    const opF=ms=>ms<3200?0:(ms<4400?.4*(ms-3200)/1200:(ms<5500?.4+.3*(ms-4400)/1100:(ms<6600?.7+.3*(ms-5500)/1100:1)));
+    const blF=ms=>10*(1-cl((ms-3200)/3400));
+    const gl=ms=>{const q=cl((ms-8900)/1600),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;return tr(sx+(tx-sx)*e,sy+(ty-sy)*e,1+(k-1)*e);};
+    const HK=[hk(0,S,0,10,cols[0])];let nn=0;
+    const TM=[];for(let m=3200;m<8900;m+=350)TM.push(m);for(let m=8900;m<=10400;m+=100)TM.push(m);
+    for(const ms of TM){nn=TM.indexOf(ms);
+      const strong=ms>=8900?(Math.floor((ms-8900)/100)%4<2):nn%2===0,col=strong?colAt(ms):mixc(colAt(ms),bc,.5);
+      HK.push(hk(ms,ms<8900?pls(sx,sy,1,strong?1.06:1):gl(ms),opF(ms),blF(ms).toFixed(2),col));
+    }
+    HK.push(hk(10500,F,1,0,cols[0],'ease-out'),hk(10650,pls(tx,ty,k,1.35),1,0,cols[1],'ease-in'),hk(10780,F,1,0,ink),hk(11600,F,1,0,ink),hk(12000,F,0,0,ink));
+    hd.animate(HK,opt);
     const dy=H*.17,fu=H*.03,ty0='translateY('+(dy+fu)+'px)',ty1='translateY('+dy+'px)';
     nm.animate([{offset:0,opacity:0,transform:ty0},{offset:o(7900),opacity:0,transform:ty0,easing:'ease-out'},{offset:o(8700),opacity:1,transform:ty1},{offset:o(8900),opacity:1,transform:ty1,easing:io},{offset:o(10500),opacity:1,transform:'translateY(0px)'},{offset:1,opacity:1,transform:'translateY(0px)'}],opt);
     const sc=Math.max(W/170,H/300),ox=(W-170*sc)/2,oy=(H-300*sc)/2;
     pr.forEach((e,j)=>{
       const b=BL[j],dx=(hx-(ox+b[0]*sc))/sc,dy2=(hy-(oy+b[1]*sc))/sc,st=250+650*j,ss=3200+1100*j,op=ops[j];
-      const A='translate(0px,0px) scale(0)',B='translate(0px,0px) scale(1)',C='translate('+dx+'px,'+dy2+'px) scale(.05)';
-      e.animate([{offset:0,opacity:0,transform:A},{offset:o(st),opacity:op,transform:A,easing:eo},{offset:o(st+1400),opacity:op,transform:B},{offset:o(ss),opacity:op,transform:B,easing:io},{offset:o(ss+1200),opacity:op,transform:C},{offset:o(ss+1250),opacity:0,transform:C},{offset:1,opacity:0,transform:C}],opt);
+      const A='translate(0px,0px) scale(0)',B='translate(0px,0px) scale(1)',C='translate('+dx+'px,'+dy2+'px) scale(.24)',E='translate('+dx+'px,'+dy2+'px) scale(.04)';
+      e.animate([{offset:0,opacity:0,transform:A},{offset:o(st),opacity:op,transform:A,easing:eo},{offset:o(st+1400),opacity:op,transform:B},{offset:o(ss),opacity:op,transform:B,easing:io},{offset:o(ss+1200),opacity:op*.8,transform:C},{offset:o(8900),opacity:op*.8,transform:C,easing:io},{offset:o(10300),opacity:0,transform:E},{offset:1,opacity:0,transform:E}],opt);
     });
-    rg.animate([{offset:0,opacity:0,transform:rt(.4)},{offset:o(10500),opacity:0,transform:rt(.4)},{offset:o(10650),opacity:.9,transform:rt(.9)},{offset:o(11300),opacity:0,transform:rt(4.5)},{offset:1,opacity:0,transform:rt(4.5)}],opt);
-    fl.animate([{offset:0,opacity:0},{offset:o(10500),opacity:0},{offset:o(10650),opacity:.7},{offset:o(11150),opacity:0},{offset:1,opacity:0}],opt);
+    rg.animate([{offset:0,opacity:0,transform:rt(.4)},{offset:o(10650),opacity:0,transform:rt(.4)},{offset:o(10780),opacity:.9,transform:rt(.9)},{offset:o(11400),opacity:0,transform:rt(4.5)},{offset:1,opacity:0,transform:rt(4.5)}],opt);
+    fl.animate([{offset:0,opacity:0},{offset:o(10650),opacity:0},{offset:o(10780),opacity:.7},{offset:o(11250),opacity:0},{offset:1,opacity:0}],opt);
     ov.animate([{offset:0,opacity:1},{offset:o(11600),opacity:1},{offset:1,opacity:0}],opt).onfinish=()=>ov.remove();
   }else{
-    const R=mode==='head'?S:F,Rx=mode==='head'?sx:tx,Ry=mode==='head'?sy:ty,Rs=mode==='head'?1:k,Pk=pls(Rx,Ry,Rs,mode==='head'?1.15:1.3);
+    const R=F,Pk=pls(tx,ty,k,1.3);
     hd.animate([hk(0,R,0,0,ink),hk(400,R,1,0,ink),hk(1200,R,1,0,ink),hk(1350,Pk,1,0,ink,'ease-in'),hk(1550,R,1,0,ink),hk(2600,R,1,0,ink),hk(3000,R,0,0,ink)],opt);
     if(nm)nm.animate([{offset:0,opacity:0},{offset:o(400),opacity:1},{offset:1,opacity:1}],opt);
     rg.animate([{offset:0,opacity:0,transform:rt(.4)},{offset:o(1200),opacity:0,transform:rt(.4)},{offset:o(1350),opacity:.9,transform:rt(.9)},{offset:o(1950),opacity:0,transform:rt(4.5)},{offset:1,opacity:0,transform:rt(4.5)}],opt);
@@ -3740,7 +3751,7 @@ function renderSettings(){
   const pin=!!getPinRec();
   const op=openingGet();
   el.innerHTML='<div class="sect">Appearance</div><div class="card"><div class="chips" id="st-th">'+[['auto','Automatic'],['light','Light'],['dark','Dark']].map(a=>'<button type="button" class="chip'+(th===a[0]?' on':'')+'" data-th="'+a[0]+'">'+a[1]+'</button>').join('')+'</div><div class="muted" style="margin-top:8px">Automatic follows your phone or computer.</div></div>'
-   +'<div class="sect">When Twimali opens</div><div class="card" id="st-op">'+[['full','Full animation','About 12 seconds. Colour drops, the head soaking them up, the name, the flash.'],['head','Giraffe head only','The head in plain black on light, white on dark, then the flash. About 3 seconds.'],['name','Twimali name only','The whole name, with the head as the dot of the first i, in plain black or white, then the flash. About 3 seconds.']].map(a=>'<button type="button" class="opc'+(op===a[0]?' on':'')+'" data-op="'+a[0]+'" role="radio" aria-checked="'+(op===a[0])+'"><span class="rd"></span><span><b>'+a[1]+'</b><small>'+a[2]+'</small></span></button>').join('')+'<div class="muted" style="margin-top:8px">The soft olive flash happens in all three. Tap the screen at any time to skip. The very first time you open Twimali, you always see the full animation.</div></div>'
+   +'<div class="sect">When Twimali opens</div><div class="card" id="st-op">'+[['full','Full animation','About 12 seconds. The head fades in as it takes in the colours, then the name, then the flash.'],['name','Twimali words','The whole name, with the head as the dot of the first i, in plain black on light, white on dark, then the flash. About 3 seconds.']].map(a=>'<button type="button" class="opc'+(op===a[0]?' on':'')+'" data-op="'+a[0]+'" role="radio" aria-checked="'+(op===a[0])+'"><span class="rd"></span><span><b>'+a[1]+'</b><small>'+a[2]+'</small></span></button>').join('')+'<div class="muted" style="margin-top:8px">The soft olive flash happens in both. Tap the screen at any time to skip. The very first time you open Twimali, you always see the full animation.</div></div>'
    +'<div class="sect">Twimali Long</div><div class="card">'+st+'<button type="button" class="btn" id="st-pl">See plans</button><button type="button" class="btn" id="st-py">Your payments</button><button type="button" class="btn" id="st-rs">Restore my plan</button><button type="button" class="link" id="st-oc">Have an owner code?</button></div>'
    +'<div class="sect">Security</div><div class="card"><button type="button" class="btn" id="st-pin">PIN lock · '+(pin?'on':'off')+'</button><div class="muted" style="margin-top:8px">Asks for a PIN when you open Twimali.</div></div>'
    +'<div class="sect">Your data</div><div class="card"><button type="button" class="btn" id="st-csv">Export as spreadsheet (CSV)</button><button type="button" class="btn" id="st-bk">Back up entries and photos</button><button type="button" class="btn" id="st-bk2">Back up entries only (small file)</button><button type="button" class="btn" id="st-res">Restore from a backup</button><div class="muted" style="margin-top:8px">Keep a backup somewhere safe, such as your email or Drive. If you clear your browser data, entries and photos on this phone are lost.</div></div>'
