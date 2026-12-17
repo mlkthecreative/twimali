@@ -833,6 +833,25 @@ mark.hl-g{background:var(--hl-g)}mark.hl-p{background:var(--hl-p)}mark.hl-b{back
 .plc{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px}.plc>span b{display:block}.plc>b{white-space:nowrap}
 .lgt{width:100%;border-collapse:collapse;font-size:calc(14px*var(--fs,1))}.lgt td,.lgt th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.lgt th{color:var(--muted);font-weight:600;font-size:calc(12.5px*var(--fs,1))}.lgt .c{text-align:center;width:22%}
 .lgk{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.lgk:last-child{border:0}.lgk b{text-align:right}
+/* build 52 explanation rows */
+.hlg{display:block;width:fit-content;max-width:100%;margin-top:8px;color:#0a7d50;font-weight:700;background:rgba(34,197,94,.20);border-radius:6px;padding:3px 9px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hlg{color:#3DE8A0;background:rgba(61,232,160,.14)}}
+:root[data-theme=dark] .hlg{color:#3DE8A0;background:rgba(61,232,160,.14)}
+.pxr{padding:0;margin:12px 0;scroll-margin-top:12px;transition:opacity .3s ease,transform .3s ease}
+.pxl{transition:opacity .3s ease,transform .3s ease}
+.pxh{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:15px 16px;cursor:pointer}
+.pxh b{display:block;font-size:calc(17px*var(--fs,1))}.pxh small{display:block;color:var(--muted);font-size:calc(13px*var(--fs,1));margin-top:3px;line-height:1.35}
+.pxc{color:var(--accent);font-size:30px;line-height:1;transition:transform .2s ease}.pxr.on .pxc{transform:rotate(90deg)}
+.pxbody{padding:2px 16px 12px;border-top:1px solid var(--line)}
+.pxbody h4{margin:15px 0 3px;font-size:calc(12.5px*var(--fs,1));letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.pxbody p{margin:0;font-size:calc(14.5px*var(--fs,1));line-height:1.55}
+.pxs{color:var(--muted);font-size:calc(13px*var(--fs,1));font-style:italic;margin:-1px 0 5px}
+.pxfit{margin:6px 0;padding:0}.pxf{padding:12px 14px;border-bottom:1px solid var(--line)}.pxf b{font-size:calc(15.5px*var(--fs,1))}.pxf .u{font-size:calc(14px*var(--fs,1));line-height:1.45;margin-top:3px}.pxf .sn{color:var(--accent);font-size:calc(13px*var(--fs,1));margin-top:3px}
+.pxno{padding:10px 14px;color:var(--muted);font-size:calc(13.5px*var(--fs,1));line-height:1.5}
+.pxn{font-size:calc(14px*var(--fs,1));line-height:1.5;margin-top:12px}
+.pdm{opacity:.4;transform:scale(.97)}
+:root:not([data-glow=off]) .pxr.on{background-image:var(--glow)}
+@media (prefers-reduced-motion:reduce){.pxr,.pxl,.pxc{transition:none}.pdm{transform:none}}
 </style>
 </head>
 <body>
@@ -3932,20 +3951,54 @@ function openLongInfo(){
   s.querySelector('#li-x').onclick=closeSheet;s.querySelector('#li-p').onclick=openPayments;s.querySelector('#li-sh').onclick=openPlanShare;
 }
 function openPlanShare(){
+  const K=n=>kesFmt(PLANS.find(p=>p.id===n).kes);
+  const P=(h,t,sub)=>'<h4>'+h+'</h4>'+(sub?'<div class="pxs">'+sub+'</div>':'')+'<p>'+t+'</p>';
+  const why=P('Why Twimali exists','Twimali was built to grow financial responsibility, especially in young people. You do not have to be young to use it. Anyone can learn exactly where their money goes and how, because money tends to leave faster, and in larger amounts, than it came in. It helps to have an answer when you ask, “Where did it all go?”')
+   +P('What is free','The personal tools are free: Money Out, Breakdown, I.O.U, Brainstorm, receipts and statements. They will stay free. Only online spaces have a cost.')
+   +P('Why online spaces cost something','For the same reason Twimali exists: to grow the habit of accounting for your money. If you can be accountable to yourself, you can be accountable to others. And if you can be accountable to others, what stops you being accountable to yourself, for your own sake? It comes down to integrity: being honest with yourself and honest with the people you share money with. The charge also helps pay for keeping the online part running.')
+   +P('What an online space is for','A place where a group sets a goal or a situation and tracks it together. People hold each other accountable and learn to support one another. That is equity: finance is often about being fair, not only about being equal.')
+   +P('Real situations','Fundraisers. Rent and WiFi for housemates. Who pays for what when a restaurant bill is split, on the day or afterwards. Twimali does the maths and keeps the record, so each person knows what leaves their own wallet, and why.')
+   +P('Who pays','Only the person who puts a space online. People invited never pay to join or use it.')
+   +P('Why three months for '+K('three30'),'Three months is long enough to find out whether online spaces are worth it to you. If you did the '+K('trial10')+' try-out first, the upgrade is '+K('upgrade20')+', because that month counts. After that it is '+K('month1260')+' a month, or '+K('year12000')+' a year.')
+   +P('Why the plan can be shared','Twimali Long can itself be split between people, to learn how sharing a burden works. A year is '+K('year12000')+'. Between five people that is KES 2,400 each if split equally, or shares set by what each person can afford without hurting themselves. It is optional, and Twimali only keeps the record. Everyone who chips in still needs their own plan to put their own spaces online.');
+  const fit=(t,u,sn)=>'<div class="pxf"><b>'+t+'</b><div class="u">'+u+'</div><div class="sn">'+sn+'</div></div>';
+  const how=P('If you pay alone','You are the manager. Pay Paystack yourself and your plan covers every space you put online. There is nothing else to set up, and the people you invite still join for free.')
+   +P('If you share the cost','The manager still pays Paystack. Everyone else pays the manager by M-PESA, outside Twimali, and Twimali keeps the record. Each person adds what they paid, and you, as manager, confirm it. Each person sees only their own part.')
+   +'<h4>Which kind of space fits</h4><div class="card pxfit">'
+   +fit('Fundraising','People give what they can, in any amounts, towards '+K('year12000')+'.','You see who gave and what is still needed.')
+   +fit('Splitting a cost','You pay the plan first and everyone shares it equally.','You see who owes whom.')
+   +fit('Regular contributions','Everyone pays towards '+K('month1260')+' each month, equally or by percentage with Adjust shares.','You see who is behind.')
+   +'<div class="pxno">Money given to spend, Money shared out for a goal and Journey in steps are made for other jobs, so they do not fit here.</div></div>'
+   +P('A good way to start','Your first three months cost little ('+K('three30')+', or '+K('trial10')+' then '+K('upgrade20')+'), so one person can carry them alone. Use that time to put a plan-cost space online and let the group build up the renewal together before it ends. You can also keep the space on your phone only. That is free, but the others will not see their part.','If you are not sure where to start with online spaces')
+   +P('What it does not do','Chipping in does not give anyone a plan. Twimali Long is personal: it belongs to the person who paid for it, the manager. Everyone else can use the spaces the manager puts online. To put their own space online, they need their own Twimali Long plan. Twimali never holds the group’s money. It only records who gave what.');
+  const row=(id,t,sub,body)=>'<div class="card pxr" data-px="'+id+'"><button type="button" class="pxh" aria-expanded="false"><span><b>'+t+'</b><small>'+sub+'</small></span><span class="pxc" aria-hidden="true">›</span></button><div class="pxbody" hidden>'+body+'</div></div>';
   const s=openSheet('<h2>Share the cost of the plan</h2>'
-   +'<div class="note"><b>This is optional.</b> Invited people never have to pay to join or use a space. Chipping in toward a plan is something a group can choose to do together. It does not unlock anything for them. Twimali only keeps the record.</div>'
-   +'<div class="sect">An example: one year, KES 12,000, five people</div><div class="card">'
-   +'<div class="lgk"><span>Equal split</span><b>5 × 2,400</b></div><div class="lgk"><span>By what each can afford, in %</span><b style="white-space:nowrap">40 · 25 · 15 · 10 · 10</b></div><div class="lgk"><span>Monthly instead</span><b>5 × 252</b></div></div>'
+   +'<div class="note"><b>This is optional.</b> People you invite never pay to join or use a space. Chipping in does not give them a plan of their own.<span class="hlg">Twimali only keeps the record.</span></div>'
+   +row('why','Explanation','Why Twimali was built, and why online spaces cost something',why)
+   +row('how','How it works in spaces','Paying alone, or sharing the cost, and which kind of space fits',how)
+   +'<div class="sect">An example: one year, '+K('year12000')+', five people</div><div class="card pxl" data-dm="1"><div class="lgk"><span>Equal split</span><b>5 × 2,400</b></div><div class="lgk"><span>By what each can afford, in %</span><b style="white-space:nowrap">40 · 25 · 15 · 10 · 10</b></div><div class="lgk"><span>Monthly instead</span><b>5 × 252</b></div></div>'
    +'<div class="muted">Same total, different shares. Fair does not have to mean equal.</div>'
    +'<div class="sect">Questions to think through</div><div class="muted" style="line-height:1.7">• What can I give without missing rent or food?<br>• Is this a need, or a stretch?<br>• Would monthly be easier than a year at once?</div>'
-   +'<div class="note">The owner pays Paystack. The others pay the owner themselves, by M-PESA, and the owner confirms in Twimali. Each person sees only their own share.</div>'
+   +'<div class="card pxl pxn" data-dm="1">The manager pays Paystack. The others pay the manager themselves, by M-PESA, and the manager confirms in Twimali. Each person sees only their own share.</div>'
    +'<div class="sect">Set up a space for it</div>'
-   +'<button type="button" class="btn pri" data-pre="fund">Everyone gives what they can, toward KES 12,000</button>'
-   +'<button type="button" class="btn" data-pre="cost">Split KES 12,000 equally</button>'
-   +'<button type="button" class="btn" data-pre="regular">Share KES 1,260 every month</button>'
+   +'<button type="button" class="btn pri" data-pre="fund">Everyone gives what they can, toward '+K('year12000')+'</button>'
+   +'<button type="button" class="btn" data-pre="cost">Split '+K('year12000')+' equally</button>'
+   +'<button type="button" class="btn" data-pre="regular">Share '+K('month1260')+' every month</button>'
    +'<button type="button" class="btn" id="ps-x">Back</button>');
   s.querySelector('#ps-x').onclick=openLongInfo;
-  s.onclick=e=>{const b=e.target.closest('[data-pre]');if(!b)return;const t=b.dataset.pre;closeSheet();showPage('shared');openNewSpace({type:t,name:'Twimali Long plan',amount:t==='regular'?1260:12000});};
+  const rows=[...s.querySelectorAll('.pxr')],dms=[...s.querySelectorAll('[data-dm]')];
+  const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const setOpen=r=>{
+    rows.forEach(x=>{const on=x===r;x.classList.toggle('on',on);x.classList.toggle('pdm',!!r&&!on);x.querySelector('.pxbody').hidden=!on;x.querySelector('.pxh').setAttribute('aria-expanded',on?'true':'false');});
+    dms.forEach(d=>d.classList.toggle('pdm',!!r));
+    if(r)setTimeout(()=>{try{r.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});}catch(e){}},30);
+  };
+  s.onclick=e=>{
+    const h=e.target.closest('.pxh');if(h){const r=h.closest('.pxr');setOpen(r.classList.contains('on')?null:r);return;}
+    const b=e.target.closest('[data-pre]');
+    if(b){const t=b.dataset.pre;closeSheet();showPage('shared');openNewSpace({type:t,name:'Twimali Long plan',amount:t==='regular'?PLANS.find(p=>p.id==='month1260').kes:PLANS.find(p=>p.id==='year12000').kes});return;}
+    if(e.target.closest('.pdm')&&rows.some(x=>x.classList.contains('on')))setOpen(null);
+  };
 }
 function openLocked(){
   const s=openSheet('<h2>Online sharing is part of Twimali Long</h2><div class="muted" style="margin:4px 0 12px">Your space stays on this phone and keeps working. Twimali Long lets you share it online. People you invite never pay.</div><button class="btn pri" id="lk-s">See Twimali Long</button><button class="btn" id="lk-x">Not now</button>');
