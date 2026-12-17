@@ -829,6 +829,10 @@ mark.hl-g{background:var(--hl-g)}mark.hl-p{background:var(--hl-p)}mark.hl-b{back
 /* build 50 receipt A */
 .stm .str{display:flex;height:8px;margin:-14px -14px 14px}.stm .str i{flex:1}.stm .str i:nth-child(1){background:#5FAE8A}.stm .str i:nth-child(2){background:#E0B34A}.stm .str i:nth-child(3){background:#C79A74}
 .stm .bdg.red{background:#F7E3E0;border:0;color:#8A2A22;padding:4px 12px}
+/* build 51 plans */
+.plc{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px}.plc>span b{display:block}.plc>b{white-space:nowrap}
+.lgt{width:100%;border-collapse:collapse;font-size:calc(14px*var(--fs,1))}.lgt td,.lgt th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.lgt th{color:var(--muted);font-weight:600;font-size:calc(12.5px*var(--fs,1))}.lgt .c{text-align:center;width:22%}
+.lgk{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.lgk:last-child{border:0}.lgk b{text-align:right}
 </style>
 </head>
 <body>
@@ -2288,7 +2292,7 @@ function shareEd(s,draft,st,getT){
     onT(){if(!st.adj)return;const T=getT(),o=st.T;if(T>0&&o>0&&Object.keys(st.amt).length){const k=T/o;draft.forEach(m=>{st.amt[m.id]=r2((st.amt[m.id]||0)*k);});st.amt[draft[0].id]=r2((st.amt[draft[0].id]||0)+(T-sum()));st.T=T;}else eq();draw();}
   };
 }
-function openNewSpace(){
+function openNewSpace(pre){
   const s=openSheet('');
   const chooser=()=>{
     s.innerHTML='<h2>New space</h2><div class="muted" style="margin-bottom:8px">What is happening?</div>'+TY.map(t=>'<button type="button" class="tycard" data-ty="'+t.k+'"><b>'+esc(t.t)+'</b><span>'+esc(t.d)+'</span></button>').join('')+'<button class="btn" id="ns-c">Cancel</button>';
@@ -2347,7 +2351,7 @@ function openNewSpace(){
       const sp=normSpace(base);spaces.unshift(sp);persistSpaces();curSp=sp.id;closeSheet();renderShared();window.scrollTo(0,0);
     };
   };
-  chooser();
+  if(pre&&pre.type){form(pre.type);const q=x=>s.querySelector(x),nm=q('#ns-n');if(nm)nm.value=pre.name||'';const f=q('#ns-g')||q('#ns-a')||q('#ns-b');if(f){f.value=String(pre.amount||'');if(f.id==='ns-b'&&f.oninput)f.oninput();}}else chooser();
 }
 function openSpaceSettings(sp){
   if(spIsJoiner(sp))return openJoinerSettings(sp);
@@ -3851,18 +3855,24 @@ function payErrText(e){
   if(/bad_phone/.test(m))return 'Enter a Safaricom number such as 0712 345 678.';
   if(/bad_email/.test(m))return 'Enter your email so Paystack can send a receipt.';
   if(/too_many/.test(m))return 'Too many tries. Wait ten minutes and try again.';
-  if(/trial_used/.test(m))return 'You’ve already used the one-month try-out. Pick monthly, yearly or for ever.';
+  if(/trial_used/.test(m))return 'You’ve already used the one-month try-out. Pick the KES 20 upgrade, monthly or yearly.';
+  if(/use_upgrade/.test(m))return 'You’ve already done the try-out, so the KES 20 upgrade is the one for you.';
+  if(/intro_used/.test(m))return 'You’ve already used the three months. Pick monthly or yearly.';
+  if(/no_trial/.test(m))return 'The KES 20 upgrade is for people who have done the KES 10 try-out.';
   if(/no_match/.test(m))return 'That reference and email don’t match a paid plan. Check both on your Paystack receipt.';
   if(/declined/.test(m))return 'Paystack couldn’t start the payment.'+(e.msg?' '+e.msg:'');
   if(/not_set_up|http_404|http_503/.test(m)&&!spOffline(e))return 'Payments aren’t available right now. If this keeps happening, the Paystack function may still need setting up in Supabase.';
   return spErrText(e);
 }
 const PLANS=[
- {id:'trial10',kes:10,name:'Try for a month',sub:'One time only'},
- {id:'month126',kes:126,name:'Monthly',sub:'Use it only when you need it'},
- {id:'year1260',kes:1260,name:'Yearly',sub:'12 months for the price of 10'},
- {id:'forever3783',kes:3783,name:'For ever',sub:'Pay once, no renewals'}];
-const planOf=id=>PLANS.find(p=>p.id===id)||PLANS[0];
+ {id:'trial10',kes:10,name:'Try-out',sub:'One month of online spaces. See how it works.'},
+ {id:'three30',kes:30,name:'Three months',sub:'Three months of online spaces, once.'},
+ {id:'upgrade20',kes:20,name:'Two more months',sub:'Your try-out month counts, so that makes three months.'},
+ {id:'month1260',kes:1260,name:'Monthly',sub:'Use it only when you need it'},
+ {id:'year12000',kes:12000,name:'Yearly',sub:'Saves KES 3,120 against twelve months'},
+ {id:'forever30000',kes:30000,name:'For ever',sub:'One payment. No renewals.'}];
+const PLANS_OLD=[{id:'month126',kes:126,name:'Monthly'},{id:'year1260',kes:1260,name:'Yearly'},{id:'forever3783',kes:3783,name:'For ever'}];
+const planOf=id=>PLANS.find(p=>p.id===id)||PLANS_OLD.find(p=>p.id===id)||PLANS[0];
 const kesFmt=n=>'KES '+Number(n).toLocaleString('en-US');
 let planNow=(payS.plan&&typeof payS.plan==='object')?payS.plan:null;
 let planSeq=0;
@@ -3907,6 +3917,36 @@ function payAddEntry(ref,amount){
   payHistAdd({ref,amount:Math.round(Number(amount)||0)/100,plan:payS.buy,ts:Date.now(),phone:String(payS.phone||'').replace(/[^0-9]/g,'').slice(-3),email:payS.email||''});
   payS.done=ref;payS.ref='';paySave();render();
 }
+function openLongInfo(){
+  const yes='<span style="color:var(--accent);font-weight:700">✓</span>',no='<span class="muted">—</span>';
+  const row=(t,a,b)=>'<tr><td>'+t+'</td><td class="c">'+a+'</td><td class="c">'+b+'</td></tr>';
+  const s=openSheet('<h2>What Twimali Long gives</h2><div class="muted" style="margin:2px 0 8px">In plain words, so you know what you are paying for.</div>'
+   +'<table class="lgt"><tr><th></th><th class="c">Everyone, free</th><th class="c">With a plan</th></tr>'
+   +row('Money Out, Breakdown, I.O.U and Brainstorm',yes,yes)+row('Receipts and statements',yes,yes)+row('Shared spaces that stay on your phone',yes,yes)
+   +row('Joining a space someone invited you to',yes,yes)+row('Putting a space online, with a private link for each person',no,yes)+'</table>'
+   +'<div class="note"><b>Who pays?</b> Only the person who puts a space online. People invited never pay to join or to use it.</div>'
+   +'<div class="sect">Good to know</div><div class="card">'
+   +'<div class="lgk"><span>Where your plan lives</span><b>This browser</b></div><div class="lgk"><span>If a plan ends</span><b>Spaces stay readable</b></div><div class="lgk"><span>New spaces online</span><b>Locked until you renew</b></div></div>'
+   +'<div class="muted">Paying is by M-PESA through Paystack. Twimali never sees your PIN. Keep your receipt: its reference and email let you restore your plan on another phone.</div>'
+   +'<button type="button" class="btn" id="li-sh">Share the cost of the plan, optional</button><button type="button" class="btn" id="li-p">See the plans</button><button type="button" class="btn" id="li-x">Close</button>');
+  s.querySelector('#li-x').onclick=closeSheet;s.querySelector('#li-p').onclick=openPayments;s.querySelector('#li-sh').onclick=openPlanShare;
+}
+function openPlanShare(){
+  const s=openSheet('<h2>Share the cost of the plan</h2>'
+   +'<div class="note"><b>This is optional.</b> Invited people never have to pay to join or use a space. Chipping in toward a plan is something a group can choose to do together. It does not unlock anything for them. Twimali only keeps the record.</div>'
+   +'<div class="sect">An example: one year, KES 12,000, five people</div><div class="card">'
+   +'<div class="lgk"><span>Equal split</span><b>5 × 2,400</b></div><div class="lgk"><span>By what each can afford, in %</span><b style="white-space:nowrap">40 · 25 · 15 · 10 · 10</b></div><div class="lgk"><span>Monthly instead</span><b>5 × 252</b></div></div>'
+   +'<div class="muted">Same total, different shares. Fair does not have to mean equal.</div>'
+   +'<div class="sect">Questions to think through</div><div class="muted" style="line-height:1.7">• What can I give without missing rent or food?<br>• Is this a need, or a stretch?<br>• Would monthly be easier than a year at once?</div>'
+   +'<div class="note">The owner pays Paystack. The others pay the owner themselves, by M-PESA, and the owner confirms in Twimali. Each person sees only their own share.</div>'
+   +'<div class="sect">Set up a space for it</div>'
+   +'<button type="button" class="btn pri" data-pre="fund">Everyone gives what they can, toward KES 12,000</button>'
+   +'<button type="button" class="btn" data-pre="cost">Split KES 12,000 equally</button>'
+   +'<button type="button" class="btn" data-pre="regular">Share KES 1,260 every month</button>'
+   +'<button type="button" class="btn" id="ps-x">Back</button>');
+  s.querySelector('#ps-x').onclick=openLongInfo;
+  s.onclick=e=>{const b=e.target.closest('[data-pre]');if(!b)return;const t=b.dataset.pre;closeSheet();showPage('shared');openNewSpace({type:t,name:'Twimali Long plan',amount:t==='regular'?1260:12000});};
+}
 function openLocked(){
   const s=openSheet('<h2>Online sharing is part of Twimali Long</h2><div class="muted" style="margin:4px 0 12px">Your space stays on this phone and keeps working. Twimali Long lets you share it online. People you invite never pay.</div><button class="btn pri" id="lk-s">See Twimali Long</button><button class="btn" id="lk-x">Not now</button>');
   s.querySelector('#lk-x').onclick=closeSheet;
@@ -3921,7 +3961,14 @@ function openPayments(){
     if(on)h+='<div class="note" id="pl-st">'+esc(planLine(j))+(soon?' It ends soon. Pick an option below to renew.':'')+'</div>';
     else if(j&&j.until)h+='<div class="note warn" id="pl-st">Your plan ended. Spaces already online stay as they are. Renew to put a new one online.</div>';
     if(payS.ref)h+='<button class="btn" id="pk-w">Check my waiting payment</button>';
-    if(!(j&&j.forever))h+=PLANS.filter(p=>!(p.id==='trial10'&&j&&j.trial_used)).map(p=>'<button type="button" class="btn" data-pl="'+p.id+'" style="display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px'+(p.id==='forever3783'?';border-color:var(--accent)':'')+'"><span><b style="display:block">'+esc(p.name)+'</b><span class="muted">'+esc(p.sub)+'</span></span><b>'+kesFmt(p.kes)+'</b></button>').join('');
+    const card=(p,hl)=>'<button type="button" class="btn plc" data-pl="'+p.id+'"'+(hl?' style="border-color:var(--accent)"':'')+'><span><b>'+esc(p.name)+'</b><span class="muted">'+esc(p.sub)+'</span></span><b>'+kesFmt(p.kes)+'</b></button>';
+    if(!(j&&j.forever)){
+      const tu=!!(j&&j.trial_used),iu=!!(j&&j.intro_used);
+      if(!iu){h+='<div class="sect">Start here</div>';if(!tu)h+=card(PLANS[0])+card(PLANS[1],true);else h+=card(PLANS[2],true);}
+      h+='<div class="sect">'+(iu?'To keep going':'After your three months')+'</div>'+card(PLANS[3])+card(PLANS[4]);
+      h+='<button type="button" class="link" id="pk-more" style="display:block;margin:12px auto 0">See more</button><div id="pl-more"></div>';
+    }
+    h+='<button type="button" class="link" id="pk-info" style="display:block">What Twimali Long gives, in full ›</button>';
     h+='<button type="button" class="link" id="pk-r">Already paid? Restore my plan</button><button type="button" class="link" id="pk-y" style="display:block">Your payments</button><button type="button" class="link" id="pk-pv" style="display:block">Privacy and terms</button><div class="muted">Paying uses the internet and an M-PESA prompt on your phone.</div><button class="btn" id="pk-c">Close</button>';
     box.innerHTML=h;
     s.querySelector('#pk-c').onclick=closeSheet;
@@ -3929,7 +3976,9 @@ function openPayments(){
     s.querySelector('#pk-y').onclick=openPayList;
     s.querySelector('#pk-pv').onclick=openPrivacy;
     const w=s.querySelector('#pk-w');if(w)w.onclick=()=>payWait(payS.ref);
-    s.querySelectorAll('[data-pl]').forEach(b=>{b.onclick=()=>tryPayForm(b.dataset.pl);});
+    const nf=s.querySelector('#pk-info');if(nf)nf.onclick=openLongInfo;
+    const mo=s.querySelector('#pk-more');if(mo)mo.onclick=()=>{const bx=s.querySelector('#pl-more');if(bx.innerHTML){bx.innerHTML='';mo.textContent='See more';return;}bx.innerHTML='<div class="sect">For people who like to pay once</div>'+card(PLANS[5])+'<div class="muted" style="margin:6px 0 0">Most people never need this. Three months, then monthly or yearly, is a good way to find out whether online spaces are for you. Your plan belongs to this browser, so keep your receipt.</div>';bx.querySelectorAll('[data-pl]').forEach(b=>{b.onclick=()=>tryPayForm(b.dataset.pl);});mo.textContent='Show less';};
+    s.querySelectorAll('#pl-in>[data-pl]').forEach(b=>{b.onclick=()=>tryPayForm(b.dataset.pl);});
   };
   draw();
   planGet().then(draw).catch(()=>{});
@@ -4009,14 +4058,14 @@ function renderSettings(){
    +'<div class="sect">Twimali Long</div><div class="card">'+st+'<button type="button" class="btn" id="st-pl">See plans</button><button type="button" class="btn" id="st-py">Your payments</button><button type="button" class="btn" id="st-rs">Restore my plan</button><button type="button" class="link" id="st-oc">O.C?</button></div>'
    +'<div class="sect">Security</div><div class="card"><button type="button" class="btn" id="st-pin">PIN lock · '+(pin?'on':'off')+'</button><div class="muted" style="margin-top:8px">Asks for a PIN when you open Twimali.</div></div>'
    +'<div class="sect">Your data</div><div class="card"><button type="button" class="btn" id="st-csv">Export as spreadsheet (CSV)</button><button type="button" class="btn" id="st-bk">Back up entries and photos</button><button type="button" class="btn" id="st-bk2">Back up entries only (small file)</button><button type="button" class="btn" id="st-res">Restore from a backup</button><div class="muted" style="margin-top:8px">Keep a backup somewhere safe, such as your email or Drive. If you clear your browser data, entries and photos on this phone are lost.</div></div>'
-   +'<div class="sect">Help</div><div class="card"><button type="button" class="btn" id="st-g1">Learn how to use Money Out</button><button type="button" class="btn" id="st-g2">Learn shared spaces</button><button type="button" class="btn" id="st-wel">Show the welcome advice again</button><button type="button" class="btn" id="st-pv">Privacy and terms</button></div>';
+   +'<div class="sect">Help</div><div class="card"><button type="button" class="btn" id="st-g1">Learn how to use Money Out</button><button type="button" class="btn" id="st-g2">Learn shared spaces</button><button type="button" class="btn" id="st-li">What Twimali Long gives</button><button type="button" class="btn" id="st-wel">Show the welcome advice again</button><button type="button" class="btn" id="st-pv">Privacy and terms</button></div>';
   el.onclick=e=>{
     const t=e.target.closest('[data-th]');if(t){themeSet(t.dataset.th);renderSettings();return;}
     const cd=e.target.closest('[data-cd]');if(cd){cardsSet(cd.dataset.cd);renderSettings();return;}
     const gl=e.target.closest('[data-gl]');if(gl){glowSet(gl.dataset.gl);renderSettings();return;}
     const opb=e.target.closest('[data-op]');if(opb){openingSet(opb.dataset.op);renderSettings();return;}
     const b=e.target.closest('button[id]');if(!b)return;
-    const f={'st-pl':openPayments,'st-py':openPayList,'st-rs':openRestore,'st-oc':openOwner,'st-pin':openPinMenu,'st-csv':exportCsv,'st-bk':()=>backup(true),'st-bk2':()=>backup(false),'st-res':pickRestore,'st-wel':()=>showWelcome(false),'st-g1':()=>openGuide('money',0),'st-g2':()=>openGuide('spaces',0),'st-pv':openPrivacy}[b.id];
+    const f={'st-pl':openPayments,'st-li':openLongInfo,'st-py':openPayList,'st-rs':openRestore,'st-oc':openOwner,'st-pin':openPinMenu,'st-csv':exportCsv,'st-bk':()=>backup(true),'st-bk2':()=>backup(false),'st-res':pickRestore,'st-wel':()=>showWelcome(false),'st-g1':()=>openGuide('money',0),'st-g2':()=>openGuide('spaces',0),'st-pv':openPrivacy}[b.id];
     if(f)f();
   };
 }
