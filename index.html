@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-SRqba52Rzl+DcxBUGMao+Z/55SPkc8axEKfQukhiffc=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta name="author" content="MK">
+<meta name="copyright" content="© 2026 MK. All rights reserved.">
+<!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -694,6 +698,7 @@ body.guest #ghBtn{pointer-events:none}
 .drs{font-size:12px;color:var(--muted);font-weight:500}
 .drb.on .drs{color:inherit}
 #settingsBody{max-width:560px;margin:0 auto}
+.stcr{text-align:center;color:var(--muted);font-size:calc(12px*var(--fs,1));margin:22px 0 10px;line-height:1.4}
 #settingsBody .card>.btn:first-child{margin-top:0}
 #st-st{margin:0 0 12px}
 .pyl{display:flex;justify-content:space-between;gap:12px;font-size:calc(14px*var(--fs,1));margin-top:4px}
@@ -3772,7 +3777,7 @@ function pfBox(host,key,rec,label,onRead){
 }
 async function pfRestore(r,imgs){
   if(!r||!r.pf)return;const du=imgs[pfKey(r.id)];let ok=false;
-  if(typeof du==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(du)){try{const b=await (await fetch(du)).blob();await imgPut(pfKey(r.id),b);ok=true;}catch(e){}}
+  if(typeof du==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(du)){try{const b=dataBlob(du);await imgPut(pfKey(r.id),b);ok=true;}catch(e){}}
   r.pf=ok;
 }
 async function pfBackup(images){
@@ -3988,6 +3993,7 @@ function loadTess(){
   if(window.Tesseract)return Promise.resolve();
   return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
 }
+function dataBlob(du){const m=String(du).match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+\/=]+)$/);if(!m)throw new Error('bad_image');const bin=atob(m[2]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:m[1]});}
 async function prepImage(file){
   let bmp;
   try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'});}catch(e){bmp=await createImageBitmap(file);}
@@ -4560,7 +4566,8 @@ function renderSettings(){
    +'<div class="sect">Twimali Long</div><div class="card">'+st+'<button type="button" class="btn" id="st-pl">See plans</button><button type="button" class="btn" id="st-py">Your payments</button><button type="button" class="btn" id="st-rs">Restore my plan</button><button type="button" class="link" id="st-oc">O.C?</button></div>'
    +'<div class="sect">Security</div><div class="card"><button type="button" class="btn" id="st-pin">PIN lock · '+(pin?'on':'off')+'</button><div class="muted" style="margin-top:8px">Asks for a PIN when you open Twimali.</div></div>'
    +'<div class="sect">Your data</div><div class="card"><button type="button" class="btn pri" id="st-bkn">Back up now</button><div class="muted" id="st-bkl" style="margin:6px 0 10px">Last backed up: '+bkAgo()+'.</div><button type="button" class="btn" id="st-csv">Export as spreadsheet (CSV)</button><button type="button" class="btn" id="st-bk">Back up entries and photos</button><button type="button" class="btn" id="st-bk2">Back up entries only (small file)</button><button type="button" class="btn" id="st-res">Restore from a backup</button><div class="muted" style="margin-top:8px">Keep a backup somewhere safe, such as your email or Drive. If you clear your browser data, entries and photos on this phone are lost.'+(bkPersisted()?' Chrome has agreed to protect Twimali’s storage from automatic clean-up. Clearing the browser’s data yourself still erases it.':'')+'</div></div>'
-   +'<div class="sect">Help</div><div class="card"><button type="button" class="btn" id="st-g1">Learn how to use Money Out</button><button type="button" class="btn" id="st-g2">Learn shared spaces</button><button type="button" class="btn" id="st-li">What Twimali Long gives</button><button type="button" class="btn" id="st-wel">Show the welcome advice again</button><button type="button" class="btn" id="st-pv">Privacy and terms</button></div>';
+   +'<div class="sect">Help</div><div class="card"><button type="button" class="btn" id="st-g1">Learn how to use Money Out</button><button type="button" class="btn" id="st-g2">Learn shared spaces</button><button type="button" class="btn" id="st-li">What Twimali Long gives</button><button type="button" class="btn" id="st-wel">Show the welcome advice again</button><button type="button" class="btn" id="st-pv">Privacy and terms</button></div>'
+   +'<div class="stcr">© 2026 MK · Twimali · All rights reserved</div>';
   el.onclick=e=>{
     const t=e.target.closest('[data-th]');if(t){themeSet(t.dataset.th);renderSettings();return;}
     const cd=e.target.closest('[data-cd]');if(cd){cardsSet(cd.dataset.cd);renderSettings();return;}
@@ -4689,7 +4696,7 @@ $('#restoreIn').addEventListener('change',async e=>{
     const have=new Set(entries.map(x=>x.id));let n=0,np=0;
     for(const x of arr){const amount=Number(x.amount),ts=Number(x.ts);if(!(amount>0)||!isFinite(ts))continue;const id=String(x.id||uid());if(have.has(id))continue;
       let img=false;const du=imgs[id];
-      if(typeof du==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(du)){try{const b=await (await fetch(du)).blob();await imgPut(id,b);img=true;np++;}catch(er){}}
+      if(typeof du==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(du)){try{const b=dataBlob(du);await imgPut(id,b);img=true;np++;}catch(er){}}
       entries.push({id,amount,fee:Math.max(0,Number(x.fee)||0),place:String(x.place||'Other').slice(0,80),medium:MEDIA.includes(x.medium)?x.medium:'Bank',imp:IMP[x.imp]?x.imp:'',...(typeof x.person==='boolean'?{person:x.person}:{}),...(x.freq==='regular'||x.freq==='irregular'?{freq:x.freq}:{}),...bearFields(x),ts,reason:String(x.reason||'').slice(0,120),code:String(x.code||'').slice(0,40),source:String(x.source||'manual'),img,...(x.fromLoan?{fromLoan:String(x.fromLoan).slice(0,40)}:{})});have.add(id);n++;}
     if(!Array.isArray(j)&&j.placeImp&&typeof j.placeImp==='object'){for(const k of Object.keys(j.placeImp)){if(IMP[j.placeImp[k]]&&!placeImp[pk(k)])placeImp[pk(k)]=j.placeImp[k];}try{localStorage.setItem('wiw.placeimp.v1',JSON.stringify(placeImp));}catch(er){}}
     if(!Array.isArray(j)){
