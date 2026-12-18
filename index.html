@@ -623,6 +623,9 @@ header>*{grid-row:1}
 .onl{border-bottom:1px solid var(--line);padding:12px 0}
 .onh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
 .onb{display:flex;gap:8px}
+.rkl{border:1px dashed var(--accent);border-radius:12px;padding:12px;margin:12px 0 4px;word-break:break-all;font-size:calc(13px*var(--fs,1));line-height:1.45;font-variant-numeric:tabular-nums}
+.rkl.off{border-color:var(--line);color:var(--muted);word-break:normal}
+.rkh{font-size:calc(11px*var(--fs,1));letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:16px 2px 0;font-weight:700}
 .onb .btn{margin:0;flex:1}
 /* v25 wide screens: laptops and tablets on their side. Phones are untouched. */
 :root{--fs:1}
@@ -727,8 +730,8 @@ textarea.pyn{min-height:48px;resize:none;overflow:hidden;line-height:1.4}.chip.t
 .drsub{margin:0 0 6px 10px;padding:0}.drsub[hidden]{display:none}
 .drb.dsb{position:relative;display:flex;align-items:center;justify-content:flex-start;text-align:left;height:52px;padding:0 8px 0 62px!important;background:none!important;box-shadow:none!important;font-size:calc(15px*var(--fs,1))}
 .dsb span{flex:1;text-align:left;margin-left:-10px;padding:10px 12px 10px 10px;border-radius:10px}
-.dsb::before{content:"";position:absolute;left:0;top:0;width:56px;height:52px;background:var(--accent);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2056%2052%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M9%200%20C6.8%2010%2011%2020%209%2030%20C7.6%2038%2011%2046%209%2052%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M9.2%2014%20C10%2027%2020%2032%2033%2028.5%20C38%2027.2%2042%2025%2045%2022%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%272.2%27/%3E%3Cpath%20d%3D%27M45%2022%20C47%2019.5%2050%2019%2052%2020.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271.6%27/%3E%3Cpath%20d%3D%27M24%2031%20C22%2025.6%2025.6%2020.8%2031.6%2021.2%20C32.6%2026.6%2029%2030.6%2024%2031Z%20M34%2028.4%20C36.6%2033.8%2042.6%2035.6%2048%2033.4%20C45.6%2028.8%2039.6%2027.2%2034%2028.4Z%20M38.6%2024.6%20C37.6%2018.6%2041.6%2014.2%2047.2%2014.6%20C48%2020%2044.2%2024%2038.6%2024.6Z%27/%3E%3Cpath%20d%3D%27M9%2040%20L2.6%2037.4%20L8.8%2035Z%20M9.8%206%20L16.4%203.6%20L10%2011.6Z%20M9%2048%20L3.6%2046.4%20L8.6%2043.6Z%27/%3E%3C/svg%3E") 0 0/56px 52px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2056%2052%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M9%200%20C6.8%2010%2011%2020%209%2030%20C7.6%2038%2011%2046%209%2052%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M9.2%2014%20C10%2027%2020%2032%2033%2028.5%20C38%2027.2%2042%2025%2045%2022%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%272.2%27/%3E%3Cpath%20d%3D%27M45%2022%20C47%2019.5%2050%2019%2052%2020.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271.6%27/%3E%3Cpath%20d%3D%27M24%2031%20C22%2025.6%2025.6%2020.8%2031.6%2021.2%20C32.6%2026.6%2029%2030.6%2024%2031Z%20M34%2028.4%20C36.6%2033.8%2042.6%2035.6%2048%2033.4%20C45.6%2028.8%2039.6%2027.2%2034%2028.4Z%20M38.6%2024.6%20C37.6%2018.6%2041.6%2014.2%2047.2%2014.6%20C48%2020%2044.2%2024%2038.6%2024.6Z%27/%3E%3Cpath%20d%3D%27M9%2040%20L2.6%2037.4%20L8.8%2035Z%20M9.8%206%20L16.4%203.6%20L10%2011.6Z%20M9%2048%20L3.6%2046.4%20L8.6%2043.6Z%27/%3E%3C/svg%3E") 0 0/56px 52px no-repeat;opacity:.9;pointer-events:none}
-.dsb:last-child::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2056%2052%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M9%200%20C6.8%205%2011%2010%209.2%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M9.2%2014%20C10%2027%2020%2032%2033%2028.5%20C38%2027.2%2042%2025%2045%2022%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%272.2%27/%3E%3Cpath%20d%3D%27M45%2022%20C47%2019.5%2050%2019%2052%2020.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271.6%27/%3E%3Cpath%20d%3D%27M24%2031%20C22%2025.6%2025.6%2020.8%2031.6%2021.2%20C32.6%2026.6%2029%2030.6%2024%2031Z%20M34%2028.4%20C36.6%2033.8%2042.6%2035.6%2048%2033.4%20C45.6%2028.8%2039.6%2027.2%2034%2028.4Z%20M38.6%2024.6%20C37.6%2018.6%2041.6%2014.2%2047.2%2014.6%20C48%2020%2044.2%2024%2038.6%2024.6Z%27/%3E%3Cpath%20d%3D%27M9.8%205%20L16.4%202.6%20L10%209.6Z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2056%2052%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M9%200%20C6.8%205%2011%2010%209.2%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M9.2%2014%20C10%2027%2020%2032%2033%2028.5%20C38%2027.2%2042%2025%2045%2022%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%272.2%27/%3E%3Cpath%20d%3D%27M45%2022%20C47%2019.5%2050%2019%2052%2020.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271.6%27/%3E%3Cpath%20d%3D%27M24%2031%20C22%2025.6%2025.6%2020.8%2031.6%2021.2%20C32.6%2026.6%2029%2030.6%2024%2031Z%20M34%2028.4%20C36.6%2033.8%2042.6%2035.6%2048%2033.4%20C45.6%2028.8%2039.6%2027.2%2034%2028.4Z%20M38.6%2024.6%20C37.6%2018.6%2041.6%2014.2%2047.2%2014.6%20C48%2020%2044.2%2024%2038.6%2024.6Z%27/%3E%3Cpath%20d%3D%27M9.8%205%20L16.4%202.6%20L10%209.6Z%27/%3E%3C/svg%3E")}
+.dsb::before{content:"";position:absolute;left:0;top:0;width:56px;height:52px;background:var(--accent);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2056%2052%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M9%200%20C6.8%2010%2011%2020%209%2030%20C7.6%2038%2011%2046%209%2052%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271.7%27/%3E%3Cpath%20d%3D%27M9.2%2014%20C10%2027%2020%2032%2033%2028.5%20C38%2027.2%2042%2025%2045%2022%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271.3%27/%3E%3Cpath%20d%3D%27M45%2022%20C47%2019.5%2050%2019%2052%2020.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271%27/%3E%3Cg%20transform%3D%27translate%284.2%202.64%29%20scale%28.88%29%27%3E%3Cpath%20d%3D%27M24%2031%20C22%2025.6%2025.6%2020.8%2031.6%2021.2%20C32.6%2026.6%2029%2030.6%2024%2031Z%20M34%2028.4%20C36.6%2033.8%2042.6%2035.6%2048%2033.4%20C45.6%2028.8%2039.6%2027.2%2034%2028.4Z%20M38.6%2024.6%20C37.6%2018.6%2041.6%2014.2%2047.2%2014.6%20C48%2020%2044.2%2024%2038.6%2024.6Z%27/%3E%3C/g%3E%3Cpath%20d%3D%27M9%2039.24%20L5.03%2037.75%20L8.88%2036.14Z%20M9.84%206.76%20L13.93%205.27%20L9.96%2010.23Z%20M9%2047.24%20L5.65%2046.25%20L8.75%2044.51Z%27/%3E%3C/svg%3E") 0 0/56px 52px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2056%2052%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M9%200%20C6.8%2010%2011%2020%209%2030%20C7.6%2038%2011%2046%209%2052%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271.7%27/%3E%3Cpath%20d%3D%27M9.2%2014%20C10%2027%2020%2032%2033%2028.5%20C38%2027.2%2042%2025%2045%2022%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271.3%27/%3E%3Cpath%20d%3D%27M45%2022%20C47%2019.5%2050%2019%2052%2020.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271%27/%3E%3Cg%20transform%3D%27translate%284.2%202.64%29%20scale%28.88%29%27%3E%3Cpath%20d%3D%27M24%2031%20C22%2025.6%2025.6%2020.8%2031.6%2021.2%20C32.6%2026.6%2029%2030.6%2024%2031Z%20M34%2028.4%20C36.6%2033.8%2042.6%2035.6%2048%2033.4%20C45.6%2028.8%2039.6%2027.2%2034%2028.4Z%20M38.6%2024.6%20C37.6%2018.6%2041.6%2014.2%2047.2%2014.6%20C48%2020%2044.2%2024%2038.6%2024.6Z%27/%3E%3C/g%3E%3Cpath%20d%3D%27M9%2039.24%20L5.03%2037.75%20L8.88%2036.14Z%20M9.84%206.76%20L13.93%205.27%20L9.96%2010.23Z%20M9%2047.24%20L5.65%2046.25%20L8.75%2044.51Z%27/%3E%3C/svg%3E") 0 0/56px 52px no-repeat;opacity:.9;pointer-events:none}
+.dsb:last-child::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2056%2052%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M9%200%20C6.8%205%2011%2010%209.2%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271.7%27/%3E%3Cpath%20d%3D%27M9.2%2014%20C10%2027%2020%2032%2033%2028.5%20C38%2027.2%2042%2025%2045%2022%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271.3%27/%3E%3Cpath%20d%3D%27M45%2022%20C47%2019.5%2050%2019%2052%2020.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271%27/%3E%3Cg%20transform%3D%27translate%284.2%202.64%29%20scale%28.88%29%27%3E%3Cpath%20d%3D%27M24%2031%20C22%2025.6%2025.6%2020.8%2031.6%2021.2%20C32.6%2026.6%2029%2030.6%2024%2031Z%20M34%2028.4%20C36.6%2033.8%2042.6%2035.6%2048%2033.4%20C45.6%2028.8%2039.6%2027.2%2034%2028.4Z%20M38.6%2024.6%20C37.6%2018.6%2041.6%2014.2%2047.2%2014.6%20C48%2020%2044.2%2024%2038.6%2024.6Z%27/%3E%3C/g%3E%3Cpath%20d%3D%27M9.84%205.76%20L13.93%204.27%20L9.96%208.61Z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2056%2052%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M9%200%20C6.8%205%2011%2010%209.2%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271.7%27/%3E%3Cpath%20d%3D%27M9.2%2014%20C10%2027%2020%2032%2033%2028.5%20C38%2027.2%2042%2025%2045%2022%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271.3%27/%3E%3Cpath%20d%3D%27M45%2022%20C47%2019.5%2050%2019%2052%2020.6%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-linecap%3D%27round%27%20stroke-width%3D%271%27/%3E%3Cg%20transform%3D%27translate%284.2%202.64%29%20scale%28.88%29%27%3E%3Cpath%20d%3D%27M24%2031%20C22%2025.6%2025.6%2020.8%2031.6%2021.2%20C32.6%2026.6%2029%2030.6%2024%2031Z%20M34%2028.4%20C36.6%2033.8%2042.6%2035.6%2048%2033.4%20C45.6%2028.8%2039.6%2027.2%2034%2028.4Z%20M38.6%2024.6%20C37.6%2018.6%2041.6%2014.2%2047.2%2014.6%20C48%2020%2044.2%2024%2038.6%2024.6Z%27/%3E%3C/g%3E%3Cpath%20d%3D%27M9.84%205.76%20L13.93%204.27%20L9.96%208.61Z%27/%3E%3C/svg%3E")}
 .drb.dsb.on span,.drb.dsb:hover span{background:var(--accent-soft)}.drb.dsb.on span{color:var(--accent-ink);font-weight:600}
 /* build 56: glass guide, owed red */
 .ov:has(.sheet.gd){background:rgba(6,10,8,.5)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
@@ -1055,7 +1058,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const KEY='wiw.entries.v1';
 const MEDIA=['M-Pesa','Bank','Cash','Card','Airtel Money','MTN MoMo','Tigo Pesa','OPay or PalmPay','Apple or Google Pay','Venmo or Zelle','PayPal','WorldRemit','Mobile money'];
 /* build 57: region sets the currency and the ways to pay you choose from */
-const MLAB={Bank:'Bank app or SMS'};
+const MLAB={};
 const REGIONS=[
  {id:'KE',n:'Kenya',c:'KES',m:['M-Pesa','Airtel Money','Bank','Card','PayPal','WorldRemit','Cash'],d:['M-Pesa','Bank','Cash','Card']},
  {id:'UG',n:'Uganda',c:'UGX',m:['MTN MoMo','Airtel Money','Bank','Card','PayPal','WorldRemit','Cash'],d:['MTN MoMo','Bank','Cash','Card']},
@@ -1956,7 +1959,7 @@ function showSplash(){
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sm=location.search.match(/[?&]splash=(\w+)/);
   if(reduce||(!sm&&navigator.webdriver))return;
-  if(/[#&]j=/.test(location.hash)||/[?&](title|text|url)=/.test(location.search))return;
+  if(/[#&](j|recover)=/.test(location.hash)||/[?&](title|text|url)=/.test(location.search))return;
   const hm=LOGO.match(SPL_HEADRE);if(!hm||!document.body.animate)return;
   let seen=false;try{seen=!!localStorage.getItem(SEENK);}catch(e){}
   const forced=sm&&({'1':'full','name':'name'})[sm[1]];
@@ -1980,20 +1983,18 @@ function showSplash(){
   const ov=document.createElement('div');ov.className='spl';ov.setAttribute('aria-hidden','true');ov.dataset.mode=mode;
   ov.innerHTML=(full?'<svg class="spd" viewBox="0 0 170 300" preserveAspectRatio="xMidYMid slice">'+BL.map((b,i)=>'<path d="'+blob(b[0],b[1],b[2],b[3])+'" fill="'+cols[i]+'" style="mix-blend-mode:'+mb+';opacity:0"/>').join('')+'</svg>':'')
     +('<div class="spw"><div class="spn" style="width:'+Wm+'px">'+LOGO.replace(SPL_HEADRE,'<circle id="spdot" cx="104.09" cy="29" r="4.6" fill="none"/>')+'</div></div>')
-    +'<div class="spw spwh"><div class="spb" style="width:'+Wm+'px;height:'+Hm+'px">'+hsvg+'</div></div><div class="spf"></div>'
-     +'<div class="spw spwh"><div class="spb" style="width:'+Wm+'px;height:'+Hm+'px"><i class="spr"></i><i class="spr"></i></div></div>';
+    +'<div class="spw spwh"><div class="spb" style="width:'+Wm+'px;height:'+Hm+'px"><i class="spr"></i>'+hsvg+'</div></div><div class="spf"></div>';
   document.body.appendChild(ov);
   const nm=ov.querySelector('.spn'),hd=ov.querySelector('.sph'),pr=[...ov.querySelectorAll('.spd path')],fl=ov.querySelector('.spf'),pp=[...ov.querySelectorAll('.spp path')],pg=ov.querySelector('.spp'),pi=ov.querySelector('.spi');
-  const rd=Math.round(21*1.27*Wm/248*.85),rc=dark?'#E3EBC0':'#5E7024';
-  [...ov.querySelectorAll('.spr')].forEach(r=>{r.style.cssText='left:'+fx+'%;top:'+fy+'%;width:'+rd+'px;height:'+rd+'px;margin:'+(-rd/2)+'px 0 0 '+(-rd/2)+'px;border-color:'+rc+';box-shadow:0 0 10px rgba(159,175,112,.7)';});
+  const rd=Math.max(44,Math.round(Math.max(21*1.27*Wm/248,W*.1)*(full?2.4:1.6)));
+  ov.querySelector('.spr').style.cssText='left:'+fx+'%;top:'+fy+'%;width:'+rd+'px;height:'+rd+'px;margin:'+(-rd/2)+'px 0 0 '+(-rd/2)+'px';
   const D=full?12000:3000,o=ms=>+(ms/D).toFixed(5),io='cubic-bezier(.45,0,.2,1)',eo='cubic-bezier(.2,.7,.2,1)';
   const tr=(x,y,sc)=>'translate('+x+'px,'+y+'px) scale('+sc+')',opt={duration:D,fill:'both'};
   const S=tr(tx0,ty0,1),F=tr(0,0,k),pls=(x,y,sc,f)=>tr(x,y,sc*f);
   const hk=(ms,tf,op,bl,ease)=>{const x={offset:o(ms),transform:tf,opacity:op,filter:'blur('+bl+'px)'};if(ease)x.easing=ease;return x;};
-  const ripple=t0=>[...ov.querySelectorAll('.spr')].forEach((r,j)=>{const t=t0+120*j,sc0='scale(.3)',sc1='scale(6.5)';
-    r.animate([{offset:0,opacity:0,transform:sc0},{offset:o(t),opacity:0,transform:sc0,easing:'cubic-bezier(.1,.6,.3,1)'},{offset:o(t+80),opacity:.9,transform:'scale(.55)',easing:'cubic-bezier(.1,.6,.3,1)'},{offset:o(t+1000),opacity:0,transform:sc1},{offset:1,opacity:0,transform:sc1}],opt);});
+  const ripple=(t0,t1)=>ov.querySelector('.spr').animate([{offset:0,opacity:0,transform:'scale(.4)'},{offset:o(t0-150),opacity:0,transform:'scale(.4)'},{offset:o(t0),opacity:.9,transform:'scale(.9)'},{offset:o(t1),opacity:0,transform:'scale(4.5)'},{offset:1,opacity:0,transform:'scale(4.5)'}],opt);
   if(full){
-    ripple(10650);
+    ripple(10650,11300);
     const cl=v=>Math.max(0,Math.min(1,v)),blF=ms=>(10*(1-cl((ms-3200)/3400))).toFixed(2);
     const gl=ms=>{const q=cl((ms-8900)/1600),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;return tr(tx0*(1-e),ty0*(1-e),1+(k-1)*e);};
     const HK=[hk(0,S,0,10),hk(3200,S,0,10),hk(3900,S,1,blF(3900))];
@@ -2018,7 +2019,7 @@ function showSplash(){
     fl.animate([{offset:0,opacity:0},{offset:o(10650),opacity:0},{offset:o(10780),opacity:.7},{offset:o(11250),opacity:0},{offset:1,opacity:0}],opt);
     ov.animate([{offset:0,opacity:1},{offset:o(11600),opacity:1},{offset:1,opacity:0}],opt).onfinish=()=>ov.remove();
   }else{
-    ripple(1350);
+    ripple(1350,1950);
     const R=F,Pk=pls(0,0,k,1.3);
     hd.animate([hk(0,R,0,0),hk(400,R,1,0),hk(1200,R,1,0),hk(1350,Pk,1,0,'ease-in'),hk(1550,R,1,0),hk(2600,R,1,0),hk(3000,R,0,0)],opt);
     if(nm)nm.animate([{offset:0,opacity:0},{offset:o(400),opacity:1},{offset:1,opacity:1}],opt);
@@ -2744,6 +2745,8 @@ const spErrText=e=>{
   if(/need_name/.test(m))return 'Type your name first.';
   if(/not_member/.test(m))return 'You are no longer in this space.';
   if(/gone/.test(m))return 'This space was removed by its owner.';
+  if(/too_many/.test(m))return 'Too many tries. Wait ten minutes, then try again.';
+  if(/not_owner/.test(m))return 'Only the manager can do that.';
   if(/too_big/.test(m))return 'This space is too big to share online.';
   if(/plan_needed/.test(m))return 'Online sharing is part of Twimali Long.';
   return 'Something went wrong ('+m.slice(0,60)+').';
@@ -2859,7 +2862,7 @@ function spWhoNote(sp){
 function spStatusLine(sp){
   if(!sp.on)return '';
   const e=sp.on.err,s=spStat[sp.id];let t;
-  if(e==='access')t='Can’t sync. Ask the owner for a new link.';
+  if(e==='access')t=sp.on.owner?'This space is now managed from another phone. Your copy stays here.':'Can’t sync. Ask the owner for a new link.';
   else if(e==='gone')t='The owner removed this space. Your copy stays on this phone.';
   else if(s==='offline')t='Offline · changes will sync when you are back online';
   else if(s==='error')t='Sync problem · will try again';
@@ -2874,6 +2877,88 @@ function spCopy(txt){
 const spLinks={};
 const spLinkUrl=code=>location.origin+location.pathname+'#j='+code;
 async function spLoadLinks(id){try{const L=await sbRpc('get_links',{p_id:id});const o={};(L||[]).forEach(x=>{o[x.member_id]=x;});spLinks[id]=o;return o;}catch(e){return null;}}
+/* ---- manager recovery link ---- */
+const RECK='wiw.rec.v1';
+function recGet(){try{const o=JSON.parse(localStorage.getItem(RECK)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function recSet(id,v){try{const o=recGet();if(v)o[id]=v;else delete o[id];localStorage.setItem(RECK,JSON.stringify(o));}catch(e){}}
+const recUrl=(id,c)=>location.origin+location.pathname+'#recover='+id+'.'+c;
+const recMask=u=>u.replace(/(#recover=[a-z0-9]+\.).*/i,(m,a)=>a+'•••••••••••••••••••••');
+async function openRecoverySheet(id,back){
+  const get=()=>spaces.find(x=>x.id===id);
+  if(!get())return;
+  const s=openSheet('<h2>Recovery link</h2><div class="muted">Checking…</div>');
+  let has=null,at=null,armN=false,show=false,note='';
+  const draw=()=>{
+    const sp=get();if(!sp)return closeSheet();
+    const mine=recGet()[id],have=has&&mine&&mine.c,u=have?recUrl(id,mine.c):'';
+    let h='<h2>Recovery link</h2><div class="muted">Keep this to take back control of “'+esc(sp.name)+'” if you change phone or the browser is cleared.</div>';
+    if(note)h+='<div class="note">'+esc(note)+'</div>';
+    if(has===null)h+='<div class="rkl off">Checking…</div>';
+    else if(have)h+='<div class="rkl" id="rk-u">'+esc(show?u:recMask(u))+'</div><button type="button" class="link" id="rk-sh">'+(show?'Hide the link':'Show the link')+'</button>'
+      +'<button type="button" class="btn pri" id="rk-go">Send it to myself</button>'
+      +'<button type="button" class="btn" id="rk-nw">'+(armN?'Tap again: the old link stops working':'Make a new link')+'</button>';
+    else if(has)h+='<div class="rkl off">A link was made'+(at?' on '+esc(new Date(at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'')+', but it isn’t kept on this phone. Make a new link to see one here. The old one will stop working.</div>'
+      +'<button type="button" class="btn pri" id="rk-nw">'+(armN?'Tap again: the old link stops working':'Make a new link')+'</button>';
+    else h+='<div class="rkl off">No link yet.</div><button type="button" class="btn pri" id="rk-nw">Make my recovery link</button>';
+    h+='<div class="note">Anyone who has this link can take over as manager. Send it only to yourself: email, Drive or WhatsApp to your own number. Making a new link switches the old one off. It works once.</div>'
+      +'<div class="ferr" id="rk-e" hidden></div><button type="button" class="btn" id="rk-x">'+(back?'Back':'Close')+'</button>';
+    s.innerHTML=h;
+    const er=m=>{const x=s.querySelector('#rk-e');x.textContent=m;x.hidden=false;};
+    s.querySelector('#rk-x').onclick=()=>{if(back)back();else closeSheet();};
+    const sh=s.querySelector('#rk-sh');if(sh)sh.onclick=()=>{show=!show;draw();};
+    const go=s.querySelector('#rk-go');
+    if(go)go.onclick=async()=>{
+      const txt='Twimali recovery link for “'+sp.name+'”. Keep it private. If you change phone, open it to take back control: '+u;
+      try{if(navigator.share){await navigator.share({title:'Twimali recovery link',text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+      spCopy(txt);
+    };
+    const nw=s.querySelector('#rk-nw');
+    if(nw)nw.onclick=async()=>{
+      if(has&&!armN){armN=true;draw();return;}
+      nw.disabled=true;
+      try{const c=await sbRpc('tw_rec_make',{p_id:id});recSet(id,{c:c,t:Date.now()});has=true;at=Date.now();armN=false;show=false;note='New link ready. The old one no longer works.';draw();}
+      catch(e){nw.disabled=false;er(spErrText(e));}
+    };
+  };
+  draw();
+  try{const r=await sbRpc('tw_rec_status',{p_id:id});has=!!(r&&r.has);at=r&&r.at||null;if(!has)recSet(id,null);}
+  catch(e){if(s.isConnected){s.innerHTML='<h2>Recovery link</h2><div class="muted">'+esc(spErrText(e))+'</div><button type="button" class="btn" id="rk-x">'+(back?'Back':'Close')+'</button>';s.querySelector('#rk-x').onclick=()=>{if(back)back();else closeSheet();};}return;}
+  if(s.isConnected)draw();
+}
+async function spRecoverSheet(id,code){
+  const s=openSheet('<h2>Checking your link…</h2><div class="muted">One moment.</div>');
+  const bad=(t,m)=>{s.innerHTML='<h2>'+esc(t)+'</h2><div class="muted">'+esc(m)+'</div><button class="btn" id="rv-x">Close</button>';s.querySelector('#rv-x').onclick=closeSheet;};
+  let info;
+  try{info=await sbRpc('tw_rec_peek',{p_id:id,p_code:code});}
+  catch(e){return bad('Can’t open this link',spErrText(e));}
+  if(!info||!info.ok)return bad('This link doesn’t work',info&&info.error==='too_many'?spErrText(new Error('too_many')):'It may have been used already, or replaced by a newer one. Open the space on the phone that manages it and make a new recovery link.');
+  const here=spaces.find(x=>x.id===id);
+  if(info.mine&&here&&here.on&&here.on.owner){closeSheet();showPage('shared');curSp=id;renderShared();toast('You already manage this space on this phone');return;}
+  const fresh=freshDevice();
+  s.innerHTML='<h2>Take back control?</h2><div class="muted">“'+esc(info.name||'This space')+'” will be yours to manage again on this phone. The phone that managed it before will stop being the manager.</div><div class="ferr" id="rv-e" hidden></div><button class="btn pri" id="rv-go">Yes, take it back</button><button class="btn" id="rv-x">Not now</button>';
+  s.querySelector('#rv-x').onclick=closeSheet;
+  s.querySelector('#rv-go').onclick=async function(){
+    const er=m=>{const x=s.querySelector('#rv-e');x.textContent=m;x.hidden=false;};
+    this.disabled=true;this.textContent='Taking it back…';
+    try{
+      const r=await sbRpc('tw_rec_take',{p_id:id,p_code:code});
+      if(!r||!r.ok){this.disabled=false;this.textContent='Yes, take it back';return er(r&&r.error==='already_in'?spErrText(new Error('already_in')):r&&r.error==='too_many'?spErrText(new Error('too_many')):'This link doesn’t work any more.');}
+      const sp=spBuild({id:id,ts:Date.now(),items:[]},r.state);
+      if(!sp){this.disabled=false;this.textContent='Yes, take it back';return er('Couldn’t open this space.');}
+      const old=spaces.find(x=>x.id===id);if(old){sp.ts=old.ts||sp.ts;if(old.helpers&&!(sp.helpers||[]).length)sp.helpers=old.helpers;}
+      spaces=spaces.filter(x=>x.id!==id);spaces.unshift(sp);persistSpaces(true);spStat[id]='ok';recSet(id,null);
+      showPage('shared');curSp=id;renderShared();window.scrollTo(0,0);
+      s.innerHTML='<h2>You are the manager again</h2><div class="muted">“'+esc(sp.name)+'” is back on this phone. The link you used is now spent. Make a new one so you are covered next time.</div><button class="btn pri" id="rv-nw">Make a new link</button><button class="btn" id="rv-x2">Later</button>';
+      s.querySelector('#rv-x2').onclick=closeSheet;
+      s.querySelector('#rv-nw').onclick=()=>openRecoverySheet(id);
+    }catch(e){this.disabled=false;this.textContent='Yes, take it back';er(spErrText(e));}
+  };
+}
+function spCheckRecover(){
+  const m=(location.hash||'').match(/[#&]recover=([a-z0-9]{4,40})\.([0-9a-f]{16,64})/i);if(!m)return;
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  spRecoverSheet(m[1],m[2]);
+}
 function openOnlineSheet(id){
   const get=()=>spaces.find(x=>x.id===id);
   const sp0=get();if(!sp0)return;
@@ -2899,7 +2984,7 @@ function openOnlineSheet(id){
       return '<div class="onl"><div class="onh"><b>'+esc(m.name)+'</b>'+(j?'<small class="oks">Joined</small>':'<small>Not joined yet</small>')+'</div>'
         +(sp.type==='fund'?'<div class="stgr"><span class="stx"><b>Helper</b><small>Records money they receive for the fund. It counts once you confirm it.</small></span><button type="button" class="stgb" data-hp="'+esc(m.id)+'" role="switch" aria-checked="'+((sp.helpers||[]).includes(m.id)?'true':'false')+'" aria-label="Helper"></button></div>':'')
         +(l?'<div class="onb"><button type="button" class="btn pri" data-wa="'+esc(m.id)+'">Send on WhatsApp</button><button type="button" class="btn" data-cp="'+esc(m.id)+'">Copy link</button></div><button type="button" class="link" data-nl="'+esc(m.id)+'">'+(armN[m.id]?'Tap again: the old link stops and their access ends':(j?'New link (ends their access)':'New link'))+'</button>':'<div class="muted">Making their link…</div>')+'</div>';}).join(''):'<div class="muted">Nobody else yet. Add people under Settings, then come back for their links.</div>')+'</div>';
-    h+='<div class="ferr" id="on-e" hidden></div><button class="btn" id="on-st" style="color:var(--danger)">'+(armS?'Tap again: everyone loses access':'Stop sharing online')+'</button><button class="btn" id="on-x">Close</button>';
+    h+='<div class="ferr" id="on-e" hidden></div><button class="btn" id="on-rc">Recovery link</button><button class="btn" id="on-st" style="color:var(--danger)">'+(armS?'Tap again: everyone loses access':'Stop sharing online')+'</button><button class="btn" id="on-x">Close</button>';
     box.innerHTML=h;
     const er=m=>{const x=s.querySelector('#on-e');x.textContent=m;x.hidden=false;};
     s.querySelector('#on-x').onclick=closeSheet;
@@ -2911,9 +2996,10 @@ function openOnlineSheet(id){
       if(wasJoined&&!armN[mid]){armN[mid]=true;draw();return;}
       try{await sbRpc('reset_link',{p_id:id,p_member_id:mid});armN[mid]=false;await spSync(id);await spLoadLinks(id);draw();toast('New link ready');}catch(e){er(spErrText(e));}
     });
+    s.querySelector('#on-rc').onclick=()=>openRecoverySheet(id,()=>openOnlineSheet(id));
     s.querySelector('#on-st').onclick=async function(){
       if(!armS){armS=true;draw();return;}
-      try{await sbRpc('delete_space',{p_id:id});const cur=get();if(cur){delete cur.on;persistSpaces(true);}closeSheet();renderShared();toast('No longer shared online');}catch(e){er(spErrText(e));}
+      try{await sbRpc('delete_space',{p_id:id});recSet(id,null);const cur=get();if(cur){delete cur.on;persistSpaces(true);}closeSheet();renderShared();toast('No longer shared online');}catch(e){er(spErrText(e));}
     };
   };
   draw();
@@ -2960,7 +3046,7 @@ function spCheckJoin(){
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
   spJoinSheet(m[1]);
 }
-window.addEventListener('hashchange',spCheckJoin);
+window.addEventListener('hashchange',()=>{spCheckJoin();spCheckRecover();});
 /* ---- shared spending reaches Money Out ---- */
 function linkedFor(sp,i){
   const nm=id=>nmOf(sp,id),all=sp.members.map(m=>m.id);
@@ -4758,13 +4844,13 @@ document.addEventListener('visibilitychange',()=>{
   if(getPinRec())lockApp();
   if(isGuest())showPage('shared');else{renderSide();render();}
   let seen=false;try{seen=!!localStorage.getItem(WKEY);}catch(e){}
-  const joining=/[#&]j=/.test(location.hash);
+  const joining=/[#&](j|recover)=/.test(location.hash);
   if(!seen&&!isGuest()&&!(joining&&freshDevice()))showWelcome(true);
   const p=new URLSearchParams(location.search);
   const shared=[p.get('title'),p.get('text'),p.get('url')].filter(Boolean).join(' ').trim();
   if(shared){history.replaceState(null,'',location.pathname);handleMessage(shared,'');}
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-  spCheckJoin();
+  spCheckJoin();spCheckRecover();
   if(spaces.some(x=>x.on))setTimeout(spSyncAll,1200);
   if(payS.plan&&!isGuest())setTimeout(()=>{planGet().catch(()=>{});},1500);
 })();
