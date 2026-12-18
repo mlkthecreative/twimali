@@ -589,6 +589,17 @@ header>*{grid-row:1}
 .kkey.sm{font-size:calc(14px*var(--fs,1))}
 .kkey.eq{background:var(--accent);color:var(--btn-ink);border-color:transparent}
 .kuse{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.kczb{margin-top:8px}.kczb .btn{margin:0;background:none;border:1px solid var(--accent);color:var(--accent);font-weight:600}.kczb .btn.on{background:var(--accent-soft)}
+.kcz{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:calc(14px*var(--fs,1))}.kcz[hidden]{display:none}
+.kczr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.kczr>span{min-width:42px;color:var(--muted)}.kczr .chip{padding:7px 12px}
+.kczi{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;width:140px;background:var(--bg);color:var(--ink);font-size:calc(16px*var(--fs,1))}
+.kczn{color:var(--muted);font-size:calc(12.5px*var(--fs,1));line-height:1.4;margin-bottom:6px}.kczn.w{color:var(--owed,var(--danger))}
+.kczs{font-size:calc(15px*var(--fs,1))}.kczs b{font-size:calc(20px*var(--fs,1));color:var(--accent)}
+.wslide.regs{text-align:left;justify-content:flex-start;padding-top:28px;max-width:560px;margin:0 auto}
+.regs h2{text-align:left}.regs p{margin:0 0 4px;max-width:none;color:var(--muted);text-align:left}.regs .regc{margin-top:18px;gap:10px}.regs p.regn{font-size:calc(13px*var(--fs,1));margin-top:18px}
+@media (max-height:780px),(min-width:1000px) and (max-height:920px){.kcalc .kkey{height:44px;font-size:calc(20px*var(--fs,1))}.kcalc .kgrid{gap:6px;margin-top:8px}.kcalc{padding-top:8px!important}.kcalc .kdisp{min-height:52px;padding:5px 14px}.kcz{margin-top:6px}.kcalc .kres{font-size:calc(26px*var(--fs,1))}.kcalc .btn{padding-top:10px;padding-bottom:10px;min-height:0}.kcz{padding:8px 10px}.kczr{margin-bottom:6px}.kczb{margin-top:6px}.kuse{margin-top:8px}}
+@media (max-height:780px){.kcalc .kkey{height:41px}}
+.regs input{margin-top:6px}.wbot.regb{padding-top:8px}.regb .wgo{display:block;width:100%;max-width:560px}.wdots button[disabled]{opacity:1}
 .kuse .btn{margin:0}
 
 .cfs{font-size:calc(12px*var(--fs,1));font-weight:600;margin-top:3px}
@@ -1042,7 +1053,34 @@ function evalExpr(raw){
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='wiw.entries.v1';
-const MEDIA=['M-Pesa','Bank','Cash','Card'];
+const MEDIA=['M-Pesa','Bank','Cash','Card','Airtel Money','MTN MoMo','Tigo Pesa','OPay or PalmPay','Apple or Google Pay','Venmo or Zelle','PayPal','WorldRemit','Mobile money'];
+/* build 57: region sets the currency and the ways to pay you choose from */
+const MLAB={Bank:'Bank app or SMS'};
+const REGIONS=[
+ {id:'KE',n:'Kenya',c:'KES',m:['M-Pesa','Airtel Money','Bank','Card','PayPal','WorldRemit','Cash'],d:['M-Pesa','Bank','Cash','Card']},
+ {id:'UG',n:'Uganda',c:'UGX',m:['MTN MoMo','Airtel Money','Bank','Card','PayPal','WorldRemit','Cash'],d:['MTN MoMo','Bank','Cash','Card']},
+ {id:'TZ',n:'Tanzania',c:'TZS',m:['M-Pesa','Tigo Pesa','Airtel Money','Bank','Card','PayPal','WorldRemit','Cash'],d:['M-Pesa','Bank','Cash','Card']},
+ {id:'NG',n:'Nigeria',c:'NGN',m:['Bank','OPay or PalmPay','Card','PayPal','WorldRemit','Cash'],d:['Bank','Cash','Card']},
+ {id:'GB',n:'United Kingdom',c:'GBP',m:['Bank','Card','Apple or Google Pay','PayPal','Cash'],d:['Bank','Cash','Card']},
+ {id:'US',n:'United States',c:'USD',m:['Bank','Card','Apple or Google Pay','PayPal','Venmo or Zelle','Cash'],d:['Bank','Cash','Card']},
+ {id:'XX',n:'Somewhere else',c:'',m:['Mobile money','Bank','Card','PayPal','Cash'],d:['Bank','Cash','Card']}
+];
+const RGK='wiw.region.v1',RTK='wiw.rates.v1';
+const regOf=id=>REGIONS.find(x=>x.id===id);
+function regNorm(x){
+  if(!x||typeof x!=='object')return null;const R=regOf(x.r);if(!R)return null;
+  const c=String(x.c||'').toUpperCase();if(!/^[A-Z]{3}$/.test(c))return null;
+  let m=(Array.isArray(x.m)?x.m:[]).filter(v=>MEDIA.includes(v)).slice(0,20);if(!m.length)m=R.d.slice();
+  return {r:R.id,c,m};
+}
+function regGet(){try{return regNorm(JSON.parse(localStorage.getItem(RGK)||'null'));}catch(e){return null;}}
+let REG=regGet(),CUR=REG?REG.c:'KES',MEDIA_UI=REG?REG.m:['M-Pesa','Bank','Cash','Card'];
+const defMed=()=>MEDIA_UI.includes('M-Pesa')?'M-Pesa':MEDIA_UI[0];
+const mediaList=cur=>MEDIA_UI.concat(cur&&MEDIA.includes(cur)&&!MEDIA_UI.includes(cur)?[cur]:[]);
+function regSave(r){const v=regNorm(r);if(!v)return false;REG=v;CUR=v.c;MEDIA_UI=v.m;try{localStorage.setItem(RGK,JSON.stringify(v));}catch(e){}return true;}
+function regLabel(){const v=REG||{r:'KE',c:'KES'},R=regOf(v.r);return R.n+' · '+v.c;}
+function rateGet(){try{const o=JSON.parse(localStorage.getItem(RTK)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function rateSet(code,r){const o=rateGet();o.last=code;o[code]={r,t:Date.now()};try{localStorage.setItem(RTK,JSON.stringify(o));}catch(e){}}
 const IMP={need:{label:'Necessity',hint:'Must be paid',c:'#1D9E75',bg:'#E1F5EE',ink:'#085041'},useful:{label:'Useful',hint:'Helpful, but you could cope without',c:'#378ADD',bg:'#E6F1FB',ink:'#0C447C'},leisure:{label:'Leisure',hint:'Can live without',c:'#EF9F27',bg:'#FAEEDA',ink:'#633806'}};
 const IMPKEYS=Object.keys(IMP);
 const GENERIC=['other','bank payment','card purchase','m-pesa payment','cash withdrawal'];
@@ -1081,7 +1119,7 @@ try{entries=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(entrie
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(entries));return true;}catch(e){toast('Couldn’t save. Your phone storage may be full.');return false;}}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const tot=e=>(e.amount||0)+(e.fee||0);
-const fmt=n=>'KES '+new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(n||0);
+const fmt=n=>''+CUR+' '+new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(n||0);
 let veil=true;
 function drawPx(){const c=document.getElementById('pxc');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle=getComputedStyle(document.body).color;x.font='700 5px IN, system-ui, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(c.dataset.t,c.width/2,c.height/2+.5);}
 let view=new Date();view=new Date(view.getFullYear(),view.getMonth(),1);
@@ -1152,7 +1190,7 @@ function render(){
 }
 function renderHome(list){
   const hero=$('#hero'),ls=$('#list');
-  if(!list.length){hero.innerHTML='';ls.innerHTML='<div class="empty"><b>Nothing recorded this month</b>Tap Add to photograph a receipt or paste a message.<div class="card lrn"><button type="button" class="link" data-act="learn">Learn how to use ›</button><div class="muted">Two minutes, with a KES 10 example.</div></div></div>';return;}
+  if(!list.length){hero.innerHTML='';ls.innerHTML='<div class="empty"><b>Nothing recorded this month</b>Tap Add to photograph a receipt or paste a message.<div class="card lrn"><button type="button" class="link" data-act="learn">Learn how to use ›</button><div class="muted">Two minutes, with a '+CUR+' 10 example.</div></div></div>';return;}
   const out=list.reduce((t,e)=>t+tot(e),0),yours=list.reduce((t,e)=>t+mine(e),0),fees=list.reduce((t,e)=>t+(e.fee||0),0);
   const not=Math.round((out-yours)*100)/100;
   const amtTxt=fmt(out),pw=Math.round(amtTxt.length*3.3)+4;
@@ -1293,7 +1331,7 @@ function bdGraph(vals,o){ /* vals: array of {v,t,l} */
     if(x.v>0)g+='<rect x="'+(bx+bw*.16).toFixed(1)+'" y="'+(base-h).toFixed(1)+'" width="'+(bw*.68).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="1.5" fill="'+(i===hi?'var(--danger)':(o.cur===i?'var(--accent)':o.plain))+'"/>';
     g+='<rect data-t="'+esc(x.t)+'" data-v="'+x.v+'" x="'+bx.toFixed(1)+'" y="0" width="'+bw.toFixed(1)+'" height="'+base+'" fill="transparent"/>';
     if(o.lab.includes(i))g+='<text x="'+(bx+bw/2).toFixed(1)+'" y="118" text-anchor="middle">'+esc(x.l)+'</text>';});
-  g+='<text x="'+L+'" y="11">KES '+nfi(mx)+'</text>';
+  g+='<text x="'+L+'" y="11">'+CUR+' '+nfi(mx)+'</text>';
   return '<svg class="bgr" viewBox="0 0 300 124" role="img" aria-label="'+esc(o.aria)+'">'+g+'</svg><div class="bdread" id="bdread">Tap a bar to see its amount.</div>';
 }
 function pickMonth(which){
@@ -1332,7 +1370,7 @@ function bdMonthTab(list,h){
   const PN={imp:'importance',where:'where it went',pay:'how you paid',why:'why you spent it'};
   h+='<section class="bdc"><h3>Where it went</h3><p class="bdsay">Your own part of the month, split into slices. Choose how to slice it.</p><div class="chips bdp">'+[['imp','Importance'],['where','Where'],['pay','How paid'],['why','Why']].map(a=>'<button type="button" class="chip'+(bdPie===a[0]?' on':'')+'" data-pie="'+a[0]+'">'+a[1]+'</button>').join('')+'</div>';
   const pt=items.reduce((t,x)=>t+x.value,0);
-  if(pt>0){h+='<div class="bdpw">'+pieSvg(items,pt)+'<div class="bdlg">'+items.map(x=>'<div><span>'+dot(x.c)+esc(x.label)+'</span><b>'+bdPct(x.value,pt)+'</b></div>').join('')+'</div></div><p class="bdsay">Biggest slice by '+PN[bdPie]+': '+esc(items.slice().sort((a,b)=>b.value-a.value)[0].label)+', '+bdPct(items.slice().sort((a,b)=>b.value-a.value)[0].value,pt)+' of your own spending (KES '+nfi(items.slice().sort((a,b)=>b.value-a.value)[0].value)+').</p>';}
+  if(pt>0){h+='<div class="bdpw">'+pieSvg(items,pt)+'<div class="bdlg">'+items.map(x=>'<div><span>'+dot(x.c)+esc(x.label)+'</span><b>'+bdPct(x.value,pt)+'</b></div>').join('')+'</div></div><p class="bdsay">Biggest slice by '+PN[bdPie]+': '+esc(items.slice().sort((a,b)=>b.value-a.value)[0].label)+', '+bdPct(items.slice().sort((a,b)=>b.value-a.value)[0].value,pt)+' of your own spending ('+CUR+' '+nfi(items.slice().sort((a,b)=>b.value-a.value)[0].value)+').</p>';}
   else h+='<div class="bdn">Nothing of yours to show for this slice yet.</div>';
   h+='</section>';
   /* 3. the steps */
@@ -1388,7 +1426,7 @@ function bdCompareTab(h){
   else if(a.out===0&&b.out===0)say='Nothing was recorded in either month.';
   else if(a.out===0)say='Nothing was recorded in '+mLab(cmpA)+', so there is nothing to compare '+mLab(cmpB)+' with.';
   else if(diff===0)say='You spent the same in both months.';
-  else say=mLab(cmpB)+' was KES '+nfi(Math.abs(diff))+' ('+Math.round(Math.abs(diff)/a.out*100)+'%) '+(diff>0?'more':'less')+' than '+mLab(cmpA)+'.';
+  else say=mLab(cmpB)+' was '+CUR+' '+nfi(Math.abs(diff))+' ('+Math.round(Math.abs(diff)/a.out*100)+'%) '+(diff>0?'more':'less')+' than '+mLab(cmpA)+'.';
   let big=null;cats.forEach(c=>{const d=r2(b.it[c[0]]-a.it[c[0]]);if(d!==0&&(!big||Math.abs(d)>Math.abs(big.d)))big={n:c[1],d:d};});
   h+='<div class="bdsum">'+ln('Money out',esc(la)+' → '+esc(lb),nfi(a.out)+' → '+nfi(b.out))+ln('Yours',esc(la)+' → '+esc(lb),nfi(a.yours)+' → '+nfi(b.yours))
     +(a.out>0&&diff!==0&&+cmpA!==+cmpB?ln('Change','Money out',(diff>0?'▲ ':'▼ ')+nfi(Math.abs(diff))+' ('+Math.round(Math.abs(diff)/a.out*100)+'%)',diff>0?'wr':'hi'):'')
@@ -1405,7 +1443,7 @@ function bdYearTab(h){
   h+='<section class="bdc"><div class="bdyr"><button type="button" class="btn" data-yr="-1" aria-label="Previous year">‹</button><b>'+y+'</b><button type="button" class="btn" data-yr="1" aria-label="Next year">›</button></div><h3>Month by month</h3><p class="bdsay">Each bar is a whole month of Money out. The red bar is the highest month, the green bar is the month you are looking at, and the dashed line is your monthly average.</p>'
     +bdGraph(vals,{avg:avg,cur:view.getMonth(),plain:'#A7A696',lab:[0,1,2,3,4,5,6,7,8,9,10,11],aria:'Money out for each month of '+y})
     +'<div class="bdsum">'+ln('Total for the year','Money out in '+y,nfi(total))+ln('Highest month','The month you spent the most.',hi?esc(hi.t.split(' ')[0])+' · '+nfi(hi.v):'—')+ln('Lowest month you spent','The month you spent the least, leaving out empty months.',lo?esc(lo.t.split(' ')[0])+' · '+nfi(lo.v):'—')+ln('Average a month','Over the '+sp.length+' month'+(sp.length===1?'':'s')+' with spending',nfi(avg))+'</div>'
-    +'<p class="bdsay">'+(sp.length?'In '+y+' you spent KES '+nfi(total)+' across '+sp.length+' month'+(sp.length===1?'':'s')+(hi&&lo&&hi!==lo?', most in '+esc(hi.t.split(' ')[0])+' and least in '+esc(lo.t.split(' ')[0])+'.':'.'):'Nothing recorded in '+y+'.')+'</p></section>';
+    +'<p class="bdsay">'+(sp.length?'In '+y+' you spent '+CUR+' '+nfi(total)+' across '+sp.length+' month'+(sp.length===1?'':'s')+(hi&&lo&&hi!==lo?', most in '+esc(hi.t.split(' ')[0])+' and least in '+esc(lo.t.split(' ')[0])+'.':'.'):'Nothing recorded in '+y+'.')+'</p></section>';
   return h;
 }
 function renderBreakdown(list){
@@ -1424,11 +1462,11 @@ function renderBreakdown(list){
     const pi=e.target.closest('[data-pie]');if(pi){bdPie=pi.dataset.pie;renderBreakdown(monthList());return;}
     const pk=e.target.closest('[data-pick]');if(pk){pickMonth(pk.dataset.pick);return;}
     const yr=e.target.closest('[data-yr]');if(yr){view=new Date(view.getFullYear()+(+yr.dataset.yr),view.getMonth(),1);veil=true;render();return;}
-    const bar=e.target.closest('[data-t]');if(bar){const r=document.getElementById('bdread');if(r){const v=+bar.dataset.v;r.textContent=bar.dataset.t+': '+(v>0?'KES '+nfi(v):'nothing spent');}}
+    const bar=e.target.closest('[data-t]');if(bar){const r=document.getElementById('bdread');if(r){const v=+bar.dataset.v;r.textContent=bar.dataset.t+': '+(v>0?''+CUR+' '+nfi(v):'nothing spent');}}
   });})();
 function openIncome(){
   const s=openSheet('<h2>Your income</h2><div class="muted">How much comes in each month. It is only used to show what is left after your spending, and isn’t saved as an entry.</div>'
-   +'<label for="inc-amt">Monthly income (KES)</label><input id="inc-amt" inputmode="decimal" autocomplete="off" placeholder="30000">'
+   +'<label for="inc-amt">Monthly income ('+CUR+')</label><input id="inc-amt" inputmode="decimal" autocomplete="off" placeholder="30000">'
    +'<div class="err" id="inc-err"></div><button class="btn pri" id="inc-save">Save income</button>'+(income>0?'<button class="btn del" id="inc-clr">Remove income</button>':'')+'<button class="btn" id="cx">Cancel</button>');
   const inp=s.querySelector('#inc-amt');inp.value=income>0?income:'';
   s.querySelector('#cx').onclick=closeSheet;
@@ -1762,7 +1800,7 @@ function openYours(){
    +'<div class="yr"><div class="p"><span class="ydot" style="background:var(--warn-ink)"></span>Not yours</div><span class="a">'+esc(fmt(not))+'</span></div></div>'
    +(fn?'<div class="ysec">Only yours</div><div class="yr" style="border:0"><div><div class="p">'+fn+(fn===1?' entry':' entries')+'</div><div class="s">You paid and it is all yours</div></div><span class="a">'+esc(nf2(ft))+'</span></div>':'')
    +(rows.length?'<div class="ysec">Shared or covered</div><div class="ycol"><span></span><span>Total</span><span>Yours</span><span>Others</span></div>'+rows.join(''):'')
-   +(fees>0?'<div class="muted" style="margin:10px 0">Money out includes KES '+esc(nf2(fees))+' in transaction costs.</div>':'')
+   +(fees>0?'<div class="muted" style="margin:10px 0">Money out includes '+CUR+' '+esc(nf2(fees))+' in transaction costs.</div>':'')
    +'<button class="btn" id="cx">Close</button>');
   s.querySelector('#cx').onclick=closeSheet;
 }
@@ -2006,8 +2044,52 @@ function showWelcome(withSplash){
     dots.forEach((d,k)=>d.classList.toggle('on',k===i));go.hidden=i!==2;hint.hidden=i===2;hint.textContent=i===0?'Swipe to continue ›':'‹ Swipe back or forward ›';};
   tr.addEventListener('scroll',upd,{passive:true});
   dots.forEach(d=>d.onclick=()=>tr.scrollTo({left:+d.dataset.i*tr.clientWidth,behavior:'smooth'}));
-  go.onclick=done;ov.querySelector('#ws').onclick=done;
+  go.onclick=()=>{if(regGet())done();else regionFlow(ov,done);};ov.querySelector('#ws').onclick=done;
   upd();
+}
+function regRHtml(st){return REGIONS.map(R=>'<button type="button" class="chip'+(st.r===R.id?' on':'')+'" data-rg="'+R.id+'">'+esc(R.id==='XX'?'Somewhere else…':R.n+' · '+R.c)+'</button>').join('');}
+function regCHtml(st){return st.r==='XX'?'<label for="reg-code">Your currency code</label><input id="reg-code" maxlength="3" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="For example GHS" value="'+esc(st.code)+'"><div class="muted">Three letters, like GHS for Ghana cedis.</div>':'';}
+function regMHtml(st){const R=regOf(st.r);return R.m.map(v=>'<button type="button" class="chip'+(st.m.includes(v)?' on':'')+'" data-md="'+esc(v)+'">'+esc(MLAB[v]||v)+'</button>').join('');}
+function regPick(e,st){
+  const r=e.target.closest('[data-rg]');if(r){if(st.r!==r.dataset.rg){st.r=r.dataset.rg;st.m=regOf(st.r).d.slice();}return true;}
+  const m=e.target.closest('[data-md]');if(m){const v=m.dataset.md,on=st.m.includes(v)?st.m.filter(x=>x!==v):st.m.concat(v);st.m=regOf(st.r).m.filter(x=>on.includes(x));return true;}
+  return false;
+}
+function regState(){return REG?{r:REG.r,code:REG.r==='XX'?REG.c:'',m:REG.m.slice()}:{r:'KE',code:'',m:REGIONS[0].d.slice()};}
+function regResult(st){
+  const R=regOf(st.r),c=R.c||String(st.code||'').trim().toUpperCase();
+  if(!/^[A-Z]{3}$/.test(c)){toast('Type the three letters of your currency, for example GHS');return null;}
+  if(!st.m.length){toast('Tick at least one way you pay');return null;}
+  return {r:st.r,c,m:R.m.filter(v=>st.m.includes(v))};
+}
+function regionFlow(ov,done){
+  const st=regState();let step=0;
+  const draw=()=>{
+    ov.innerHTML='<div class="wtop">'+LOGO+'<button type="button" class="link" id="reg-skip">Skip</button></div>'
+     +'<div class="wtrack"><section class="wslide regs">'
+     +(step===0?'<h2>Where are you?</h2><p>Twimali uses your region for your currency and for the ways money leaves your phone. You can change it in Settings.</p><div class="chips regc" id="reg-r">'+regRHtml(st)+'</div><div id="reg-c">'+regCHtml(st)+'</div>'
+       :'<h2>How does money leave your phone?</h2><p>Tick the ones you use. They are the choices you will see when you add money out.</p><div class="chips regc" id="reg-m">'+regMHtml(st)+'</div><p class="regn">Spending in another currency? Use Convert money in the calculator.</p>')
+     +'</section></div>'
+     +'<div class="wbot regb"><div class="wdots"><button type="button" disabled aria-label="Step 1"'+(step===0?' class="on"':'')+'><i></i></button><button type="button" disabled aria-label="Step 2"'+(step===1?' class="on"':'')+'><i></i></button></div><button type="button" class="btn pri wgo" id="reg-go">'+(step===0?'Next':'Done')+'</button></div>';
+    ov.querySelector('#reg-skip').onclick=done;
+    ov.querySelector('#reg-go').onclick=()=>{
+      if(step===0){if(st.r==='XX'&&!/^[A-Z]{3}$/.test(st.code)){toast('Type the three letters of your currency, for example GHS');return;}step=1;draw();return;}
+      const v=regResult(st);if(!v)return;regSave(v);done();render();
+    };
+  };
+  ov.onclick=e=>{if(regPick(e,st)){const a=ov.querySelector('#reg-r'),b=ov.querySelector('#reg-m');if(a){a.innerHTML=regRHtml(st);ov.querySelector('#reg-c').innerHTML=regCHtml(st);}if(b)b.innerHTML=regMHtml(st);}};
+  ov.oninput=e=>{if(e.target.id==='reg-code'){st.code=e.target.value.toUpperCase().replace(/[^A-Z]/g,'');}};
+  draw();
+}
+function openRegion(){
+  const st=regState();
+  const s=openSheet('<h2>Your region</h2><div class="muted">Your region sets your currency and the ways to pay you choose from when you add money out.</div><label>Where are you?</label><div class="chips" id="reg-r"></div><div id="reg-c"></div><label>How does money leave your phone?</label><div class="chips" id="reg-m"></div><div class="muted" style="margin-top:8px">Changing region only changes the name of the currency. It does not convert amounts you have already saved.</div><button type="button" class="btn pri" id="reg-s">Save</button><button type="button" class="link" id="reg-x">Cancel</button>');
+  const draw=()=>{s.querySelector('#reg-r').innerHTML=regRHtml(st);s.querySelector('#reg-c').innerHTML=regCHtml(st);s.querySelector('#reg-m').innerHTML=regMHtml(st);};
+  draw();
+  s.addEventListener('click',e=>{if(regPick(e,st))draw();});
+  s.addEventListener('input',e=>{if(e.target.id==='reg-code'){st.code=e.target.value.toUpperCase().replace(/[^A-Z]/g,'');}});
+  s.querySelector('#reg-x').onclick=closeSheet;
+  s.querySelector('#reg-s').onclick=()=>{const v=regResult(st);if(!v)return;regSave(v);closeSheet();render();renderSettings();toast('Region saved: '+regLabel());};
 }
 function bearFields(x){
   const bear=(x.bear==='shared'||x.bear==='covered')?x.bear:'mine';
@@ -2176,7 +2258,7 @@ function moneyHead(sp,c){
   const youOwe=(sp.side==='recv')===(b>0);
   return {line:youOwe?'You owe '+o:o+' owes you',amt:Math.abs(b),youOwe};
 }
-const payLine=p=>p.fromId==='me'?'<b>You</b> owe <b>'+esc(p.to)+'</b> KES '+money(p.amt):(p.toId==='me'?'<b>'+esc(p.from)+'</b> owes <b>you</b> KES '+money(p.amt):'<b>'+esc(p.from)+'</b> owes <b>'+esc(p.to)+'</b> KES '+money(p.amt));
+const payLine=p=>p.fromId==='me'?'<b>You</b> owe <b>'+esc(p.to)+'</b> '+CUR+' '+money(p.amt):(p.toId==='me'?'<b>'+esc(p.from)+'</b> owes <b>you</b> '+CUR+' '+money(p.amt):'<b>'+esc(p.from)+'</b> owes <b>'+esc(p.to)+'</b> '+CUR+' '+money(p.amt));
 const typeLabel=sp=>sp.type==='money'?(sp.side==='recv'?'Money received':'Money sent'):({pool:'Money shared out',fund:'Fundraising',cost:'Splitting a cost',regular:'Regular contributions',journey:'Journey in steps'})[sp.type];
 function renderShared(){
   const el=$('#sharedBody'),sp=spaces.find(x=>x.id===curSp);
@@ -2185,17 +2267,17 @@ function renderShared(){
   el.onclick=shClick;
 }
 function spSummary(sp,c){
-  if(sp.type==='money'){const h=moneyHead(sp,c);return {bar:c.inn>0?Math.max(0,Math.min(100,(c.inn-c.spent)/c.inn*100)):null,text:h.amt?h.line+' KES '+money(h.amt):'All square'};}
-  if(sp.type==='pool')return {bar:c.total>0?Math.max(0,Math.min(100,c.left/c.total*100)):null,text:'Left KES '+money(c.left)+' of '+money(c.total)};
+  if(sp.type==='money'){const h=moneyHead(sp,c);return {bar:c.inn>0?Math.max(0,Math.min(100,(c.inn-c.spent)/c.inn*100)):null,text:h.amt?h.line+' '+CUR+' '+money(h.amt):'All square'};}
+  if(sp.type==='pool')return {bar:c.total>0?Math.max(0,Math.min(100,c.left/c.total*100)):null,text:'Left '+CUR+' '+money(c.left)+' of '+money(c.total)};
   if(sp.type==='journey'){
-    if(spIsJoiner(sp)){const t=(c.steps||[])[0];if(t)return {bar:null,text:t.name+' · '+(t.state==='wait'?'waiting for the step before':'KES '+money(t.left)+' left')};
-      const my=c.by.me||0;return {bar:sp.goal>0?Math.min(100,c.give/sp.goal*100):null,text:(my>0?'You gave KES '+money(my)+' · ':'')+'Raised KES '+money(c.give)+' of '+money(sp.goal)};}
-    return {bar:sp.goal>0?Math.min(100,c.give/sp.goal*100):null,text:'Raised KES '+money(c.give)+' of '+money(sp.goal)+' · '+c.steps.length+(c.steps.length===1?' step':' steps')};
+    if(spIsJoiner(sp)){const t=(c.steps||[])[0];if(t)return {bar:null,text:t.name+' · '+(t.state==='wait'?'waiting for the step before':''+CUR+' '+money(t.left)+' left')};
+      const my=c.by.me||0;return {bar:sp.goal>0?Math.min(100,c.give/sp.goal*100):null,text:(my>0?'You gave '+CUR+' '+money(my)+' · ':'')+'Raised '+CUR+' '+money(c.give)+' of '+money(sp.goal)};}
+    return {bar:sp.goal>0?Math.min(100,c.give/sp.goal*100):null,text:'Raised '+CUR+' '+money(c.give)+' of '+money(sp.goal)+' · '+c.steps.length+(c.steps.length===1?' step':' steps')};
   }
-  if(sp.type==='fund')return {bar:sp.goal>0?Math.min(100,c.give/sp.goal*100):null,text:'Raised KES '+money(c.give)+' of '+money(sp.goal)};
-  if(sp.type==='cost')return {bar:null,text:(!sp.items.length&&!spIsJoiner(sp))?'No costs yet':(c.me>0.004?'You are owed KES '+money(c.me):(c.me<-0.004?'You owe KES '+money(-c.me):'All square'))};
-  if(spIsJoiner(sp)){const my=c.rows.find(x=>x.id==='me'),a=my?Math.max(0,my.arrears):0;return {bar:null,text:(a>0.004?'You owe KES '+money(a):'All paid up')+(my&&my.pend>0.004?' · KES '+money(my.pend)+' waiting':'')};}
-  return {bar:null,text:(c.owed>0.004?'Owed to you KES '+money(c.owed):'All paid up')+(c.toConf?' · '+c.toConf+' to confirm':'')};
+  if(sp.type==='fund')return {bar:sp.goal>0?Math.min(100,c.give/sp.goal*100):null,text:'Raised '+CUR+' '+money(c.give)+' of '+money(sp.goal)};
+  if(sp.type==='cost')return {bar:null,text:(!sp.items.length&&!spIsJoiner(sp))?'No costs yet':(c.me>0.004?'You are owed '+CUR+' '+money(c.me):(c.me<-0.004?'You owe '+CUR+' '+money(-c.me):'All square'))};
+  if(spIsJoiner(sp)){const my=c.rows.find(x=>x.id==='me'),a=my?Math.max(0,my.arrears):0;return {bar:null,text:(a>0.004?'You owe '+CUR+' '+money(a):'All paid up')+(my&&my.pend>0.004?' · '+CUR+' '+money(my.pend)+' waiting':'')};}
+  return {bar:null,text:(c.owed>0.004?'Owed to you '+CUR+' '+money(c.owed):'All paid up')+(c.toConf?' · '+c.toConf+' to confirm':'')};
 }
 function renderSpaceList(el){
   let h='';
@@ -2227,7 +2309,7 @@ function sect(left,right,rows){return '<div class="blk"><div class="day"><span>'
 function dayBlocks(sp,kinds,f){
   const items=sp.items.filter(i=>kinds.includes(i.kind)&&(!f||f(i))).sort((a,b)=>b.ts-a.ts);let cur='',g=[];
   for(const i of items){const k=new Date(i.ts).toDateString();if(k!==cur){cur=k;g.push({ts:i.ts,list:[]});}g[g.length-1].list.push(i);}
-  return g.map(x=>sect(new Date(x.ts).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'}).replace(',',''),'KES '+money(x.list.reduce((a,i)=>a+i.amount,0)),x.list.map(i=>rowOf(sp,i,false)).join(''))).join('');
+  return g.map(x=>sect(new Date(x.ts).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'}).replace(',',''),''+CUR+' '+money(x.list.reduce((a,i)=>a+i.amount,0)),x.list.map(i=>rowOf(sp,i,false)).join(''))).join('');
 }
 const addBtn=(k,l,pri)=>'<button type="button" class="btn'+(pri?' pri':'')+'" data-add="'+k+'">'+l+'</button>';
 function jStep(sp){const c=spCalc(sp);return (c.steps||[]).find(x=>x.id===curStep)||(spIsJoiner(sp)&&(c.steps||[]).length===1?c.steps[0]:null);}
@@ -2241,14 +2323,14 @@ function renderFund(sp,c,h){
     sent.forEach(i=>{if(!by.has(i.mid))by.set(i.mid,[]);by.get(i.mid).push(i);});
     if(by.size)h+='<div class="tcf fwt"><div class="tcft">Waiting for you ('+sent.length+')</div>'+[...by.entries()].map(([mid,l])=>{
       const t=r2(l.reduce((a,i)=>a+i.amount,0)),names=l.slice(0,3).map(i=>giverName(sp,i)+' '+K(i.amount)).join(' · ')+(l.length>3?' · and '+(l.length-3)+' more':'');
-      return '<div class="tcr"><div><b>'+esc(nmOf(sp,mid))+'</b> says they sent you KES '+K(t)+'<div class="s">'+esc(names)+'</div></div><div class="tcb"><button type="button" class="btn pri" data-cfb="c" data-hid="'+esc(mid)+'">Yes, received</button><button type="button" class="btn" data-cfb="x" data-hid="'+esc(mid)+'">Not yet</button></div></div>';}).join('')+'</div>';
+      return '<div class="tcr"><div><b>'+esc(nmOf(sp,mid))+'</b> says they sent you '+CUR+' '+K(t)+'<div class="s">'+esc(names)+'</div></div><div class="tcb"><button type="button" class="btn pri" data-cfb="c" data-hid="'+esc(mid)+'">Yes, received</button><button type="button" class="btn" data-cfb="x" data-hid="'+esc(mid)+'">Not yet</button></div></div>';}).join('')+'</div>';
   }
   if(own){
     const gv=fundGivers(sp,false);
     if(gv.length)h+='<div class="shbal">'+gv.map(g=>'<div class="shrw"><span>'+esc(g.real)+'</span><span>'+K(g.amt)+'</span></div>').join('')+'</div>';
     h+='<div class="shbtns">'+addBtn('give','Add contribution',1)+(sp.items.some(i=>i.kind==='give')?'<button type="button" class="btn" data-sh="lst">Share the list</button>':'')+'</div>';
   }else if(hp){
-    if(pend>0.004)h+='<div class="tcf" style="border-color:#e0a23a"><div class="tcft">'+(c.held>0?'Held by you · KES '+K(c.held):'Sent to '+esc(nmOf(sp,'o'))+' · waiting')+'</div><div class="muted">'+(c.held>0?'Money you have received for this fund and not yet sent to '+esc(nmOf(sp,'o'))+'.':'')+(c.sent>0?(c.held>0?' ':'')+'KES '+K(c.sent)+' sent, waiting for '+esc(nmOf(sp,'o'))+' to confirm.':'')+'</div></div>';
+    if(pend>0.004)h+='<div class="tcf" style="border-color:#e0a23a"><div class="tcft">'+(c.held>0?'Held by you · '+CUR+' '+K(c.held):'Sent to '+esc(nmOf(sp,'o'))+' · waiting')+'</div><div class="muted">'+(c.held>0?'Money you have received for this fund and not yet sent to '+esc(nmOf(sp,'o'))+'.':'')+(c.sent>0?(c.held>0?' ':'')+''+CUR+' '+K(c.sent)+' sent, waiting for '+esc(nmOf(sp,'o'))+' to confirm.':'')+'</div></div>';
     h+='<div class="shbtns">'+addBtn('give','Add what I received',1)+(c.held>0?'<button type="button" class="btn" data-sh="sent">I have sent it to '+esc(nmOf(sp,'o'))+'</button>':'')+'</div>';
   }else{
     const gv=sp.members.filter(m=>c.by[m.id]>0).sort((a,b)=>c.by[b.id]-c.by[a.id]);
@@ -2261,7 +2343,7 @@ function openSentSheet(sp){
   const mine=sp.items.filter(i=>i.kind==='give'&&i.hd==='h'&&cfOf(i)!=='c');
   if(!mine.length){toast('Nothing to send on');return;}
   const tot=r2(mine.reduce((a,i)=>a+i.amount,0)),o=nmOf(sp,'o');
-  const s=openSheet('<h2>Sent it to '+esc(o)+'?</h2><div class="muted">KES '+money(tot)+' from '+mine.length+(mine.length===1?' contribution':' contributions')+'. Tap Yes only after you have really sent the money, for example by M-Pesa. '+esc(o)+' will be asked to confirm it arrived.</div><button type="button" class="btn pri" id="hs-y">Yes, I have sent it</button><button type="button" class="btn" id="hs-n">Not yet</button>');
+  const s=openSheet('<h2>Sent it to '+esc(o)+'?</h2><div class="muted">'+CUR+' '+money(tot)+' from '+mine.length+(mine.length===1?' contribution':' contributions')+'. Tap Yes only after you have really sent the money, for example by M-Pesa. '+esc(o)+' will be asked to confirm it arrived.</div><button type="button" class="btn pri" id="hs-y">Yes, I have sent it</button><button type="button" class="btn" id="hs-n">Not yet</button>');
   s.querySelector('#hs-n').onclick=closeSheet;
   s.querySelector('#hs-y').onclick=()=>{mine.forEach(i=>{i.hd='s';});persistSpaces();closeSheet();renderShared();toast('Marked as sent. Waiting for '+o+' to confirm');};
 }
@@ -2283,7 +2365,7 @@ function renderJourney(sp,c,h){
   }
   h+='<div class="shhero"><div class="shl">1 · Raised</div><div class="shbig">'+esc(fmt(c.give))+'</div><div class="shs">Goal '+money(sp.goal)+' · '+(c.need>0?'still needed '+money(c.need):'goal reached')+'</div><div class="shbar"><i style="width:'+(sp.goal>0?Math.min(100,c.give/sp.goal*100):0)+'%"></i></div></div>';
   if(!jr){
-    h+='<div class="shs" style="margin:0 0 8px">Budgets KES '+money(c.budget)+' · spent KES '+money(c.spentAll)+'</div>';
+    h+='<div class="shs" style="margin:0 0 8px">Budgets '+CUR+' '+money(c.budget)+' · spent '+CUR+' '+money(c.spentAll)+'</div>';
     (c.steps||[]).forEach((x,ix)=>{h+='<button type="button" class="spc" data-st="'+esc(x.id)+'"><div class="t">'+(ix+2)+' · '+esc(x.name)+'</div><div class="s">'+esc(x.rid?nmOf(sp,x.rid):'No one yet')+' · Budget '+money(x.goal)+'</div><div class="n">'+esc(x.state==='wait'?'Waiting for the step before':'Spent '+money(x.spent)+' of '+money(x.avail)+(x.cin?' (incl. '+money(x.cin)+' carried)':'')+(x.state==='done'?' · Done':''))+'</div></button>';});
     h+='<div class="shbtns"><button type="button" class="btn pri" data-sa="1">Add step</button></div>';
     const gv=sp.members.filter(m=>c.by[m.id]>0).sort((a,b)=>c.by[b.id]-c.by[a.id]);
@@ -2294,7 +2376,7 @@ function renderJourney(sp,c,h){
 }
 function openStepForm(sp,t){
   const isNew=!t;let rid=t?t.rid:null;
-  const s=openSheet('<h2>'+(isNew?'Add step':'Edit step')+'</h2><label for="sg-n">Step name</label><input id="sg-n" maxlength="40" autocomplete="off" placeholder="Flight tickets" value="'+esc(t?t.name:'')+'"><label for="sg-g">Budget (KES)</label><input id="sg-g" inputmode="decimal" autocomplete="off" placeholder="20,000" value="'+(t&&t.goal?esc(String(t.goal)):'')+'"><label>Who handles it</label><div class="chips" id="sg-p">'+sp.members.map(m=>'<button type="button" class="chip'+(m.id===rid?' on':'')+'" data-m="'+esc(m.id)+'">'+esc(m.name)+'</button>').join('')+'</div><input id="sg-pn" maxlength="30" autocomplete="off" placeholder="Or add a new person: Marcus"><div class="muted">They get their own private link and see only this step.</div><div class="ferr" id="sg-e" hidden></div><button class="btn pri" id="sg-s">Save</button>'+(t?'<button class="btn" id="sg-x" style="color:var(--danger)">Delete step</button>':'')+'<button class="btn" id="sg-c">Cancel</button>');
+  const s=openSheet('<h2>'+(isNew?'Add step':'Edit step')+'</h2><label for="sg-n">Step name</label><input id="sg-n" maxlength="40" autocomplete="off" placeholder="Flight tickets" value="'+esc(t?t.name:'')+'"><label for="sg-g">Budget ('+CUR+')</label><input id="sg-g" inputmode="decimal" autocomplete="off" placeholder="20,000" value="'+(t&&t.goal?esc(String(t.goal)):'')+'"><label>Who handles it</label><div class="chips" id="sg-p">'+sp.members.map(m=>'<button type="button" class="chip'+(m.id===rid?' on':'')+'" data-m="'+esc(m.id)+'">'+esc(m.name)+'</button>').join('')+'</div><input id="sg-pn" maxlength="30" autocomplete="off" placeholder="Or add a new person: Marcus"><div class="muted">They get their own private link and see only this step.</div><div class="ferr" id="sg-e" hidden></div><button class="btn pri" id="sg-s">Save</button>'+(t?'<button class="btn" id="sg-x" style="color:var(--danger)">Delete step</button>':'')+'<button class="btn" id="sg-c">Cancel</button>');
   const er=m=>{const e=s.querySelector('#sg-e');e.textContent=m;e.hidden=false;};
   s.querySelector('#sg-p').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;rid=b.dataset.m;s.querySelectorAll('#sg-p .chip').forEach(x=>x.classList.toggle('on',x===b));s.querySelector('#sg-pn').value='';};
   s.querySelector('#sg-c').onclick=closeSheet;
@@ -2315,7 +2397,7 @@ function openStepSpend(sp,t,it){
   if(!t)return;
   const jr=spIsJoiner(sp);if(jr&&t.state!=='open'){toast(t.state==='wait'?'This step has not opened yet':'This step is closed');return;}
   const iid=it?it.id:sid(),d0=new Date(it?it.ts:Date.now()),dv=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0');
-  const s=openSheet('<h2>'+(it?'Edit spending':'Add spending')+'</h2><div class="muted">'+esc(t.name)+'</div><label for="sf-a">Amount (KES)</label><input id="sf-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(it?esc(String(it.amount)):'')+'"><label for="sf-w">What for</label><input id="sf-w" maxlength="120" autocomplete="off" placeholder="Return flights" value="'+esc(it?it.what:'')+'"><label for="sf-d">Date</label>'+pkField('sf-d','date',dv)+'<div id="sf-pf"></div><div class="ferr" id="sf-e" hidden></div><button class="btn pri" id="sf-s">Save</button>'+(it?'<button class="btn" id="sf-x" style="color:var(--danger)">Delete</button>':'')+'<button class="btn" id="sf-c">Cancel</button>');
+  const s=openSheet('<h2>'+(it?'Edit spending':'Add spending')+'</h2><div class="muted">'+esc(t.name)+'</div><label for="sf-a">Amount ('+CUR+')</label><input id="sf-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(it?esc(String(it.amount)):'')+'"><label for="sf-w">What for</label><input id="sf-w" maxlength="120" autocomplete="off" placeholder="Return flights" value="'+esc(it?it.what:'')+'"><label for="sf-d">Date</label>'+pkField('sf-d','date',dv)+'<div id="sf-pf"></div><div class="ferr" id="sf-e" hidden></div><button class="btn pri" id="sf-s">Save</button>'+(it?'<button class="btn" id="sf-x" style="color:var(--danger)">Delete</button>':'')+'<button class="btn" id="sf-c">Cancel</button>');
   pkWire(s);
   const box=pfBox(s.querySelector('#sf-pf'),pfKey(iid),it,'Proof of payment',(m,hd)=>{const a=s.querySelector('#sf-a');if(!(Number(String(a.value).replace(/[,\s]/g,''))>0))a.value=String(m.amount);if(hd)pkSet(s.querySelector('#sf-d'),ymd(m.ts));});
   const err=m=>{const er=s.querySelector('#sf-e');er.textContent=m;er.hidden=false;};
@@ -2341,9 +2423,9 @@ function renderSpace(el,sp){
     h+='<div class="shbalbox'+(hd.amt?(hd.youOwe?' owe':' due'):'')+'"><div class="shl">Balance</div><div class="shl2">'+esc(hd.line)+'</div><div class="shbig">'+(hd.amt?esc(fmt(hd.amt)):'')+'</div>'+(hd.amt?'':'')+'<div class="shs">Received '+money(c.inn)+' · spent '+money(c.spent)+(c.back>0?' · paid back '+money(c.back):'')+'</div></div>';
     h+='<div class="shbtns">'+addBtn('spend','Add spending',1)+addBtn('in',sp.side==='recv'?'Money in':'Money sent')+addBtn('back',sp.side==='recv'?'Paid back':'Got back')+'</div>';
     const ins=sp.items.filter(i=>i.kind==='in').sort((a,b)=>b.ts-a.ts),sps=sp.items.filter(i=>i.kind==='spend').sort((a,b)=>b.ts-a.ts),bks=sp.items.filter(i=>i.kind==='back').sort((a,b)=>b.ts-a.ts);
-    h+=sect('1 · '+(sp.side==='recv'?'Received':'Sent'),'KES '+money(c.inn),ins.length?ins.map(i=>rowOf(sp,i,true)).join(''):'<div class="shemp">Tap Money in to note the amount, who it is from, and what it is for.</div>');
-    h+=sect('2 · Spent','KES '+money(c.spent),sps.length?sps.map(i=>rowOf(sp,i,true)).join(''):'<div class="shemp">Nothing spent yet.</div>');
-    if(bks.length)h+=sect('3 · '+(sp.side==='recv'?'Paid back':'Got back'),'KES '+money(c.back),bks.map(i=>rowOf(sp,i,true)).join(''));
+    h+=sect('1 · '+(sp.side==='recv'?'Received':'Sent'),''+CUR+' '+money(c.inn),ins.length?ins.map(i=>rowOf(sp,i,true)).join(''):'<div class="shemp">Tap Money in to note the amount, who it is from, and what it is for.</div>');
+    h+=sect('2 · Spent',''+CUR+' '+money(c.spent),sps.length?sps.map(i=>rowOf(sp,i,true)).join(''):'<div class="shemp">Nothing spent yet.</div>');
+    if(bks.length)h+=sect('3 · '+(sp.side==='recv'?'Paid back':'Got back'),''+CUR+' '+money(c.back),bks.map(i=>rowOf(sp,i,true)).join(''));
   }else if(sp.type==='pool'){
     h+='<div class="shhero"><div class="shl">Left</div><div class="shbig'+(c.left<0?' neg':'')+'">'+esc(fmt(c.left))+'</div><div class="shs">Shared out '+money(c.total)+' · used '+money(c.spent)+'</div>'+(c.total>0?'<div class="shbar"><i style="width:'+Math.max(0,Math.min(100,c.left/c.total*100))+'%"></i></div>':'')+'</div>';
     h+='<div class="shtab"><div class="th"><span>Name</span><span>Given</span><span>Used</span><span>Left</span></div>'+sp.members.filter(m=>!spIsJoiner(sp)||m.id==='me').map(m=>{const g=sp.alloc[m.id]||0,u=c.by[m.id]||0,l=r2(g-u);return '<div><span>'+esc(m.name)+'</span><span>'+money(g)+'</span><span>'+money(u)+'</span><span'+(l<0?' class="neg"':'')+'>'+money(l)+'</span></div>';}).join('')+'</div>';
@@ -2359,9 +2441,9 @@ function renderSpace(el,sp){
     h+='<div class="shbtns">'+addBtn('paid','Add a cost',1)+addBtn('pay','Paid back')+'</div>'+dayBlocks(sp,['paid','pay']);
   }else{
     const jr=spIsJoiner(sp),myr=c.rows.find(x=>x.id==='me'),mya=myr?Math.max(0,myr.arrears):0;
-    h+='<div class="shhero"><div class="shl">'+(jr?'You owe':'Owed to you')+'</div><div class="shbig'+((jr?mya:c.owed)>0.004?' neg':'')+'">'+esc(fmt(jr?mya:c.owed))+'</div><div class="shs">'+(jr?'You pay '+money(myr?myr.mo:sp.each)+' a month':(spShares(sp)?'Shares set by you · '+money(sp.bill)+' a month':'Each pays '+money(sp.each)+' a month'))+' · since '+esc(monLab(sp.start))+(c.months?' · '+c.months+(c.months===1?' month':' months'):'')+'</div>'+(jr&&myr&&myr.pend>0.004?'<div class="shs cf-p">KES '+money(myr.pend)+' waiting for '+esc(nmOf(sp,'o'))+' to confirm</div>':'')+'</div>';
+    h+='<div class="shhero"><div class="shl">'+(jr?'You owe':'Owed to you')+'</div><div class="shbig'+((jr?mya:c.owed)>0.004?' neg':'')+'">'+esc(fmt(jr?mya:c.owed))+'</div><div class="shs">'+(jr?'You pay '+money(myr?myr.mo:sp.each)+' a month':(spShares(sp)?'Shares set by you · '+money(sp.bill)+' a month':'Each pays '+money(sp.each)+' a month'))+' · since '+esc(monLab(sp.start))+(c.months?' · '+c.months+(c.months===1?' month':' months'):'')+'</div>'+(jr&&myr&&myr.pend>0.004?'<div class="shs cf-p">'+CUR+' '+money(myr.pend)+' waiting for '+esc(nmOf(sp,'o'))+' to confirm</div>':'')+'</div>';
     if(!jr){const q=sp.items.filter(i=>i.kind==='pay'&&cfOf(i)!=='c').sort((x,y)=>x.ts-y.ts);
-      if(q.length)h+='<div class="tcf"><div class="tcft">To confirm ('+q.length+')</div>'+q.map(i=>'<div class="tcr"><div class="tcl" data-it="'+esc(i.id)+'"><b>'+esc(nmOf(sp,i.mid))+'</b> · KES '+money(i.amount)+'<div class="s">'+esc((i.what?i.what+' · ':'')+stDay(i.ts)+(pfHas(i)?' · Proof':'')+(cfOf(i)==='x'?' · Not received':''))+'</div></div><div class="tcb"><button type="button" class="btn pri" data-cf="c" data-id="'+esc(i.id)+'">Confirm</button>'+(cfOf(i)==='p'?'<button type="button" class="btn" data-cf="x" data-id="'+esc(i.id)+'">Not received</button>':'')+'</div></div>').join('')+'</div>';}
+      if(q.length)h+='<div class="tcf"><div class="tcft">To confirm ('+q.length+')</div>'+q.map(i=>'<div class="tcr"><div class="tcl" data-it="'+esc(i.id)+'"><b>'+esc(nmOf(sp,i.mid))+'</b> · '+CUR+' '+money(i.amount)+'<div class="s">'+esc((i.what?i.what+' · ':'')+stDay(i.ts)+(pfHas(i)?' · Proof':'')+(cfOf(i)==='x'?' · Not received':''))+'</div></div><div class="tcb"><button type="button" class="btn pri" data-cf="c" data-id="'+esc(i.id)+'">Confirm</button>'+(cfOf(i)==='p'?'<button type="button" class="btn" data-cf="x" data-id="'+esc(i.id)+'">Not received</button>':'')+'</div></div>').join('')+'</div>';}
     if(!jr)h+='<div class="shbal">'+c.rows.map(x=>'<div class="shrw"><span><b>'+esc(x.name)+'</b>'+(spShares(sp)?'<small> '+money(x.mo)+' a month</small>':'')+'</span><span>'+(x.arrears>0.004?'<span class="neg">owes '+money(x.arrears)+'</span><small> since '+esc(x.since)+'</small>':(x.arrears<-0.004?'ahead by '+money(-x.arrears):'paid up'))+'</span></div>').join('')+'</div>';
     h+='<div class="shbtns">'+addBtn('pay',spIsJoiner(sp)?'Add my payment':'Payment received',1)+'</div>'+dayBlocks(sp,['pay']);
   }
@@ -2405,7 +2487,7 @@ function openItemForm(sp,it,kind){
   let to=it&&it.to?it.to:'me';const wth=new Set(it&&it.wth&&it.wth.length?it.wth:mids);
   const d0=new Date(it?it.ts:Date.now()),dv=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0');
   const pickList=sp.type==='regular'?nonMe:all;
-  const s=openSheet('<h2>'+(it?'Edit':T)+'</h2><label for="sf-a">Amount (KES)</label><input id="sf-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(it?esc(String(it.amount)):'')+'">'
+  const s=openSheet('<h2>'+(it?'Edit':T)+'</h2><label for="sf-a">Amount ('+CUR+')</label><input id="sf-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(it?esc(String(it.amount)):'')+'">'
     +(kind==='give'?'<label for="sf-n">'+(sp.type==='fund'?'Who gave':'Name')+'</label><input id="sf-n" maxlength="30" autocomplete="off" placeholder="Rhoda" value="'+esc(it?giverName(sp,it):'')+'">'+(nonMe.length&&!isHelper?'<div class="chips" id="sf-q">'+all.map(m=>'<button type="button" class="chip" data-n="'+esc(m.name)+'">'+esc(m.name)+'</button>').join('')+'</div>':'')+(sp.type==='fund'?'<div class="stgr"><span class="stx"><b>Show this name on the list</b><small>Off: shows as “Anonymous” on the list you share</small></span><button type="button" class="stgb" id="sf-an" role="switch" aria-checked="'+(it&&it.an?'false':'true')+'" aria-label="Show this name on the list"></button></div>':''):'')
     +'<label for="sf-w">'+WL+'</label><input id="sf-w" maxlength="120" autocomplete="off" placeholder="'+(kind==='in'?'School fees':(kind==='paid'?'Venue':''))+'" value="'+esc(it?it.what:'')+'">'
     +((kind==='spend'||kind==='paid'||(kind==='pay'&&!(sp.type==='regular'&&spIsJoiner(sp))))?'<label>'+(kind==='spend'?'Spent by':'Paid by')+'</label>'+chipsOf(pickList,who,'sf-m'):'')
@@ -2488,7 +2570,7 @@ function shareEd(s,draft,st,getT){
     if(!(T>0)){box.innerHTML='<div class="muted">Enter the monthly bill first.</div>';return;}
     const d=r2(T-sum()),ok=Math.abs(d)<0.005;
     box.innerHTML='<div class="muted">Only the manager can change shares. Tap − or + to move a share by 5%.</div>'+draft.map(m=>{const a=st.amt[m.id]||0;return '<div class="shr"><span class="rgn">'+esc(m.name||'?')+(m.id==='me'?' (manager)':'')+'</span><button type="button" class="shb" data-sd="'+esc(m.id)+'" aria-label="Lower share">−</button><b class="shp">'+pf(a/T*100)+'</b><button type="button" class="shb" data-su="'+esc(m.id)+'" aria-label="Raise share">+</button><span class="sha">'+esc(money(a))+'</span></div>';}).join('')
-      +'<div class="shtot'+(ok?'':' bad')+'">'+(ok?'Total 100% · KES '+money(T):pf(Math.abs(d)/T*100)+(d>0?' short':' over')+' (KES '+money(Math.abs(d))+')')+'</div>';
+      +'<div class="shtot'+(ok?'':' bad')+'">'+(ok?'Total 100% · '+CUR+' '+money(T):pf(Math.abs(d)/T*100)+(d>0?' short':' over')+' ('+CUR+' '+money(Math.abs(d))+')')+'</div>';
   };
   chips.onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;st.adj=b.dataset.rm==='adj';if(st.adj&&!Object.keys(st.amt).length)eq();draw();};
   box.onclick=e=>{const b=e.target.closest('[data-sd],[data-su]');if(!b)return;const T=getT(),step=r2(T*0.05),id=b.dataset.sd||b.dataset.su,dir=b.dataset.su?1:-1,cur=st.amt[id]||0;
@@ -2514,11 +2596,11 @@ function openNewSpace(pre){
     let h='<h2>'+esc(TY.find(t=>t.k===type).t)+'</h2>';
     if(type==='money')h+='<label>Which side are you on</label><div class="chips" id="ns-sd"><button type="button" class="chip on" data-sd="recv">I received it</button><button type="button" class="chip" data-sd="sent">I sent it</button></div><label for="ns-p" id="ns-pl">Who is it from</label><input id="ns-p" maxlength="30" autocomplete="off" placeholder="G">';
     h+='<label for="ns-n">'+lab[0]+'</label><input id="ns-n" maxlength="60" autocomplete="off" placeholder="'+lab[1]+'">';
-    if(type==='money')h+='<label for="ns-a">Amount (KES)</label><input id="ns-a" inputmode="decimal" autocomplete="off" placeholder="40,000"><div class="muted">You can add more later with Money in.</div>';
-    if(type==='pool')h+='<label for="ns-a">Total amount (KES)</label><input id="ns-a" inputmode="decimal" autocomplete="off" placeholder="20,000"><div class="muted">Shared equally to start. You can change each amount in Settings.</div>';
-    if(type==='fund'||type==='journey')h+='<label for="ns-g">'+(type==='journey'?'How much to raise (KES)':'Goal (KES)')+'</label><input id="ns-g" inputmode="decimal" autocomplete="off" placeholder="5,000">';
-    if(type==='cost')h+='<label for="ns-a">What you paid (KES, optional)</label><input id="ns-a" inputmode="decimal" autocomplete="off" placeholder="8,000"><div class="muted">It is split equally between everyone below.</div>';
-    if(type==='regular')h+='<label for="ns-b">Monthly bill (KES)</label><input id="ns-b" inputmode="decimal" autocomplete="off" placeholder="18,000"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip on" data-rm="eq">Equally</button><button type="button" class="chip" data-rm="adj">Adjust shares</button></div><div id="rg-e"><label for="ns-e">Each person pays a month (KES)</label><input id="ns-e" inputmode="decimal" autocomplete="off" placeholder="6,000"><div class="muted">Leave this blank to share the bill equally.</div></div><div id="rg-s"></div><label for="ns-m">Counting from</label>'+pkField('ns-m','month',ymKey(new Date()))+'';
+    if(type==='money')h+='<label for="ns-a">Amount ('+CUR+')</label><input id="ns-a" inputmode="decimal" autocomplete="off" placeholder="40,000"><div class="muted">You can add more later with Money in.</div>';
+    if(type==='pool')h+='<label for="ns-a">Total amount ('+CUR+')</label><input id="ns-a" inputmode="decimal" autocomplete="off" placeholder="20,000"><div class="muted">Shared equally to start. You can change each amount in Settings.</div>';
+    if(type==='fund'||type==='journey')h+='<label for="ns-g">'+(type==='journey'?'How much to raise ('+CUR+')':'Goal ('+CUR+')')+'</label><input id="ns-g" inputmode="decimal" autocomplete="off" placeholder="5,000">';
+    if(type==='cost')h+='<label for="ns-a">What you paid ('+CUR+', optional)</label><input id="ns-a" inputmode="decimal" autocomplete="off" placeholder="8,000"><div class="muted">It is split equally between everyone below.</div>';
+    if(type==='regular')h+='<label for="ns-b">Monthly bill ('+CUR+')</label><input id="ns-b" inputmode="decimal" autocomplete="off" placeholder="18,000"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip on" data-rm="eq">Equally</button><button type="button" class="chip" data-rm="adj">Adjust shares</button></div><div id="rg-e"><label for="ns-e">Each person pays a month ('+CUR+')</label><input id="ns-e" inputmode="decimal" autocomplete="off" placeholder="6,000"><div class="muted">Leave this blank to share the bill equally.</div></div><div id="rg-s"></div><label for="ns-m">Counting from</label>'+pkField('ns-m','month',ymKey(new Date()))+'';
     if(type!=='money'&&type!=='fund'&&type!=='journey')h+='<label>People (you are the first)</label><div id="pe-box"></div>';
     h+='<div class="ferr" id="ns-e2" hidden></div><button class="btn pri" id="ns-s">Create space</button><button class="btn" id="ns-b2">Back</button>';
     s.innerHTML=h;pkWire(s);
@@ -2569,8 +2651,8 @@ function openSpaceSettings(sp){
   const used=id=>sp.items.some(i=>i.mid===id||i.to===id||(i.wth&&i.wth.includes(id)));
   let h='<h2>Space settings</h2><label for="st-n">Name</label><input id="st-n" maxlength="60" value="'+esc(sp.name)+'">';
   if(sp.type==='money')h+='<label for="st-o">'+(sp.side==='recv'?'Money is from':'Money went to')+'</label><input id="st-o" maxlength="30" value="'+esc(nmOf(sp,otherId(sp)))+'">';
-  if(sp.type==='fund'||sp.type==='journey')h+='<label for="st-g">Goal (KES)</label><input id="st-g" inputmode="decimal" value="'+esc(String(sp.goal))+'">';
-  if(sp.type==='regular'){const adj=spShares(sp);h+='<label for="st-b">Monthly bill (KES'+(adj?'':', optional')+')</label><input id="st-b" inputmode="decimal" value="'+(sp.bill?esc(String(sp.bill)):'')+'"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip'+(adj?'':' on')+'" data-rm="eq">Equally</button><button type="button" class="chip'+(adj?' on':'')+'" data-rm="adj">Adjust shares</button></div><div id="rg-e"'+(adj?' hidden':'')+'><label for="st-ea">Each person pays a month (KES)</label><input id="st-ea" inputmode="decimal" value="'+esc(String(sp.each))+'"></div><div id="rg-s"></div><label for="st-m">Counting from</label>'+pkField('st-m','month',sp.start)+'<div class="muted">Changing the amount changes every month, including past ones.</div>';}
+  if(sp.type==='fund'||sp.type==='journey')h+='<label for="st-g">Goal ('+CUR+')</label><input id="st-g" inputmode="decimal" value="'+esc(String(sp.goal))+'">';
+  if(sp.type==='regular'){const adj=spShares(sp);h+='<label for="st-b">Monthly bill ('+CUR+''+(adj?'':', optional')+')</label><input id="st-b" inputmode="decimal" value="'+(sp.bill?esc(String(sp.bill)):'')+'"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip'+(adj?'':' on')+'" data-rm="eq">Equally</button><button type="button" class="chip'+(adj?' on':'')+'" data-rm="adj">Adjust shares</button></div><div id="rg-e"'+(adj?' hidden':'')+'><label for="st-ea">Each person pays a month ('+CUR+')</label><input id="st-ea" inputmode="decimal" value="'+esc(String(sp.each))+'"></div><div id="rg-s"></div><label for="st-m">Counting from</label>'+pkField('st-m','month',sp.start)+'<div class="muted">Changing the amount changes every month, including past ones.</div>';}
   h+='<label>Who can add</label><div id="st-wb"></div><div class="muted">Saved now, and it takes effect once people use their own phones.</div>';
   if(sp.type!=='money'&&sp.type!=='fund'&&sp.type!=='journey')h+='<label>People</label><div id="pe-box"></div>';
   if(sp.type==='pool')h+='<label>What each person was given</label><div id="al-box"></div>';
@@ -2999,7 +3081,7 @@ function lnYesNoHtml(d,ex){
   return '<label>Is this connected to something?</label><div class="chips" id="f-ln"><button type="button" class="chip'+(!yes?' on':'')+'" data-y="0">No</button><button type="button" class="chip'+(yes?' on':'')+'" data-y="1">A loan</button>'+(cv?'<button type="button" class="chip" data-y="2">I lent it</button>':'')+'</div>'
    +'<div id="f-lnb"'+(yes?'':' hidden')+'>'
    +(pay.length?'<label>What is the money doing?</label><div class="chips" id="fl-act"><button type="button" class="chip on" data-v="spend">Spending from it</button><button type="button" class="chip" data-v="pay">Paying it back</button></div>'
-     +'<div id="fl-pay" hidden><label>Which loan are you paying?</label><div id="fl-paypick">'+pay.map(x=>'<button type="button" class="lo" data-pl="'+esc(x.id)+'"><b>'+esc(x.who)+' · '+esc((x.why||'No reason given').slice(0,28))+'</b><small>You owe KES '+esc(money(lnCalc(x).remaining))+' · borrowed '+esc(money(x.amount))+'</small></button>').join('')+'</div><div class="muted" style="margin-top:4px">Saved as a payment on that loan. It shows in Money Out as Loan payment.</div></div>':'')
+     +'<div id="fl-pay" hidden><label>Which loan are you paying?</label><div id="fl-paypick">'+pay.map(x=>'<button type="button" class="lo" data-pl="'+esc(x.id)+'"><b>'+esc(x.who)+' · '+esc((x.why||'No reason given').slice(0,28))+'</b><small>You owe '+CUR+' '+esc(money(lnCalc(x).remaining))+' · borrowed '+esc(money(x.amount))+'</small></button>').join('')+'</div><div class="muted" style="margin-top:4px">Saved as a payment on that loan. It shows in Money Out as Loan payment.</div></div>':'')
    +'<div id="fl-spend">'
    +(usePick?'<label>Which loan?</label><div id="fl-pick">'+pk.map(x=>'<button type="button" class="lo'+(sel===x.id?' on':'')+'" data-lo="'+esc(x.id)+'"><b>'+esc(x.who)+' · '+esc((x.why||'No reason given').slice(0,28))+'</b><small>Borrowed '+esc(money(x.amount))+' · spent '+esc(money(lnSpent(x,xid)))+' · '+esc(money(lnLeft(x,xid)))+' not yet spent</small></button>').join('')+'<button type="button" class="lo" data-lo="new"><b>A new loan</b><small>Asks who lent it, why, and the total borrowed</small></button></div><div id="fl-lnote" class="note warn" hidden></div>':'')
    +'<div id="fl-new"'+(hideNew?' hidden':'')+'>'
@@ -3157,17 +3239,35 @@ function calcEval(ex){
 const calcFmt=n=>Number(n).toLocaleString('en-GB',{maximumFractionDigits:2});
 const calcShow=ex=>String(ex).replace(/(\d+)(\.\d*)?/g,(m,a,b)=>Number(a).toLocaleString('en-GB')+(b||'')).replace(/([+−×÷])/g,' $1 ');
 function openCalc(o){
-  o=o||{};let ex=o.init||'',sp=false,np=2,fresh=!!o.init;
+  o=o||{};let ex=o.init||'',sp=false,np=2,fresh=!!o.init,cv=false,cc='',rv='',stale=false,cmore=false;
   const ov=document.createElement('div');ov.className='ov pkov';
   const K=[['C','C','fn'],['⌫','B','fn'],['%','%','fn'],['÷','÷','op'],['7','7'],['8','8'],['9','9'],['×','×','op'],['4','4'],['5','5'],['6','6'],['−','−','op'],['1','1'],['2','2'],['3','3'],['+','+','op'],['Split','S','fn sm'],['0','0'],['.','.'],['=','=','eq']];
   ov.innerHTML='<div class="sheet pk kcalc" role="dialog" aria-label="Calculator"><div class="kdisp"><div class="kex" id="k-ex"></div><div class="kres" id="k-res">0</div></div>'
-   +'<div class="ksp" id="k-sp" hidden></div>'
+   +'<div class="ksp" id="k-sp" hidden></div><div class="kcz" id="k-cv" hidden></div>'
    +'<div class="kgrid">'+K.map(k=>'<button type="button" class="kkey '+(k[2]||'')+'" data-k="'+k[1]+'" aria-label="'+(k[1]==='B'?'Delete':k[1]==='S'?'Split between people':k[0])+'">'+k[0]+'</button>').join('')+'</div>'
-   +'<div class="kuse" id="k-use"></div></div>';
+   +'<div class="kczb"><button type="button" class="btn" data-k="CV" id="k-cvb">Convert money</button></div><div class="kuse" id="k-use"></div></div>';
   ov.addEventListener('click',e=>{if(e.target===ov)ov.remove();});document.body.appendChild(ov);
   const q=x=>ov.querySelector(x);
   const val=()=>{const r=calcEval(ex);return typeof r==='number'?r:null;};
   const each=()=>{const r=val();return r!==null&&r>0?Math.round(r/np*100)/100:null;};
+  const rate=()=>{const v=Number(String(rv).replace(/,/g,''));return isFinite(v)&&v>0?v:0;};
+  const conv=()=>{const r=val(),t=rate();return r!==null&&r>0&&t>0?Math.round(r*t*100)/100:null;};
+  const rtFmt=n=>Number(n).toLocaleString('en-GB',{maximumSignificantDigits:8});
+  const loadRate=()=>{const x=rateGet()[cc];rv=x&&x.r>0?String(x.r):'';stale=!!(x&&Date.now()-x.t>7*864e5);};
+  const openCv=()=>{if(!cc){const R=rateGet();cc=R.last||'USD';}if(cc===CUR)cc=['USD','GBP','EUR'].find(c=>c!==CUR);loadRate();cmore=false;};
+  const drawCv=full=>{
+    const b=q('#k-cv');b.hidden=!cv;if(!cv)return;
+    if(full||!b.firstChild){
+      const codes=['USD','GBP','EUR'].filter(c=>c!==CUR);if(cc&&!codes.includes(cc))codes.push(cc);
+      b.innerHTML='<div class="kczr"><span>From</span>'+codes.map(c=>'<button type="button" class="chip'+(c===cc?' on':'')+'" data-k="c:'+c+'">'+c+'</button>').join('')+'<button type="button" class="chip'+(cmore?' on':'')+'" data-k="cm">More</button></div>'
+       +(cmore?'<div class="kczr"><span>Code</span><input class="kczi" id="k-code" maxlength="3" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="AED"></div>':'')
+       +'<div class="kczr"><span>Rate</span><input class="kczi" id="k-rate" inputmode="decimal" autocomplete="off" placeholder="Today’s rate" value="'+esc(rv)+'"></div><div class="kczn" id="k-cvn"></div><div class="kczs" id="k-cvs"></div>';
+    }
+    const cn=conv(),r1=val();
+    q('#k-cvn').className='kczn'+(stale?' w':'');
+    q('#k-cvn').textContent=rate()>0?('1 '+cc+' = '+CUR+' '+rtFmt(rate())+'. '+(stale?'Saved a while ago. Check today’s rate.':'You typed it. Twimali remembers it.')):('Type how many '+CUR+' one '+cc+' is worth today. Twimali remembers it for next time.');
+    q('#k-cvs').innerHTML=cn!==null?calcFmt(r1)+' '+cc+' = <b>'+CUR+' '+calcFmt(cn)+'</b>':'';
+  };
   const give=v=>{
     if(!(v>0)){toast('Work out an amount above zero first');return;}
     if(o.onUse){o.onUse(String(v));ov.remove();}
@@ -3189,9 +3289,11 @@ function openCalc(o){
       spb.innerHTML=h;
     }
     const r1=val(),e1=sp?each():null,lab=o.onUse?'Use ':'Copy ';
-    let u='<button type="button" class="btn pri" data-k="U">'+lab+(r1!==null?calcFmt(r1):'result')+(o.onUse?' as the amount':'')+'</button>';
-    if(sp&&e1!==null)u+='<button type="button" class="btn" data-k="UE">'+lab+calcFmt(e1)+' each</button>';
-    q('#k-use').innerHTML=u;
+    let u;
+    if(cv){const cn=conv();u='<button type="button" class="btn pri" data-k="UC">'+(cn!==null?lab+CUR+' '+calcFmt(cn)+(o.onUse?' as the amount':''):(r1!==null&&r1>0?'Type the rate first':'Work out an amount first'))+'</button>';}
+    else{u='<button type="button" class="btn pri" data-k="U">'+lab+(r1!==null?calcFmt(r1):'result')+(o.onUse?' as the amount':'')+'</button>';
+      if(sp&&e1!==null)u+='<button type="button" class="btn" data-k="UE">'+lab+calcFmt(e1)+' each</button>';}
+    q('#k-use').innerHTML=u;q('#k-cvb').classList.toggle('on',cv);drawCv(false);
   };
   const press=k=>{
     const last=ex.slice(-1),isOp=c=>'+−×÷'.includes(c)&&c!=='';
@@ -3202,7 +3304,11 @@ function openCalc(o){
     else if(k==='B'){fresh=false;ex=ex.slice(0,-1);}
     else if(k==='C'){ex='';fresh=false;sp=false;np=2;}
     else if(k==='='){const r=calcEval(ex);if(typeof r==='number'){ex=String(r).replace('-','−');fresh=true;}}
-    else if(k==='S'){sp=!sp;}
+    else if(k==='S'){sp=!sp;if(sp)cv=false;}
+    else if(k==='CV'){cv=!cv;if(cv){sp=false;openCv();}drawCv(true);}
+    else if(k.startsWith('c:')){cc=k.slice(2);loadRate();cmore=false;drawCv(true);}
+    else if(k==='cm'){cmore=!cmore;drawCv(true);}
+    else if(k==='UC'){const cn=conv();if(cn===null&&val()>0&&!rate()){toast('Type the rate first');return;}give(cn);return;}
     else if(k==='m'){np=Math.max(2,np-1);}
     else if(k==='p'){np=Math.min(50,np+1);}
     else if(k==='U'){give(val());return;}
@@ -3210,6 +3316,10 @@ function openCalc(o){
     draw();
   };
   ov.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)press(b.dataset.k);});
+  ov.addEventListener('input',e=>{
+    if(e.target.id==='k-rate'){const v=e.target.value.replace(/[^0-9.,]/g,'');if(v!==e.target.value)e.target.value=v;rv=v;const t=rate();if(t>0){rateSet(cc,t);stale=false;}draw();}
+    else if(e.target.id==='k-code'){const c=e.target.value.toUpperCase().replace(/[^A-Z]/g,'');e.target.value=c;if(c.length===3&&c!==CUR){cc=c;loadRate();cmore=false;drawCv(true);draw();const ri=q('#k-rate');if(ri)ri.focus();}}
+  });
   draw();
 }
 const CALCSEL='#f-amt,#f-fee,#f-myshare,#ln-a,#py-a,#sf-a,#ns-a,#ns-g,#ns-b,#ns-e,#st-g,#st-e,#st-b,#inc-amt,#r-amt';
@@ -3292,7 +3402,7 @@ const stTime=ts=>new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:
 const stName=(sp,id,iss)=>id==='me'?(iss||'Me'):nmOf(sp,id);
 function stOwes(sp,a,b,amt,iss){
   const A=a==='me'?(iss||'I'):nmOf(sp,a),B=b==='me'?(iss||'me'):nmOf(sp,b);
-  return A+' '+(a==='me'&&!iss?'owe':'owes')+' '+B+' KES '+money(amt);
+  return A+' '+(a==='me'&&!iss?'owe':'owes')+' '+B+' '+CUR+' '+money(amt);
 }
 function stModel(sp,pid,iss){
   const N=id=>stName(sp,id,iss),c=spCalc(sp),K=money,only=pid&&pid!=='all'?pid:null;
@@ -3302,37 +3412,37 @@ function stModel(sp,pid,iss){
   const tbl=(title,head,al,rows)=>{if(rows.length)B.push({k:'tbl',title,head,al,rows});};
   if(sp.type==='money'){
     const oth=otherId(sp),recv=sp.side==='recv',hd=moneyHead(sp,c);
-    B.push({k:'sum',rows:[[recv?'Received':'Sent','KES '+K(c.inn)],['Spent','KES '+K(c.spent)]].concat(c.back>0?[[recv?'Paid back':'Got back','KES '+K(c.back)]]:[]).concat([['Balance',hd.amt?'KES '+K(hd.amt):'Nil']])});
+    B.push({k:'sum',rows:[[recv?'Received':'Sent',''+CUR+' '+K(c.inn)],['Spent',''+CUR+' '+K(c.spent)]].concat(c.back>0?[[recv?'Paid back':'Got back',''+CUR+' '+K(c.back)]]:[]).concat([['Balance',hd.amt?''+CUR+' '+K(hd.amt):'Nil']])});
     tbl(recv?'Money received':'Money sent',['Date',recv?'From':'To','For','Amount'],['l','l','l','r'],asc(sp.items.filter(i=>i.kind==='in')).map(i=>[stDay(i.ts),N(oth),i.what||'',K(i.amount)]));
     tbl('How it was spent',['Date','What','By','Amount'],['l','l','l','r'],asc(byP(sp.items.filter(i=>i.kind==='spend'))).map(i=>[stDay(i.ts),i.what||'Spending',N(i.mid),K(i.amount)]));
     tbl(recv?'Paid back':'Got back',['Date','Note','Amount'],['l','l','r'],asc(sp.items.filter(i=>i.kind==='back')).map(i=>[stDay(i.ts),i.what||'',K(i.amount)]));
     const youOwe=(recv)===(c.bal>0);
     B.push({k:'key',lines:[hd.amt?(youOwe?stOwes(sp,'me',oth,hd.amt,iss):stOwes(sp,oth,'me',hd.amt,iss)):'All square']});
   }else if(sp.type==='pool'){
-    B.push({k:'sum',rows:[['Shared out','KES '+K(c.total)],['Used','KES '+K(c.spent)],['Left','KES '+K(c.left)]]});
+    B.push({k:'sum',rows:[['Shared out',''+CUR+' '+K(c.total)],['Used',''+CUR+' '+K(c.spent)],['Left',''+CUR+' '+K(c.left)]]});
     tbl('Per person',['Name','Given','Used','Left'],['l','r','r','r'],sp.members.filter(x=>!only||x.id===only).map(x=>{const g=sp.alloc[x.id]||0,u=c.by[x.id]||0;return [N(x.id),K(g),K(u),K(g-u)];}));
     tbl('Spending',['Date','What','By','Amount'],['l','l','l','r'],asc(byP(sp.items.filter(i=>i.kind==='spend'))).map(i=>[stDay(i.ts),i.what||'Spending',N(i.mid),K(i.amount)]));
-    B.push({k:'key',lines:['Left KES '+K(c.left)]});
+    B.push({k:'key',lines:['Left '+CUR+' '+K(c.left)]});
   }else if(sp.type==='fund'){
-    B.push({k:'sum',rows:[['Goal','KES '+K(sp.goal)],['Raised','KES '+K(c.give)],[c.need>0?'Still needed':'Goal','KES '+K(c.need)]].concat(c.held+c.sent>0?[['Not yet confirmed','KES '+K(r2(c.held+c.sent))]]:[])});
+    B.push({k:'sum',rows:[['Goal',''+CUR+' '+K(sp.goal)],['Raised',''+CUR+' '+K(c.give)],[c.need>0?'Still needed':'Goal',''+CUR+' '+K(c.need)]].concat(c.held+c.sent>0?[['Not yet confirmed',''+CUR+' '+K(r2(c.held+c.sent))]]:[])});
     tbl('Who gave',['Name','Given'],['l','r'],only?sp.members.filter(x=>c.by[x.id]>0&&x.id===only).map(x=>[N(x.id),K(c.by[x.id])]):fundGivers(sp,false,i=>i.nm||N(i.mid)).map(x=>[x.real,K(x.amt)]));
     tbl('Contributions',['Date','Name','Note','Amount'],['l','l','l','r'],asc(byP(sp.items.filter(i=>i.kind==='give'))).map(i=>[stDay(i.ts),i.nm||N(i.mid),(i.what||'')+(gPend(i)?((i.what?' · ':'')+'Not yet confirmed'):''),K(i.amount)]));
-    B.push({k:'key',lines:[c.need>0?'Still needed KES '+K(c.need):'Goal reached']});
+    B.push({k:'key',lines:[c.need>0?'Still needed '+CUR+' '+K(c.need):'Goal reached']});
   }else if(sp.type==='journey'){
-    B.push({k:'sum',rows:[['Goal','KES '+K(sp.goal)],['Raised','KES '+K(c.give)],['Steps',String((c.steps||[]).length)]]});
+    B.push({k:'sum',rows:[['Goal',''+CUR+' '+K(sp.goal)],['Raised',''+CUR+' '+K(c.give)],['Steps',String((c.steps||[]).length)]]});
     tbl('Steps',['Step','Person','Available','Spent','Left'],['l','l','r','r','r'],(c.steps||[]).filter(x=>!only||x.rid===only).map(x=>[x.name,x.rid?N(x.rid):'',x.state==='wait'?'Waiting':K(x.avail),K(x.spent),x.state==='wait'?'':K(x.left)]));
     tbl('Spending',['Date','Step','What','Amount'],['l','l','l','r'],asc(byP(sp.items.filter(i=>i.kind==='spend'))).map(i=>[stDay(i.ts),((c.steps||[]).find(x=>x.id===i.stp)||{name:''}).name,i.what||'',K(i.amount)]));
     tbl('Contributions',['Date','Name','Amount'],['l','l','r'],asc(byP(sp.items.filter(i=>i.kind==='give'))).map(i=>[stDay(i.ts),N(i.mid),K(i.amount)]));
-    B.push({k:'key',lines:['Raised KES '+K(c.give)+' · spent KES '+K(c.spentAll||0)]});
+    B.push({k:'key',lines:['Raised '+CUR+' '+K(c.give)+' · spent '+CUR+' '+K(c.spentAll||0)]});
   }else if(sp.type==='cost'){
-    B.push({k:'sum',rows:[['Total spent','KES '+K(c.paid)],['People',String(sp.members.length)]]});
+    B.push({k:'sum',rows:[['Total spent',''+CUR+' '+K(c.paid)],['People',String(sp.members.length)]]});
     tbl('Costs',['Date','What','Paid by','Split','Amount'],['l','l','l','r','r'],asc(sp.items.filter(i=>i.kind==='paid'&&(!only||i.mid===only||(i.wth&&i.wth.includes(only))||!(i.wth&&i.wth.length)))).map(i=>[stDay(i.ts),i.what||'Cost',N(i.mid),String((i.wth&&i.wth.length)||sp.members.length),K(i.amount)]));
     tbl('Paid back',['Date','Who paid whom','Amount'],['l','l','r'],asc(byP(sp.items.filter(i=>i.kind==='pay'))).map(i=>[stDay(i.ts),N(i.mid)+' to '+N(i.to||'me'),K(i.amount)]));
     const ps=c.pay.filter(p=>!only||p.fromId===only||p.toId===only);
     B.push({k:'key',lines:ps.length?ps.map(p=>stOwes(sp,p.fromId,p.toId,p.amt,iss)):['All square']});
   }else{
     const rows=c.rows.filter(x=>!only||x.id===only),owed=rows.reduce((a,x)=>a+Math.max(0,x.arrears),0);
-    B.push({k:'sum',rows:[['Each pays a month','KES '+K(sp.each)],['Counting from',monLab(sp.start)],['Months so far',String(c.months)],[only?'Owed':'Owed in total','KES '+K(owed)]]});
+    B.push({k:'sum',rows:[['Each pays a month',''+CUR+' '+K(sp.each)],['Counting from',monLab(sp.start)],['Months so far',String(c.months)],[only?'Owed':'Owed in total',''+CUR+' '+K(owed)]]});
     tbl('Per person',['Person','Due','Paid','Owes'],['l','r','r','r'],rows.map(x=>[N(x.id),K(x.due),K(x.paid),K(Math.max(0,x.arrears))]));
     tbl('Payments',['Date','Person','Note','Amount'],['l','l','l','r'],asc(byP(sp.items.filter(i=>i.kind==='pay'))).map(i=>[stDay(i.ts),N(i.mid),(i.what||'')+(i.cf?((i.what?' · ':'')+(i.cf.s==='c'?'Confirmed by '+(i.cf.by||'manager'):(i.cf.s==='p'?'Not yet confirmed':'Not received'))):''),K(i.amount)]));
     const bad=rows.filter(x=>x.arrears>0.004);
@@ -3350,12 +3460,12 @@ function rcModel(sp,it,iss){
   const nth=sp.items.filter(x=>x.kind===it.kind&&x.mid===it.mid&&(x.ts<it.ts||(x.ts===it.ts&&String(x.id)<=String(it.id)))).length||1;
   const m={title:'Payment receipt',tag:'Receipt',sub:'',by:iss,badge:'Payment '+nth,blocks:[]};
   m.blocks.push({k:'sec',text:'The space'},{k:'sum',rows:[['Space',sp.name],['Type',typeLabel(sp)]]},{k:'sec',text:'This payment'});
-  m.blocks.push({k:'big',label:'Amount paid',text:'KES '+money(it.amount)});
+  m.blocks.push({k:'big',label:'Amount paid',text:''+CUR+' '+money(it.amount)});
   m.blocks.push({k:'sum',rows:[['Paid from',from],['Paid to',to],['For',it.what||sp.name],['Date and time',stDate(it.ts)+', '+stTime(it.ts)]].concat(it.cf&&sp.type==='regular'?[['Status',it.cf.s==='c'?'Confirmed by '+(it.cf.by||'the manager')+(it.cf.ts?', '+stDate(it.cf.ts):''):(it.cf.s==='p'?'Not yet confirmed':'Not received')]]:[],pfRef(it)?[['Reference number',pfRef(it)]]:[],[['Receipt number',no]])});
   const sub=Object.assign({},sp,{items:sp.items.filter(x=>x.ts<=it.ts)}),c=spCalc(sub);let line='';
   if(sp.type==='money'){const hd=moneyHead(sub,c),youOwe=recv===(c.bal>0);line=hd.amt?(youOwe?stOwes(sp,'me',oth,hd.amt,iss):stOwes(sp,oth,'me',hd.amt,iss)):'All square';}
-  else if(sp.type==='fund'){line=c.need>0?'Raised KES '+money(c.give)+' of '+money(sp.goal)+' · still needed KES '+money(c.need):'Goal reached';}
-  else if(sp.type==='regular'){const r=c.rows.find(x=>x.id===it.mid);if(r){const me=it.mid==='me'&&!iss;line=r.arrears>0.004?stOwes(sp,it.mid,'me',r.arrears,iss)+' after this payment':(r.arrears<-0.004?(me?'I am':N(it.mid)+' is')+' ahead by KES '+money(-r.arrears):(me?'I am':N(it.mid)+' is')+' paid up');}}
+  else if(sp.type==='fund'){line=c.need>0?'Raised '+CUR+' '+money(c.give)+' of '+money(sp.goal)+' · still needed '+CUR+' '+money(c.need):'Goal reached';}
+  else if(sp.type==='regular'){const r=c.rows.find(x=>x.id===it.mid);if(r){const me=it.mid==='me'&&!iss;line=r.arrears>0.004?stOwes(sp,it.mid,'me',r.arrears,iss)+' after this payment':(r.arrears<-0.004?(me?'I am':N(it.mid)+' is')+' ahead by '+CUR+' '+money(-r.arrears):(me?'I am':N(it.mid)+' is')+' paid up');}}
   if(line)m.blocks.push({k:'key',lines:[line]});
   return m;
 }
@@ -3486,10 +3596,10 @@ function listModel(sp,iss,opt){
   const K=money,N=i=>i.nm||stName(sp,i.mid,iss),g=fundGivers(sp,!!opt.unc,N),tot=r2(g.reduce((a,x)=>a+x.amt,0));
   const m={title:sp.name,tag:'Who has given',sub:'to '+stDate(Date.now()),by:iss,blocks:[]};
   let n=0;const rows=g.map(x=>[opt.names?x.name:'Contributor '+(++n),K(x.amt)]);
-  if(sp.goal>0)m.blocks.push({k:'sum',rows:[['Goal','KES '+K(sp.goal)]]});
+  if(sp.goal>0)m.blocks.push({k:'sum',rows:[['Goal',''+CUR+' '+K(sp.goal)]]});
   if(rows.length)m.blocks.push({k:'tbl',title:'Who has given',head:[opt.names?'Name':'Contributor','Given'],al:['l','r'],rows});
   const wt=opt.unc?r2(sp.items.filter(i=>i.kind==='give'&&gPend(i)).reduce((a,i)=>a+i.amount,0)):0;
-  m.blocks.push({k:'key',lines:[rows.length?'Total KES '+K(tot):'Nobody has given yet'].concat(wt>0?['Includes KES '+K(wt)+' not yet confirmed']:[])});
+  m.blocks.push({k:'key',lines:[rows.length?'Total '+CUR+' '+K(tot):'Nobody has given yet'].concat(wt>0?['Includes '+CUR+' '+K(wt)+' not yet confirmed']:[])});
   return m;
 }
 function openList(sp){return openDoc({sp,head:'Share the list',file:'Who has given '+sp.name,sw:[{k:'names',t:'Show names',s:'Off: Contributor 1, 2, 3…',on:true},{k:'unc',t:'Include money not yet confirmed',s:'Off: only what has reached the manager',on:false}],model:(p,i,opt)=>listModel(sp,i,opt)});}
@@ -3561,7 +3671,7 @@ function pfBox(host,key,rec,label,onRead){
     else if(a==='no'){st.edit=false;draw();}
     else if(a==='use'){
       const t=host.querySelector('#pf-t').value.trim().slice(0,600);st.msg=t;st.note='';st.edit=false;
-      if(t){const p=parseMessage(t);if(p.amount!==null){const w=parseWhen(t);st.note='Message read: KES '+money(p.amount)+(w.exact?' · '+stDate(p.ts):'')+(p.code?' · '+p.code:'');if(onRead)onRead(p,w.exact,w);}else st.note='Saved. No amount found in that message, so nothing was filled in.';}
+      if(t){const p=parseMessage(t);if(p.amount!==null){const w=parseWhen(t);st.note='Message read: '+CUR+' '+money(p.amount)+(w.exact?' · '+stDate(p.ts):'')+(p.code?' · '+p.code:'');if(onRead)onRead(p,w.exact,w);}else st.note='Saved. No amount found in that message, so nothing was filled in.';}
       draw();
     }
     else if(a==='photo'){
@@ -3598,7 +3708,7 @@ function openLoan(id){
         +row('Spent from this loan',esc(money(spent)))+(ret>0?row('Unspent, returned',esc(money(ret))):'')+row('Not yet spent',esc(money(left)))
         +sp.slice(0,8).map(e=>row(esc(e.place)+' · '+esc(stDay(e.ts)),esc(money(e.amount)))).join('')
         +(left>0.004&&!c.done?'<button type="button" class="btn" data-a="ret">Return the unspent '+esc(money(left))+'</button>':'')+'</div>';}}
-  h+='<div class="blk" style="margin-top:12px"><div class="day"><span>Payments</span><span>KES '+esc(money(c.paid))+'</span></div>'+(c.pays.length?c.pays.slice().sort((a,b)=>b.ts-a.ts).map(p=>'<button type="button" class="srow" data-p="'+esc(p.id)+'"><span><div class="p">'+esc(stDate(p.ts))+'</div><div class="s">'+esc((p.note||'Payment')+(p.ip>0?' · '+money(p.ip)+' towards interest':'')+(pfHas(l.pays.find(x=>x.id===p.id))?' · Proof attached':' · No proof yet'))+'</div></span><span class="a'+(b?'':' in')+'">'+esc((b?'':'+')+money(p.amount))+'</span></button>').join(''):'<div class="shemp">No payments yet.</div>')+'</div>';
+  h+='<div class="blk" style="margin-top:12px"><div class="day"><span>Payments</span><span>'+CUR+' '+esc(money(c.paid))+'</span></div>'+(c.pays.length?c.pays.slice().sort((a,b)=>b.ts-a.ts).map(p=>'<button type="button" class="srow" data-p="'+esc(p.id)+'"><span><div class="p">'+esc(stDate(p.ts))+'</div><div class="s">'+esc((p.note||'Payment')+(p.ip>0?' · '+money(p.ip)+' towards interest':'')+(pfHas(l.pays.find(x=>x.id===p.id))?' · Proof attached':' · No proof yet'))+'</div></span><span class="a'+(b?'':' in')+'">'+esc((b?'':'+')+money(p.amount))+'</span></button>').join(''):'<div class="shemp">No payments yet.</div>')+'</div>';
   h+='<button type="button" class="btn" data-a="stm">Statement</button><button type="button" class="btn" data-a="edit">Edit loan</button><button type="button" class="btn" data-a="close">Close</button>';
   const s=openSheet(h);
   s.onclick=e=>{
@@ -3615,16 +3725,16 @@ function openLoan(id){
 }
 function openLoanForm(l,sideIn){
   const lid=l?l.id:uid();
-  let side=l?l.side:(sideIn||'borrowed'),med=l?l.medium:'M-Pesa',useInt=l?l.rate>0:false,mode=l?l.mode:'once',armed=false;
+  let side=l?l.side:(sideIn||'borrowed'),med=l?l.medium:defMed(),useInt=l?l.rate>0:false,mode=l?l.mode:'once',armed=false;
   const names=[...new Set(loans.map(x=>x.who))].slice(0,6),chip=(on,v,t)=>'<button type="button" class="chip'+(on?' on':'')+'" data-v="'+esc(v)+'">'+esc(t)+'</button>';
   const s=openSheet('<h2>'+(l?'Edit loan':'New loan')+'</h2>'
    +'<label>This loan is</label><div class="chips" id="ln-side">'+chip(side==='borrowed','borrowed','I borrowed')+chip(side==='lent','lent','I lent')+'</div>'
    +'<label for="ln-who" id="ln-wl"></label><input id="ln-who" maxlength="40" autocomplete="off" placeholder="Marcus" value="'+esc(l?l.who:'')+'">'
    +(names.length?'<div class="chips" id="ln-nm" style="margin-top:8px">'+names.map(n=>chip(false,n,n)).join('')+'</div>':'')
-   +'<label for="ln-a">Amount (KES)</label><input id="ln-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(l?esc(String(l.amount)):'')+'">'
+   +'<label for="ln-a">Amount ('+CUR+')</label><input id="ln-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(l?esc(String(l.amount)):'')+'">'
    +'<label for="ln-why">Why</label><textarea id="ln-why" class="pyn" rows="2" maxlength="300" placeholder="Birthday present">'+esc(l?l.why:'')+'</textarea>'
    +'<label for="ln-wh">Where it went (optional)</label><input id="ln-wh" maxlength="80" autocomplete="off" placeholder="Hardware shop" value="'+esc(l?l.where:'')+'">'
-   +'<label>How it was sent</label><div class="chips" id="ln-med">'+MEDIA.map(m=>chip(m===med,m,m)).join('')+'</div>'
+   +'<label>How it was sent</label><div class="chips" id="ln-med">'+mediaList(med).map(m=>chip(m===med,m,m)).join('')+'</div>'
    +'<label for="ln-d">Date</label>'+pkField('ln-d','date',ymd(l?l.ts:Date.now()))
    +'<label for="ln-due">Pay back by (optional)</label>'+pkField('ln-due','date',l?l.due:'')+'<button type="button" class="link" id="ln-nodue">No pay-back date</button>'
    +'<label>Is there interest?</label><div class="chips" id="ln-int">'+chip(!useInt,'no','No interest')+chip(useInt,'yes','Yes')+'</div>'
@@ -3637,7 +3747,7 @@ function openLoanForm(l,sideIn){
   const grp=(id,fn)=>{const c=q(id);if(c)c.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;fn(b.dataset.v,b);if(id!=='#ln-nm')c.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));};};
   const prev=()=>{const a=numOf(q('#ln-a').value),r=parseFloat(String(q('#ln-r').value).replace(',','.'));const el=q('#ln-ip');
     if(!(a>0)||!(r>0)){el.textContent='';return;}
-    const i=r2(a*r/100);el.textContent=mode==='once'?'Interest KES '+money(i)+' once, so KES '+money(a+i)+' to pay back.':(mode==='month'?'Interest KES '+money(i)+' for every month.':'Interest KES '+money(i)+' for every year, counted as KES '+money(i/12)+' a month.');};
+    const i=r2(a*r/100);el.textContent=mode==='once'?'Interest '+CUR+' '+money(i)+' once, so '+CUR+' '+money(a+i)+' to pay back.':(mode==='month'?'Interest '+CUR+' '+money(i)+' for every month.':'Interest '+CUR+' '+money(i)+' for every year, counted as '+CUR+' '+money(i/12)+' a month.');};
   grp('#ln-side',v=>{side=v;lab();});grp('#ln-med',v=>{med=v;});grp('#ln-nm',v=>{q('#ln-who').value=v;});
   grp('#ln-int',v=>{useInt=v==='yes';q('#ln-ib').hidden=!useInt;prev();});grp('#ln-md',v=>{mode=v;prev();});
   q('#ln-a').oninput=prev;q('#ln-r').oninput=prev;prev();
@@ -3664,18 +3774,18 @@ function openPayForm(l,p,opt){
   const pid=p?p.id:uid();
   const c=lnCalc(l),b=l.side==='borrowed';let armed=false;
   const ur=p?!!p.ur:!!(opt&&opt.ur);
-  const s=openSheet('<h2>'+(p?'Edit payment':(ur?'Return unspent money':(b?'Add a payment':'Payment received')))+'</h2><div class="muted">'+esc(lnWho(l))+' · '+(c.done?'nothing left':'KES '+esc(money(c.remaining))+' left')+'</div>'+(ur?'<div class="note warn" style="margin:8px 0">Returning money you never spent. It reduces what you owe.</div>':'')+'<label for="py-a">Amount (KES)</label><input id="py-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(p?esc(String(p.amount)):(ur&&opt&&opt.ur?esc(String(opt.ur)):''))+'">'+(!p&&!c.done?'<div class="chips" style="margin-top:8px"><button type="button" class="chip" id="py-all">All of it · '+esc(money(c.remaining))+'</button></div>':'')+'<label for="py-d">Date</label>'+pkField('py-d','date',ymd(p?p.ts:Date.now()))+'<div id="py-rd"></div><label for="py-n">Note (optional)</label><textarea id="py-n" class="pyn" rows="2" maxlength="300" autocomplete="off">'+esc(p?p.note:(ur?'Unspent money returned.':''))+'</textarea><div class="muted" id="py-nc" style="text-align:right;font-size:12px"></div><div id="py-pf"></div>'+(b?'<button type="button" class="chip tk" id="py-mo" aria-pressed="false">Also record in Money Out</button><div class="muted" style="margin-top:4px">'+(ur?'Recorded in Money Out as Not yours, because it was never your spending. The transaction cost is yours.':(lnHasSpend(l)?'Recorded in Money Out as Not yours, because you counted this money when you spent it. The transaction cost is yours.':'Adds this payment to Money Out as a loan payment. Edit or delete the payment and the entry follows.'))+'</div>':'')+'<div class="ferr" id="py-e" hidden></div><button type="button" class="btn pri" id="py-s">Save</button>'+(p?'<button type="button" class="btn" id="py-r">Receipt</button><button type="button" class="btn" id="py-x" style="color:var(--danger)">Delete payment</button>':'')+'<button type="button" class="btn" id="py-c">Cancel</button>');
+  const s=openSheet('<h2>'+(p?'Edit payment':(ur?'Return unspent money':(b?'Add a payment':'Payment received')))+'</h2><div class="muted">'+esc(lnWho(l))+' · '+(c.done?'nothing left':''+CUR+' '+esc(money(c.remaining))+' left')+'</div>'+(ur?'<div class="note warn" style="margin:8px 0">Returning money you never spent. It reduces what you owe.</div>':'')+'<label for="py-a">Amount ('+CUR+')</label><input id="py-a" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(p?esc(String(p.amount)):(ur&&opt&&opt.ur?esc(String(opt.ur)):''))+'">'+(!p&&!c.done?'<div class="chips" style="margin-top:8px"><button type="button" class="chip" id="py-all">All of it · '+esc(money(c.remaining))+'</button></div>':'')+'<label for="py-d">Date</label>'+pkField('py-d','date',ymd(p?p.ts:Date.now()))+'<div id="py-rd"></div><label for="py-n">Note (optional)</label><textarea id="py-n" class="pyn" rows="2" maxlength="300" autocomplete="off">'+esc(p?p.note:(ur?'Unspent money returned.':''))+'</textarea><div class="muted" id="py-nc" style="text-align:right;font-size:12px"></div><div id="py-pf"></div>'+(b?'<button type="button" class="chip tk" id="py-mo" aria-pressed="false">Also record in Money Out</button><div class="muted" style="margin-top:4px">'+(ur?'Recorded in Money Out as Not yours, because it was never your spending. The transaction cost is yours.':(lnHasSpend(l)?'Recorded in Money Out as Not yours, because you counted this money when you spent it. The transaction cost is yours.':'Adds this payment to Money Out as a loan payment. Edit or delete the payment and the entry follows.'))+'</div>':'')+'<div class="ferr" id="py-e" hidden></div><button type="button" class="btn pri" id="py-s">Save</button>'+(p?'<button type="button" class="btn" id="py-r">Receipt</button><button type="button" class="btn" id="py-x" style="color:var(--danger)">Delete payment</button>':'')+'<button type="button" class="btn" id="py-c">Cancel</button>');
   pkWire(s);const q=x=>s.querySelector(x);
   const pm={pl:(p&&p.pl)||'',code:(p&&p.code)||'',fee:(p&&p.fee)||0,md:(p&&p.md)||'',person:false,ts:0,tm:0};
   const rd=()=>{const h=q('#py-rd');if(!(pm.pl||pm.code||pm.fee>0)){h.innerHTML='';return;}const amt=numOf(q('#py-a').value);
-    h.innerHTML='<div class="rdc"><b>Read from your message</b>'+(pm.pl?'<div><span>'+(pm.person?'Sent to':'Paid to')+'</span><span>'+esc(pm.pl)+'</span></div>':'')+(amt>0?'<div><span>Amount</span><span>KES '+esc(money(amt))+'</span></div>':'')+(pm.fee>0?'<div><span>Fee</span><span>KES '+esc(money(pm.fee))+'</span></div>':'')+((pm.md||pm.ts)?'<div><span>How</span><span>'+esc((pm.md||'')+(pm.ts?(pm.md?' · ':'')+stDate(pm.ts)+(pm.tm?', '+stTime(pm.tm):''):''))+'</span></div>':'')+(pm.code?'<div><span>Code</span><span>'+esc(pm.code)+'</span></div>':'')+'</div>';};let mo=b?(p?!!p.mo:true):false;
+    h.innerHTML='<div class="rdc"><b>Read from your message</b>'+(pm.pl?'<div><span>'+(pm.person?'Sent to':'Paid to')+'</span><span>'+esc(pm.pl)+'</span></div>':'')+(amt>0?'<div><span>Amount</span><span>'+CUR+' '+esc(money(amt))+'</span></div>':'')+(pm.fee>0?'<div><span>Fee</span><span>'+CUR+' '+esc(money(pm.fee))+'</span></div>':'')+((pm.md||pm.ts)?'<div><span>How</span><span>'+esc((pm.md||'')+(pm.ts?(pm.md?' · ':'')+stDate(pm.ts)+(pm.tm?', '+stTime(pm.tm):''):''))+'</span></div>':'')+(pm.code?'<div><span>Code</span><span>'+esc(pm.code)+'</span></div>':'')+'</div>';};let mo=b?(p?!!p.mo:true):false;
   const nt=q('#py-n'),grow=()=>{nt.style.height='auto';nt.style.height=Math.max(48,nt.scrollHeight)+'px';q('#py-nc').textContent=nt.value.length+' of 300';};
   nt.oninput=grow;setTimeout(grow,0);q('#py-a').addEventListener('input',()=>rd());rd();
   const mt=q('#py-mo'),dm=()=>{if(!mt)return;mt.classList.toggle('on',mo);mt.textContent=(mo?'✓ ':'')+'Also record in Money Out';mt.setAttribute('aria-pressed',String(mo));};dm();if(mt)mt.onclick=()=>{mo=!mo;dm();};
   const al=q('#py-all');if(al)al.onclick=()=>{q('#py-a').value=String(c.remaining);};
   const box=pfBox(q('#py-pf'),pfKey(pid),p,'Proof of payment',(m,hd,w)=>{if(!(numOf(q('#py-a').value)>0))q('#py-a').value=String(m.amount);if(hd)pkSet(q('#py-d'),ymd(m.ts));const gen=['M-Pesa payment','Bank payment','Card purchase'].includes(m.place);pm.pl=gen?'':m.place;pm.code=m.code||'';pm.fee=m.fee||0;pm.md=m.medium||'';pm.person=!!m.person;pm.ts=hd?m.ts:0;pm.tm=(w&&w.timed)?m.ts:0;
     if(!nt.value.trim()){let t;
-      if(b){const parts=[pm.md,pm.code,pm.fee>0?'fee KES '+money(pm.fee):''].filter(Boolean);t=(pm.pl?(m.person?'Sent to ':'Spent at ')+pm.pl:'Paid')+(parts.length?' ('+parts.join(', ')+')':'')+'. Counts as a payment on the loan from '+l.who+'.';}
+      if(b){const parts=[pm.md,pm.code,pm.fee>0?'fee '+CUR+' '+money(pm.fee):''].filter(Boolean);t=(pm.pl?(m.person?'Sent to ':'Spent at ')+pm.pl:'Paid')+(parts.length?' ('+parts.join(', ')+')':'')+'. Counts as a payment on the loan from '+l.who+'.';}
       else t=(pm.pl?'Paid to '+pm.pl:'')+(m.code?(pm.pl?' · ':'')+m.code:'');
       if(t){nt.value=t.slice(0,300);grow();}}
     rd();});
@@ -3696,17 +3806,17 @@ function openPayForm(l,p,opt){
 function lnStModel(l,iss){
   const c=lnCalc(l),b=l.side==='borrowed',K=money,rem=c.remaining;
   const pn=p=>{const r=l.pays.find(x=>x.id===p.id),f=pfRef(r),n=p.note||'';return f?(n.toUpperCase().includes(f)?n:n+(n?' · ':'')+f):(r&&r.pf?n+(n?' · ':'')+'proof on file':n);};
-  const rows=[[b?'Borrowed':'Lent','KES '+K(l.amount)],['Date',stDate(l.ts)]];
+  const rows=[[b?'Borrowed':'Lent',''+CUR+' '+K(l.amount)],['Date',stDate(l.ts)]];
   if(l.why)rows.push(['Why',l.why]);if(l.where)rows.push(['Where it went',l.where]);
-  if(l.rate>0)rows.push(['Interest',lnRate(l)],['Interest so far','KES '+K(c.interest)],['Total to pay back','KES '+K(c.total)]);
+  if(l.rate>0)rows.push(['Interest',lnRate(l)],['Interest so far',''+CUR+' '+K(c.interest)],['Total to pay back',''+CUR+' '+K(c.total)]);
   if(l.due)rows.push(['Pay back by',lnDueLab(l.due)]);
   if(pfRef(l)||l.pf)rows.push(['Proof of payment',pfRef(l)||'On file']);
-  {const spn=entries.filter(e=>e.fromLoan===l.id&&!e.lid).length,rt=lnRet(l);if(b&&(spn||rt>0)){rows.push(['Spent from this loan','KES '+K(lnSpent(l))]);if(rt>0)rows.push(['Unspent, returned','KES '+K(rt)]);rows.push(['Not yet spent','KES '+K(lnLeft(l))]);}}
-  rows.push(['Paid so far','KES '+K(c.paid)]);
+  {const spn=entries.filter(e=>e.fromLoan===l.id&&!e.lid).length,rt=lnRet(l);if(b&&(spn||rt>0)){rows.push(['Spent from this loan',''+CUR+' '+K(lnSpent(l))]);if(rt>0)rows.push(['Unspent, returned',''+CUR+' '+K(rt)]);rows.push(['Not yet spent',''+CUR+' '+K(lnLeft(l))]);}}
+  rows.push(['Paid so far',''+CUR+' '+K(c.paid)]);
   const m={title:(b?'Loan from ':'Loan to ')+l.who,tag:'Statement',sub:'To '+stDate(Date.now()),by:iss,blocks:[{k:'sum',rows}]};
   const ps=c.pays.slice().sort((x,y)=>x.ts-y.ts);
   if(ps.length)m.blocks.push(l.rate>0?{k:'tbl',title:'Payments',head:['Date','Note','Interest','Amount'],al:['l','l','r','r'],rows:ps.map(p=>[stDay(p.ts),pn(p),K(p.ip),K(p.amount)])}:{k:'tbl',title:'Payments',head:['Date','Note','Amount'],al:['l','l','r'],rows:ps.map(p=>[stDay(p.ts),pn(p),K(p.amount)])});
-  m.blocks.push({k:'key',lines:[c.done?'Paid off':(b?(iss?iss+' owes ':'I owe ')+l.who:l.who+' owes '+(iss||'me'))+' KES '+K(rem)]});
+  m.blocks.push({k:'key',lines:[c.done?'Paid off':(b?(iss?iss+' owes ':'I owe ')+l.who:l.who+' owes '+(iss||'me'))+' '+CUR+' '+K(rem)]});
   return m;
 }
 function lnRcModel(l,p,iss){
@@ -3717,12 +3827,12 @@ function lnRcModel(l,p,iss){
   const loanRows=[['Loan from',b?l.who:me],['Loaned to',b?me:l.who],['Date of issue',stDate(l.ts)],['Reason for loan',l.why||'Not given']];
   if(l.rate>0)loanRows.push(['Interest',lnRate(l)]);
   const rows=[['Paid from',b?me:l.who],['Paid to',b?l.who:me]];
-  if(full.ip>0)rows.push(['Towards interest','KES '+K(full.ip)],['Towards the loan','KES '+K(full.pp)]);
-  rows.push(['Balance','KES '+K(c.remaining)],['Date and time',stDate(p.ts)+', '+stTime(p.ts)],['Medium',rec.md||l.medium]);
+  if(full.ip>0)rows.push(['Towards interest',''+CUR+' '+K(full.ip)],['Towards the loan',''+CUR+' '+K(full.pp)]);
+  rows.push(['Balance',''+CUR+' '+K(c.remaining)],['Date and time',stDate(p.ts)+', '+stTime(p.ts)],['Medium',rec.md||l.medium]);
   const rf=pfRef(rec);if(rf)rows.push(['Reference number',rf]);
   rows.push(['Receipt number',no]);if(p.note)rows.push(['Note',p.note]);
-  const m={title:'Loan payment receipt',tag:'Receipt',sub:'',by:iss,badge:'Payment '+n+(c.done?' · Loan fully paid':' · KES '+K(c.remaining)+' still to pay'),blocks:[{k:'sec',text:'The loan'},{k:'sum',rows:loanRows},{k:'sec',text:'This payment'},{k:'big',label:'Amount paid',text:'KES '+K(p.amount)},{k:'sum',rows}]};
-  m.blocks.push({k:'key',lines:[c.done?'Loan fully paid':(b?(iss?iss+' owes ':'I owe ')+l.who:l.who+' owes '+(iss||'me'))+' KES '+K(c.remaining)]});
+  const m={title:'Loan payment receipt',tag:'Receipt',sub:'',by:iss,badge:'Payment '+n+(c.done?' · Loan fully paid':' · '+CUR+' '+K(c.remaining)+' still to pay'),blocks:[{k:'sec',text:'The loan'},{k:'sum',rows:loanRows},{k:'sec',text:'This payment'},{k:'big',label:'Amount paid',text:''+CUR+' '+K(p.amount)},{k:'sum',rows}]};
+  m.blocks.push({k:'key',lines:[c.done?'Loan fully paid':(b?(iss?iss+' owes ':'I owe ')+l.who:l.who+' owes '+(iss||'me'))+' '+CUR+' '+K(c.remaining)]});
   return m;
 }
 function moveSpaceToLoan(sp){
@@ -3759,12 +3869,12 @@ function openAdd(){
     const o=e.target.closest('.opt');if(e.target.id==='cx'){closeSheet();return;}if(!o)return;
     const k=o.dataset.k;
     if(k==='photo'){closeSheet();noLockOnce();$('#photoIn').value='';$('#photoIn').click();}
-    else if(k==='manual'){openForm({draft:blankDraft('Cash'),source:'manual'});}
+    else if(k==='manual'){openForm({draft:blankDraft(MEDIA_UI.includes('Cash')?'Cash':''),source:'manual'});}
     else openPaste(k,'');
   };
 }
 
-function blankDraft(medium){return {amount:'',fee:0,place:'',medium:medium||'M-Pesa',ts:Date.now(),reason:'',code:'',source:'manual'};}
+function blankDraft(medium){return {amount:'',fee:0,place:'',medium:medium||defMed(),ts:Date.now(),reason:'',code:'',source:'manual'};}
 
 function openPaste(kind,prefill,notice){
   const s=openSheet('<h2>'+(kind==='Bank'?'Bank message':'Paste a message')+'</h2>'
@@ -3862,7 +3972,7 @@ async function openForm(o){
    +(o.label?'<div class="note">'+esc(o.label)+'</div>':'')
    +(o.note?'<div class="note warn">'+esc(o.note)+'</div>':'')
    +(dup?'<div class="note '+(dup.exact?'err':'warn')+'">'+(dup.exact?'This message is already saved: ':'Possible duplicate of ')+esc(dup.e.place||'an entry')+', '+esc(fmt(tot(dup.e)))+'.</div>':'')
-   +'<div class="fs"><div class="fsh">How much</div><div class="two"><div><label for="f-amt">Amount (KES)</label><input id="f-amt" inputmode="decimal" autocomplete="off"></div>'
+   +'<div class="fs"><div class="fsh">How much</div><div class="two"><div><label for="f-amt">Amount ('+CUR+')</label><input id="f-amt" inputmode="decimal" autocomplete="off"></div>'
    +'<div><label for="f-fee">Transaction cost</label><input id="f-fee" inputmode="decimal" autocomplete="off"></div></div>'
    +'<div class="ops" id="f-ops">'+['+','−','×','÷'].map(o2=>'<button type="button" data-op="'+o2+'" aria-label="'+({'+':'Plus','−':'Minus','×':'Times','÷':'Divide'})[o2]+'">'+o2+'</button>').join('')+'</div><div class="calcline" id="f-calc" aria-live="polite"></div>'
    +'<div class="muted" style="margin-top:4px">Transaction costs count towards what you spent. You can type sums such as 1500+29.</div></div>'
@@ -3871,7 +3981,7 @@ async function openForm(o){
    +'<datalist id="dl-p">'+places.map(p=>'<option value="'+esc(p)+'">').join('')+'</datalist>'
    +'<label for="f-why">Reason</label><textarea id="f-why" class="fwhy" rows="2" autocomplete="off" placeholder="Why did you spend this?"></textarea>'
    +'</div>'
-   +'<div class="fs"><div class="fsh">How and when</div><label>Medium</label><div class="chips" id="f-med">'+MEDIA.map(m=>'<button type="button" class="chip'+(m===d.medium?' on':'')+'" data-m="'+m+'">'+m+'</button>').join('')+'</div>'
+   +'<div class="fs"><div class="fsh">How and when</div><label>Medium</label><div class="chips" id="f-med">'+mediaList(d.medium).map(m=>'<button type="button" class="chip'+(m===d.medium?' on':'')+'" data-m="'+m+'">'+m+'</button>').join('')+'</div>'
    +lnYesNoHtml(d,ex)+'<label>Who bears this cost</label><div class="chips" id="f-bear">'+[['mine','Mine'],['shared','Shared'],['covered','Covered']].map(x=>'<button type="button" class="chip" data-b="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'
    +'<div class="muted" style="margin-top:4px">Shared splits it with others. Covered means someone else paid.</div><div id="f-bx"></div>'
    +'<label for="f-when">Date and time</label>'+pkField('f-when','datetime','')+'</div>'
@@ -3892,7 +4002,7 @@ async function openForm(o){
     const tog=(c,fn)=>c.onclick=e=>{const b=e.target.closest('[data-v],[data-y]');if(!b)return;fn(b.dataset.v!==undefined?b.dataset.v:b.dataset.y);c.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));};
     const lnNote=()=>{const nt=q('#fl-lnote');if(!nt)return;const l=(lnYes&&lnSel&&lnSel!=='new'&&lnSel!=='own')?loans.find(x=>x.id===lnSel):null;if(!l){nt.hidden=true;return;}
       const a=evalExpr(q('#f-amt').value.trim()),left=lnLeft(l,ex&&ex.id);if(!(a>0)){nt.hidden=true;return;}
-      const after=r2(left-a);nt.textContent=after>=0?'After this entry, KES '+money(after)+' of this loan is not yet spent.':'This is KES '+money(-after)+' more than what is left of this loan (KES '+money(left)+'). You can still save it.';nt.hidden=false;};
+      const after=r2(left-a);nt.textContent=after>=0?'After this entry, '+CUR+' '+money(after)+' of this loan is not yet spent.':'This is '+CUR+' '+money(-after)+' more than what is left of this loan ('+CUR+' '+money(left)+'). You can still save it.';nt.hidden=false;};
     const bearEls=[q('#f-bear').previousElementSibling,q('#f-bear'),q('#f-bear').nextElementSibling,q('#f-bx')],freqS=q('#f-freq').closest('.fs'),plEls=[q('#f-placel'),q('#f-place'),q('#f-pp')],whyEl=q('#f-why');
     const applyMode=()=>{const pay=lnKind==='loan'&&lnAct==='pay',lent=lnKind==='lent';bearEls.forEach(x=>{if(x)x.hidden=pay||lent;});if(freqS)freqS.hidden=pay||lent;plEls.forEach(x=>{if(x)x.hidden=lent;});{const cvn=q('#fl-cv');if(cvn)cvn.hidden=!(pay||lent);}whyEl.placeholder=lent?'Why did you lend it?':(pay?'A note about this payment':'Why did you spend this?');};
     tog(fl,v=>{lnKind=v==='1'?'loan':(v==='2'?'lent':'no');lnYes=lnKind==='loan';q('#f-lnb').hidden=!lnYes;const lt=q('#f-lent');if(lt)lt.hidden=lnKind!=='lent';applyMode();lnNote();});
@@ -3919,15 +4029,15 @@ async function openForm(o){
     const pe=q('#f-people'),ms=q('#f-myshare'),se=q('#f-sent');
     const msv=ms&&ms.value.trim()!==''?evalExpr(ms.value):0,snv=se&&se.value.trim()!==''?evalExpr(se.value):0,sn=isNaN(snv)?0:snv;
     const sp=split({amount:a,fee:f,bear,people:pe?Number(pe.value):2,myShare:isNaN(msv)?0:msv,feeMine,sent:sn});
-    el.textContent='Your share: KES '+nf2(sp.mine);
+    el.textContent='Your share: '+CUR+' '+nf2(sp.mine);
     if(ss){const si=bear==='covered'?sentInfo({amount:a,fee:f,bear,feeMine,sent:sn}):null;
       ss.innerHTML=si?'<div class="sm"><span>Spent on the purchase</span><span>'+nf2(a)+'</span></div><div class="sm"><span>Transaction cost'+(feeMine?' (yours)':'')+'</span><span>'+nf2(f)+'</span></div>'
-        +(si.short>0?'<div class="sm t w"><span>Short by</span><span>'+nf2(si.short)+'</span></div><div class="sentnote w">You spent KES '+nf2(si.short)+' more than was sent. This is your own money, so it is counted as yours.</div>'
+        +(si.short>0?'<div class="sm t w"><span>Short by</span><span>'+nf2(si.short)+'</span></div><div class="sentnote w">You spent '+CUR+' '+nf2(si.short)+' more than was sent. This is your own money, so it is counted as yours.</div>'
           :'<div class="sm t"><span>Left over</span><span>'+nf2(si.left)+'</span></div><div class="sentnote">'+(si.left>0?'Not owed to anyone. It is just recorded so every cent is accounted for.':'Exactly what was sent was spent.')+'</div>'):'';}
   }
   function showCalc(){
     const parts=[];
-    [['#f-amt',''],['#f-fee','Cost ']].forEach(x=>{const v=q(x[0]).value;if(/.[+\-−×÷*\/xX]/.test(v)){const r=evalExpr(v);parts.push(x[1]+(isNaN(r)?'check the sum':'= KES '+nf2(r)));}});
+    [['#f-amt',''],['#f-fee','Cost ']].forEach(x=>{const v=q(x[0]).value;if(/.[+\-−×÷*\/xX]/.test(v)){const r=evalExpr(v);parts.push(x[1]+(isNaN(r)?'check the sum':'= '+CUR+' '+nf2(r)));}});
     q('#f-calc').textContent=parts.join(' · ');updateYours();
   }
   ['#f-amt','#f-fee'].forEach(id=>{const el=q(id);el.addEventListener('focus',()=>{lastF=el;});el.addEventListener('input',showCalc);});
@@ -3938,7 +4048,7 @@ async function openForm(o){
     const bx=q('#f-bx');
     if(bear==='mine'){bx.innerHTML='';return;}
     const sh=bear==='shared';
-    bx.innerHTML=(sh?'<div class="two"><div><label for="f-people">Shared between (people)</label><input id="f-people" inputmode="numeric" autocomplete="off"></div><div><label for="f-myshare">Or my share (KES)</label><input id="f-myshare" inputmode="decimal" autocomplete="off" placeholder="Equal split"></div></div>':'')
+    bx.innerHTML=(sh?'<div class="two"><div><label for="f-people">Shared between (people)</label><input id="f-people" inputmode="numeric" autocomplete="off"></div><div><label for="f-myshare">Or my share ('+CUR+')</label><input id="f-myshare" inputmode="decimal" autocomplete="off" placeholder="Equal split"></div></div>':'')
       +'<label for="f-who">'+(sh?'Shared with':'Covered by')+' (optional)</label><input id="f-who" autocomplete="off" placeholder="'+(sh?'Names or a note':'Who covered it?')+'">'
       +(sh?'':'<div class="sentbox"><label for="f-sent">How much was sent to you? (optional)</label><input id="f-sent" inputmode="decimal" autocomplete="off" placeholder="Leave empty if nothing was sent"><div id="f-ss" aria-live="polite"></div></div>')
       +'<label>Transaction cost</label><div class="chips" id="f-fm"><button type="button" class="chip" data-f="with">'+(sh?'Shared too':'Covered too')+'</button><button type="button" class="chip" data-f="mine">Mine alone</button></div><div class="calcline" id="f-yours" aria-live="polite"></div>';
@@ -3999,7 +4109,7 @@ async function openForm(o){
       const sbn=q('#f-save'),md=MEDIA.includes(medium)?medium:'Cash',note=q('#f-why').value.trim().slice(0,300),nid=uid();let lo=null,lw='';
       if(lnKind==='lent'){lw=q('#fl-lwho').value.trim();if(!lw){err('Say who has it.');q('#fl-lwho').focus();return;}}
       else{lo=payPick?loans.find(x=>x.id===payPick):null;if(!lo){err('Choose which loan you are paying.');return;}
-        const c=lnCalc(lo);if(amount>c.remaining+0.004){err('That is more than you still owe on this loan (KES '+money(c.remaining)+').');return;}}
+        const c=lnCalc(lo);if(amount>c.remaining+0.004){err('That is more than you still owe on this loan ('+CUR+' '+money(c.remaining)+').');return;}}
       {const dd=dupFor({code:d.code||'',amount,ts},ex?ex.id:null);if(dd&&dd.exact){err('This message is already saved.');return;}}
       if(sbn.dataset.b)return;sbn.dataset.b='1';
       let pf=false;let pb=o.blob||null;if(!pb&&ex&&ex.img)pb=await getPhoto(ex.id);
@@ -4359,6 +4469,7 @@ function renderSettings(){
   const op=openingGet();
   el.innerHTML='<div class="sect">Appearance</div><div class="card"><div class="chips" id="st-th">'+[['auto','Automatic'],['light','Light'],['dark','Dark']].map(a=>'<button type="button" class="chip'+(th===a[0]?' on':'')+'" data-th="'+a[0]+'">'+a[1]+'</button>').join('')+'</div><div class="muted" style="margin-top:8px">Dark is the usual look. Automatic follows your phone or computer.</div><div class="sect" style="margin:18px 0 8px">Cards in dark mode</div><div class="chips" id="st-cd">'+[['glass','Glass'],['graphite','Graphite']].map(a=>'<button type="button" class="chip'+(cardsGet()===a[0]?' on':'')+'" data-cd="'+a[0]+'">'+a[1]+'</button>').join('')+'</div><div class="muted" style="margin-top:8px">Glass is lighter, with a fine edge. Graphite is plain dark grey. Light mode keeps its grey cards.</div>'+(isLightNow()?'<div class="muted" id="st-cdn" style="margin-top:8px;color:var(--accent-ink);font-weight:600">You are in light mode now, so you will not see this change. Switch to Dark above to try it.</div>':'')+'<div class="sect" style="margin:18px 0 8px">Glow on the day you are reading</div><div class="chips" id="st-gl">'+[['on','On'],['off','Off']].map(a=>'<button type="button" class="chip'+(glowGet()===a[0]?' on':'')+'" data-gl="'+a[0]+'">'+a[1]+'</button>').join('')+'</div><div class="muted" style="margin-top:8px">A soft green wash on the day in view, in Money Out. The other days stay flat. Works in light and dark.</div></div>'
     
+   +'<div class="sect">Region</div><div class="card"><b id="st-rgl">'+esc(regLabel())+'</b><div class="muted" style="margin:4px 0 10px">Your currency follows your region. Spending in another currency? Use Convert money in the calculator.</div><button type="button" class="btn" id="st-rg">Change region</button></div>'
    +'<div class="sect">When Twimali opens</div><div class="card" id="st-op">'+[['full','Full animation','About 12 seconds. The three colours pour into the head and make it, then the name, then the flash.'],['name','Twimali words','The whole name, with the head as the dot of the first i, in plain black on light, white on dark, then the flash. About 3 seconds.']].map(a=>'<button type="button" class="opc'+(op===a[0]?' on':'')+'" data-op="'+a[0]+'" role="radio" aria-checked="'+(op===a[0])+'"><span class="rd"></span><span><b>'+a[1]+'</b><small>'+a[2]+'</small></span></button>').join('')+'<div class="muted" style="margin-top:8px">The soft olive flash happens in both. Tap the screen at any time to skip. The very first time you open Twimali, you always see the full animation.</div></div>'
    +'<div class="sect">Twimali Long</div><div class="card">'+st+'<button type="button" class="btn" id="st-pl">See plans</button><button type="button" class="btn" id="st-py">Your payments</button><button type="button" class="btn" id="st-rs">Restore my plan</button><button type="button" class="link" id="st-oc">O.C?</button></div>'
    +'<div class="sect">Security</div><div class="card"><button type="button" class="btn" id="st-pin">PIN lock · '+(pin?'on':'off')+'</button><div class="muted" style="margin-top:8px">Asks for a PIN when you open Twimali.</div></div>'
@@ -4370,7 +4481,7 @@ function renderSettings(){
     const gl=e.target.closest('[data-gl]');if(gl){glowSet(gl.dataset.gl);renderSettings();return;}
     const opb=e.target.closest('[data-op]');if(opb){openingSet(opb.dataset.op);renderSettings();return;}
     const b=e.target.closest('button[id]');if(!b)return;
-    const f={'st-pl':openPayments,'st-li':openLongInfo,'st-py':openPayList,'st-rs':openRestore,'st-oc':openOwner,'st-pin':openPinMenu,'st-csv':exportCsv,'st-bkn':openBackupNow,'st-bk':()=>backup(true),'st-bk2':()=>backup(false),'st-res':pickRestore,'st-wel':()=>showWelcome(false),'st-g1':()=>openGuide('money',0),'st-g2':()=>openGuide('spaces',0),'st-pv':openPrivacy}[b.id];
+    const f={'st-pl':openPayments,'st-li':openLongInfo,'st-py':openPayList,'st-rs':openRestore,'st-oc':openOwner,'st-pin':openPinMenu,'st-csv':exportCsv,'st-bkn':openBackupNow,'st-bk':()=>backup(true),'st-bk2':()=>backup(false),'st-res':pickRestore,'st-wel':()=>showWelcome(false),'st-rg':openRegion,'st-g1':()=>openGuide('money',0),'st-g2':()=>openGuide('spaces',0),'st-pv':openPrivacy}[b.id];
     if(f)f();
   };
 }
@@ -4527,7 +4638,7 @@ $('#restoreIn').addEventListener('change',async e=>{
 
 function openBudgets(){
   const s=openSheet('<h2>Monthly budgets</h2><div class="muted">Set a limit for each level, or leave it empty for no limit.</div>'
-   +IMPKEYS.map(k=>'<label for="b-'+k+'"><i class="dot" style="background:'+IMP[k].c+'"></i>'+IMP[k].label+' (KES per month)</label><input id="b-'+k+'" inputmode="decimal" autocomplete="off">').join('')
+   +IMPKEYS.map(k=>'<label for="b-'+k+'"><i class="dot" style="background:'+IMP[k].c+'"></i>'+IMP[k].label+' ('+CUR+' per month)</label><input id="b-'+k+'" inputmode="decimal" autocomplete="off">').join('')
    +'<div class="err" id="b-err"></div><button class="btn pri" id="b-save">Save budgets</button><button class="btn" id="cx">Cancel</button>');
   IMPKEYS.forEach(k=>{s.querySelector('#b-'+k).value=budgets[k]>0?budgets[k]:'';});
   s.querySelector('#cx').onclick=closeSheet;
@@ -4545,11 +4656,11 @@ function openRecurring(){
   s.onclick=e=>{const r=e.target.closest('.row');if(r){openRecForm(recurring.find(x=>x.id===r.dataset.id));return;}if(e.target.id==='ra')openRecForm(null);else if(e.target.id==='cx')closeSheet();};
 }
 function openRecForm(r){
-  let imp=r?(r.imp||''):'',medium=r?r.medium:'M-Pesa';
+  let imp=r?(r.imp||''):'',medium=r?r.medium:defMed();
   const s=openSheet('<h2>'+(r?'Edit recurring payment':'New recurring payment')+'</h2>'
    +'<label for="r-place">Item or place</label><input id="r-place" autocomplete="off" placeholder="Rent">'
-   +'<div class="two"><div><label for="r-amt">Usual amount (KES)</label><input id="r-amt" inputmode="decimal" autocomplete="off"></div><div><label for="r-day">Day of the month</label><input id="r-day" inputmode="numeric" autocomplete="off" placeholder="1"></div></div>'
-   +'<label>Medium</label><div class="chips" id="r-med">'+MEDIA.map(m=>'<button type="button" class="chip" data-m="'+m+'">'+m+'</button>').join('')+'</div>'
+   +'<div class="two"><div><label for="r-amt">Usual amount ('+CUR+')</label><input id="r-amt" inputmode="decimal" autocomplete="off"></div><div><label for="r-day">Day of the month</label><input id="r-day" inputmode="numeric" autocomplete="off" placeholder="1"></div></div>'
+   +'<label>Medium</label><div class="chips" id="r-med">'+mediaList(medium).map(m=>'<button type="button" class="chip" data-m="'+m+'">'+m+'</button>').join('')+'</div>'
    +'<label>Importance</label><div class="chips" id="r-imp">'+IMPKEYS.map(k=>'<button type="button" class="chip" data-k="'+k+'">'+IMP[k].label+'</button>').join('')+'<button type="button" class="chip" data-k="">Not sorted</button></div>'
    +'<label for="r-why">Reason</label><input id="r-why" autocomplete="off" placeholder="Why do you pay this?">'
    +'<div class="muted" style="margin-top:8px">You’ll be reminded each month from the next due date.</div><div class="err" id="r-err"></div>'
