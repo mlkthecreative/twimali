@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-dFwjo9Q/nSGCc/Zk+wlDh0GD7R6WxFTgB+OjBAYcDqk=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-7ejnUcx/tRGIjglj0bi1mYUovQxN6zZcQ5tGUDpwMd8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -922,6 +922,12 @@ mark.hl-g{background:var(--hl-g)}mark.hl-p{background:var(--hl-p)}mark.hl-b{back
 .rpd summary{padding:10px 12px;cursor:pointer;color:var(--accent);font-weight:600;font-size:calc(14px*var(--fs,1))}
 .rpd ul{margin:0;padding:0 14px 8px 30px;font-size:calc(14px*var(--fs,1));line-height:1.55;color:var(--muted)}
 .rpd .rpnb{padding:0 14px 12px;font-size:calc(13px*var(--fs,1));color:var(--muted)}
+
+.gst{margin:18px 0 8px;padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,var(--accent-soft),transparent 70%),var(--card)}
+.gst .h{display:flex;gap:12px;align-items:center}.gst .h img{width:44px;height:44px;border-radius:12px;flex:0 0 auto}.gst .h b{display:block;font-size:calc(17px*var(--fs,1))}.gst .h small{color:var(--muted);font-size:calc(13.5px*var(--fs,1))}
+.gst ul{margin:12px 0 4px;padding-left:20px;color:var(--muted);font-size:calc(14px*var(--fs,1));line-height:1.55}
+.gst .nt{font-size:calc(13px*var(--fs,1));color:var(--muted);margin-top:8px}
+.ins ol{padding-left:20px;line-height:1.7;font-size:calc(15px*var(--fs,1))}.ins .k{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--line);font-weight:700}
 /* build 65 */
 .ph4{margin:16px 0 6px;font-size:calc(12.5px*var(--fs,1));letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .pyh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--line);margin-top:6px}
@@ -2559,8 +2565,14 @@ function renderSpaceList(el){
     const c=spCalc(sp),sm=spSummary(sp,c);
     h+='<button type="button" class="spc" data-open="'+esc(sp.id)+'"><div class="t">'+esc(sp.name)+'</div><div class="s">'+esc(typeLabel(sp))+' · '+esc(spIsJoiner(sp)?'Shared by '+nmOf(sp,'o'):sp.members.map(m=>m.name).join(', '))+'</div>'+(sm.bar!==null?'<div class="shbar"><i style="width:'+sm.bar+'%"></i></div>':'')+'<div class="n">'+esc(sm.text)+'</div></button>';
   }
+  if(isGuest()&&spaces.length){const inst=matchMedia('(display-mode: standalone)').matches;
+    h+='<div class="gst"><div class="h"><img src="icon-192.png" alt=""><span><b>Want this for your own money?</b><small>Twimali is free to start. No sign-up.</small></span></div>'
+     +'<ul><li>See where your money goes each day</li><li>Read M-Pesa messages and receipts for you</li><li>Keep track of what people owe you</li></ul>'
+     +(inst?'':'<button type="button" class="btn pri" data-gi="inst">Install Twimali</button>')+'<button type="button" class="btn'+(inst?' pri':'')+'" data-gi="full">Start using it here</button>'
+     +'<div class="nt">'+(spaces.length>1?'Your trips stay':'Your trip stays')+' right here either way.</div></div>';}
   if(!isGuest())h+='<button type="button" class="btn pri" data-sh="new">New space</button><div class="shnote">Spaces live on this phone. Open a space and tap Invite to share it online. Each person gets their own private link.</div>';
   el.innerHTML=h;
+  el.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>b.dataset.gi==='inst'?installApp():leaveGuest());
 }
 function rowOf(sp,i,withDate){
   const d=new Date(i.ts),time=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),dt=withDate?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · '+time:time;
@@ -3038,6 +3050,23 @@ const spIsJoiner=sp=>!!(sp.on&&sp.on.owner===false);
 const GKEY='wiw.guest.v1';
 const isGuest=()=>{try{return localStorage.getItem(GKEY)==='1';}catch(e){return false;}};
 const freshDevice=()=>!isGuest()&&!entries.length&&!loans.length&&!ideas.length&&!spaces.some(x=>!x.on);
+
+let bipEv=null;
+addEventListener('beforeinstallprompt',e=>{if(isGuest())e.preventDefault();bipEv=e;});
+addEventListener('appinstalled',()=>{bipEv=null;if(isGuest())toast('Twimali is installed. Look for the giraffe on your home screen.');});
+function installApp(){
+  if(bipEv){const e=bipEv;bipEv=null;try{e.prompt();(e.userChoice||Promise.resolve({})).then(r=>{if(r&&r.outcome==='dismissed')bipEv=null;}).catch(()=>{});return;}catch(x){}}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  openSheet('<h2>Install Twimali</h2><div class="muted">Your browser didn’t offer the install button, so do it from its menu:</div><div class="ins"><ol>'
+   +(ios?'<li>Tap <b>Share</b> at the bottom of Safari.</li><li>Tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The giraffe appears on your home screen.</li>'
+        :'<li>Tap <span class="k">⋮</span> at the top or bottom of Chrome.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Install</b>. The giraffe appears on your home screen.</li>')
+   +'</ol></div>'+(ios?'':'<div class="muted">On an iPhone: tap Share, then Add to Home Screen.</div>')+'<button type="button" class="btn pri" id="in-x" style="margin-top:12px">Got it</button>');
+  const b=document.getElementById('in-x');if(b)b.onclick=closeSheet;
+}
+function leaveGuest(){
+  try{localStorage.removeItem(GKEY);}catch(e){}
+  renderSide();showPage('shared');toast('Twimali is all yours. Your trip is under Shared expense.');
+}
 function setGuest(){try{localStorage.setItem(GKEY,'1');}catch(e){}renderSide();}
 const spOrg=sp=>spIsJoiner(sp)?'o':'me';
 const spCid=(sp,id)=>id==='me'?(spIsJoiner(sp)?sp.on.cid:'o'):id;
@@ -5108,7 +5137,7 @@ function openGuide(key,i){
   const ab=s.querySelector('#gd-a');if(ab)ab.onclick=a.go;
 }
 
-const TW_BUILD=66;
+const TW_BUILD=67;
 function techInfo(){
   const ua=navigator.userAgent,br=(ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/)||[]),bn={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[br[1]]||'a browser';
   const os=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iPhone or iPad':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'another system';
