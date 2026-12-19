@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-3JCf8pcxVYS2tV21MEmQu1XDzm7dEvEt9P8y7VV5aU0=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-YEaCnh3e2FsYCyp39wU2swy9Q2tt7RduMfcrh3q12g8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -908,6 +908,39 @@ mark.hl-g{background:var(--hl-g)}mark.hl-p{background:var(--hl-p)}mark.hl-b{back
 :root:not([data-glow=off]) .pxr.on{background-image:var(--glow)}
 @media (prefers-reduced-motion:reduce){.pxr,.pxl,.pxc,.lhero,.llst{transition:none}.pdm{transform:none}}
 
+
+/* build 65 */
+.ph4{margin:16px 0 6px;font-size:calc(12.5px*var(--fs,1));letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.pyh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--line);margin-top:6px}
+.pyh b{display:block;font-size:calc(17px*var(--fs,1))}.pyh small{color:var(--muted);font-size:calc(13.5px*var(--fs,1));line-height:1.35}.pyp{font-size:calc(24px*var(--fs,1));font-weight:800;white-space:nowrap}
+.pm{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;color:var(--ink);font:inherit;cursor:pointer}
+.pm.pmM{background:linear-gradient(135deg,rgba(43,179,140,.16),rgba(43,179,140,.04));border-color:rgba(43,179,140,.35)}
+.pm.pmC{background:linear-gradient(135deg,rgba(120,140,230,.18),rgba(120,140,230,.04));border-color:rgba(120,140,230,.35)}
+.pm.pmM.on{border-color:#2bb38c;box-shadow:0 0 0 1px #2bb38c inset}.pm.pmC.on{border-color:#8796e8;box-shadow:0 0 0 1px #8796e8 inset}
+.pm .t{flex:1;min-width:0}.pm .t b{display:block;font-size:calc(16px*var(--fs,1))}.pm .t small{display:block;color:var(--muted);font-size:calc(13.5px*var(--fs,1));line-height:1.35}
+.pmr{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.pmM.on .pmr{border-color:#2bb38c;background:#2bb38c}.pmC.on .pmr{border-color:#8796e8;background:#8796e8}.pm.on .pmr::after{content:'✓';color:#fff;font-size:13px;font-weight:800}
+.mi{width:44px;height:44px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.pmM .mi{background:rgba(43,179,140,.22);color:#1f9a76}.pmC .mi{background:rgba(120,140,230,.22);color:#6475d6}
+:root[data-theme=dark] .pmM .mi{color:#2bb38c}:root[data-theme=dark] .pmC .mi{color:#9aa6f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pmM .mi{color:#2bb38c}:root:not([data-theme=light]) .pmC .mi{color:#9aa6f0}}
+.mi svg{width:26px;height:26px}
+.ways{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ways span{font-size:calc(11.5px*var(--fs,1));font-weight:700;padding:3px 8px;border-radius:999px;background:var(--line);color:var(--muted)}
+.pbig{margin-top:14px;padding:16px;font-size:calc(18px*var(--fs,1))}
+.ddh{text-align:center;padding:4px 0 6px}.ddh b{font-size:calc(18px*var(--fs,1));display:block}.ddh small{color:var(--muted);font-size:calc(13px*var(--fs,1))}
+.pk .cd.sh{position:relative}.pk .cd.sh i{background:rgb(217,150,63);position:absolute;bottom:4px}.pk .cd.sel.sh i{background:var(--btn-ink)}
+.ddsame{display:block;width:100%;margin:4px 0 8px;padding:11px;border-radius:12px;border:1px dashed var(--edge);background:none;color:var(--ink);font:inherit;font-size:calc(15px*var(--fs,1))}
+.ddsame.on{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
+.ddnx{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--edge);font-size:calc(13.5px*var(--fs,1));color:var(--muted)}
+.ddnx .r{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.ddnx .r span{padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font-weight:600}
+.ddnx .r span.mv{background:rgba(217,150,63,.18);color:rgb(190,125,45)}
+.pk .cmo small{font-size:calc(11px*var(--fs,1));color:var(--muted);font-weight:500}.pk .cmo.sel small{color:var(--btn-ink)}
+.pk .cmo:disabled{opacity:.35}
+.rpto{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:calc(14px*var(--fs,1));line-height:1.4;overflow-wrap:anywhere}
+.rpf textarea{width:100%;min-height:110px;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px;font:inherit;resize:vertical}
+.rpck{display:flex;gap:8px;align-items:center;margin-top:12px}.rpck input{width:auto;margin:0}
+.tech{font-family:ui-monospace,monospace;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--muted);line-height:1.5;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tech[hidden]{display:none}
 /* build 60 */
 @media (min-width:600px) and (max-width:899px){.wrap{max-width:none;padding-left:28px;padding-right:28px}#settingsBody{max-width:none}.sheet{max-width:none;width:calc(100% - 48px)}.sheet.nfull{width:100%}.wslide.regs{max-width:none}.regb .wgo{max-width:none}}
 .anz{margin:10px auto 0;color:var(--muted);font-size:calc(14px*var(--fs,1));text-align:center}.anz[hidden]{display:none}.anz b{color:var(--ink);font-weight:600}
@@ -2018,11 +2051,11 @@ function navHtml(){
   let h=g?'':'<div class="drm"><button type="button" class="drb'+(page==='home'?' on':'')+'" data-p="home">Money Out</button><button type="button" class="drx" data-tog="mo" aria-label="Show Yours, Breakdown and Guide" aria-expanded="'+open+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drsub" id="drsub"'+(open?'':' hidden')+'>'+subHtml()+'</div>';
   h+=(g?all.filter(a=>a[0]==='shared'):all).map(a=>'<button type="button" class="drb'+(page===a[0]?' on':'')+'" data-p="'+a[0]+'">'+a[1]+'</button>').join('');
   if(!g)h+='<div class="drsep"></div><button type="button" class="drb" data-x="pay"><span>Twimali Long</span><span class="drs">'+esc(planShort())+'</span></button><button type="button" class="drb'+(page==='settings'?' on':'')+'" data-p="settings">Settings</button>';
-  h+=(g?'<div class="drsep"></div>':'')+'<button type="button" class="drb" data-x="risks">Your data and risks</button>';
+  h+=(g?'<div class="drsep"></div>':'')+'<button type="button" class="drb" data-x="risks">Your data and risks</button><button type="button" class="drb" data-x="report">Report a problem or ask</button>';
   return h;
 }
 function navTog(b){const sb=b.closest('.drp,#side').querySelector('.drsub');if(!sb)return;moOpen=sb.hidden;sb.hidden=!moOpen;b.setAttribute('aria-expanded',String(moOpen));}
-function navGo(b){const x=b.dataset.x;if(x==='risks')openRisks();else if(x==='pay')openPayments();else if(x==='yours')openYours();else if(x==='guide')openGuide('money',0);else showPage(b.dataset.p);}
+function navGo(b){const x=b.dataset.x;if(x==='risks')openRisks();else if(x==='report')openReport();else if(x==='pay')openPayments();else if(x==='yours')openYours();else if(x==='guide')openGuide('money',0);else showPage(b.dataset.p);}
 function renderAside(list){
   const el=$('#aside');if(!el)return;
   if(page!=='home'||!list||!list.length){el.innerHTML='';return;}
@@ -2383,16 +2416,16 @@ function openPerson(sp,id){
   const pdd=sp.dd||1,u0=dKey(row.until);
   const s=openSheet('<h2>'+esc(m.name)+'</h2><div class="muted">Their own settings in '+esc(sp.name)+'. Nobody else changes.</div>'
    +'<label for="pp-a">Amount each month ('+CUR+')</label><input id="pp-a" inputmode="decimal" autocomplete="off" value="'+esc(String(row.mo||''))+'">'
-   +'<label for="pp-d">Their payment is due on</label><select id="pp-d" class="ppsel">'+ddOpts(m.dd||0,pdd)+'</select>'
-   +'<label for="pp-u">Paid until</label><select id="pp-u" class="ppsel">'+untilOpts(row.dd,u0)+'</select>'
+   +'<label for="pp-d">Their payment is due on</label>'+ddField('pp-d',m.dd&&m.dd!==pdd?m.dd:0,pdd)
+   +'<label for="pp-u">Paid until</label>'+untilField('pp-u',row.dd,u0)
    +'<div class="gok" style="margin-top:6px">The last day their money covers, as of today. Payments you record from now on move it forward a month at a time.</div>'
    +'<label for="pp-e">Stopped paying (optional)</label><select id="pp-e" class="ppsel"><option value="">Still in the plan</option>'+ms.map(k=>'<option value="'+k+'"'+(k===row.en?' selected':'')+'>'+esc(monLab(k))+'</option>').join('')+'</select>'
    +'<div class="pst"><div><small>Next due</small><b>'+esc(dLabY(row.next))+'</b></div><div><small>'+(row.arrears<-0.004?'Ahead':'Behind')+'</small><b'+(row.arrears>0.004?' class="neg"':'')+'>'+(Math.abs(row.arrears)<0.005?'Nothing':CUR+' '+money(Math.abs(row.arrears)))+'</b>'+(row.behind?'<small>'+(row.behind===1?'1 month':row.behind+' months')+'</small>':'')+'</div></div>'
    +'<div class="ferr" id="pp-r" hidden></div><button class="btn pri" id="pp-ok">Save</button><button class="btn" id="pp-pay">Payment received from '+esc(m.name)+'</button><button class="btn" id="pp-x">Cancel</button>');
-  const q=x=>s.querySelector(x),er=t=>{const e=q('#pp-r');e.textContent=t;e.hidden=!t;};
+  pkWire(s);const q=x=>s.querySelector(x),er=t=>{const e=q('#pp-r');e.textContent=t;e.hidden=!t;};
   let uTouched=false;
   q('#pp-u').onchange=()=>{uTouched=true;};
-  q('#pp-d').onchange=()=>{const dd=Number(q('#pp-d').value)||pdd,cur=dParse(q('#pp-u').value);const k=ymKey(new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+1));q('#pp-u').innerHTML=untilOpts(dd,dKey(dayBefore(dueOn(k,dd))));uTouched=true;};
+  q('#pp-d').onchange=()=>{const dd=Number(q('#pp-d').value)||pdd,cur=dParse(q('#pp-u').value);const k=ymKey(new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+1));const ub=q('#pp-u');ub.dataset.dd=dd;pkSet(ub,dKey(dayBefore(dueOn(k,dd))));uTouched=true;};
   q('#pp-x').onclick=closeSheet;
   q('#pp-pay').onclick=()=>{closeSheet();openItemForm(sp,null,'pay',id);};
   q('#pp-ok').onclick=()=>{
@@ -2402,9 +2435,10 @@ function openPerson(sp,id){
     if(en&&!uTouched&&en<row.st)return er('They can’t stop before they started.');
     if(Math.abs(a-row.mo)>0.004){if(!spShares(sp)){sp.alloc={};sp.members.forEach(x=>{if(sp.each>0)sp.alloc[x.id]=sp.each;});}sp.alloc[id]=r2(a);
       const tot=sp.members.reduce((t,x)=>t+(sp.alloc[x.id]||0),0);sp.bill=r2(tot);sp.each=r2(tot/Math.max(1,sp.members.length));}
-    const dv=Number(q('#pp-d').value)||0;if(dv&&dv!==pdd)m.dd=dv;else delete m.dd;
-    if(uTouched){m.pu=uv;m.pa=Date.now();delete m.st;}
-    if(en)m.en=en;else delete m.en;
+    const lm=sp.members.find(x=>x.id===id)||m;
+    const dv=Number(q('#pp-d').value)||0;if(dv&&dv!==pdd)lm.dd=dv;else delete lm.dd;
+    if(uTouched){lm.pu=uv;lm.pa=Date.now();delete lm.st;}
+    if(en)lm.en=en;else delete lm.en;
     persistSpaces();closeSheet();renderShared();toast('Saved');
   };
 }
@@ -2413,10 +2447,10 @@ function openWhere(sp){
   const def=dKey(dayBefore(dueOn(ymKey(new Date()),pdd)));
   const s=openSheet('<h2>Where is everyone now?</h2><div class="muted">From your own records. Twimali counts on from here.</div>'
    +'<div style="margin-top:12px"><div class="plr" style="border-top:0;padding-bottom:0"><small></small><small class="muted" style="width:170px">Paid until</small></div>'
-   +rows.map(x=>'<div class="plr"><span><b>'+esc(x.name)+'</b><small class="muted" style="display:block">'+money(x.mo)+' · due '+esc(ddLab(x.dd))+'</small></span><select class="ppsel" style="width:170px;margin:0" data-wu="'+esc(x.id)+'" aria-label="'+esc(x.name)+' paid until">'+untilOpts(x.dd,def)+'</select></div>').join('')
+   +rows.map(x=>'<div class="plr"><span><b>'+esc(x.name)+'</b><small class="muted" style="display:block">'+money(x.mo)+' · due '+esc(ddLab(x.dd))+'</small></span>'+untilField('',x.dd,dKey(dayBefore(dueOn(ymKey(new Date()),x.dd))),' style="width:170px;margin:0" data-wu="'+esc(x.id)+'" aria-label="'+esc(x.name)+' paid until"')+'</div>').join('')
    +'</div><div class="gok">Paid until is the last day their money covers. Owes from before: an earlier date. Paid ahead: a later one. You can change anyone later by tapping their name.</div>'
    +'<button class="btn pri" id="wh-ok">Save</button><button class="btn" id="wh-x">Skip</button>');
-  s.querySelector('#wh-x').onclick=closeSheet;
+  pkWire(s);s.querySelector('#wh-x').onclick=closeSheet;
   s.querySelector('#wh-ok').onclick=()=>{const t=Date.now();s.querySelectorAll('[data-wu]').forEach(el=>{const m=sp.members.find(x=>x.id===el.dataset.wu);if(m){m.pu=el.value;m.pa=t;delete m.st;}});persistSpaces();closeSheet();renderShared();toast('Saved. Twimali counts on from here');};
 }
 function dueCards(where){
@@ -2831,7 +2865,7 @@ function openNewSpace(pre){
     if(type==='fund')h+=runQ('New','Already going')+'<div id="ns-fw" hidden><label for="ns-pre">Raised before Twimali ('+CUR+')</label><input id="ns-pre" inputmode="decimal" autocomplete="off" placeholder="18,500"><label for="ns-pn">Given by (optional)</label><input id="ns-pn" maxlength="40" autocomplete="off" placeholder="12 people"><div class="muted">Shown as one line, Raised before Twimali, so the total and what is still needed are right from day one.</div></div>';
     if(type==='cost')h+=runQ('New','Already sharing')+'<div class="muted" id="ns-rh" hidden>Next, you give each person’s balance from before.</div>';
     if(type==='cost')h+='<label for="ns-a">What you paid ('+CUR+', optional)</label><input id="ns-a" inputmode="decimal" autocomplete="off" placeholder="8,000"><div class="muted">It is split equally between everyone below.</div>';
-    if(type==='regular')h+='<label for="ns-b">Monthly bill ('+CUR+')</label><input id="ns-b" inputmode="decimal" autocomplete="off" placeholder="18,000"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip on" data-rm="eq">Equally</button><button type="button" class="chip" data-rm="adj">Adjust shares</button></div><div id="rg-e"><label for="ns-e">Each person pays a month ('+CUR+')</label><input id="ns-e" inputmode="decimal" autocomplete="off" placeholder="6,000"><div class="muted">Leave this blank to share the bill equally.</div></div><div id="rg-s"></div><label for="ns-dd">Payment due on</label><select id="ns-dd" class="ppsel">'+ddOpts(new Date().getDate()>28?31:new Date().getDate(),0)+'</select><div class="muted">Months run from this day to the day before it, like the plan’s own billing date.</div><label>Is this plan new, or one you already run?</label><div class="chips" id="ns-run"><button type="button" class="chip on" data-run="0">New plan</button><button type="button" class="chip" data-run="1">Already running</button></div><div id="ns-mw"><label for="ns-m">First payment due in</label>'+pkField('ns-m','month',ymKey(new Date()))+'</div><div class="muted" id="ns-rh" hidden>Next, you say how far each person has paid, from your own records.</div>';
+    if(type==='regular')h+='<label for="ns-b">Monthly bill ('+CUR+')</label><input id="ns-b" inputmode="decimal" autocomplete="off" placeholder="18,000"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip on" data-rm="eq">Equally</button><button type="button" class="chip" data-rm="adj">Adjust shares</button></div><div id="rg-e"><label for="ns-e">Each person pays a month ('+CUR+')</label><input id="ns-e" inputmode="decimal" autocomplete="off" placeholder="6,000"><div class="muted">Leave this blank to share the bill equally.</div></div><div id="rg-s"></div><label for="ns-dd">Payment due on</label>'+ddField('ns-dd',new Date().getDate(),0)+'<div class="muted">Months run from this day to the day before it, like the plan’s own billing date.</div><label>Is this plan new, or one you already run?</label><div class="chips" id="ns-run"><button type="button" class="chip on" data-run="0">New plan</button><button type="button" class="chip" data-run="1">Already running</button></div><div id="ns-mw"><label for="ns-m">First payment due in</label>'+pkField('ns-m','month',ymKey(new Date()))+'</div><div class="muted" id="ns-rh" hidden>Next, you say how far each person has paid, from your own records.</div>';
     if(type!=='money'&&type!=='fund'&&type!=='journey')h+='<label>People (you are the first)</label><div id="pe-box"></div>';
     h+='<div class="ferr" id="ns-e2" hidden></div><button class="btn pri" id="ns-s">Create space</button><button class="btn" id="ns-b2">Back</button>';
     s.innerHTML=h;pkWire(s);
@@ -2887,7 +2921,7 @@ function openSpaceSettings(sp){
   let h='<h2>Space settings</h2><label for="st-n">Name</label><input id="st-n" maxlength="60" value="'+esc(sp.name)+'">';
   if(sp.type==='money')h+='<label for="st-o">'+(sp.side==='recv'?'Money is from':'Money went to')+'</label><input id="st-o" maxlength="30" value="'+esc(nmOf(sp,otherId(sp)))+'">';
   if(sp.type==='fund'||sp.type==='journey')h+='<label for="st-g">Goal ('+CUR+')</label><input id="st-g" inputmode="decimal" value="'+esc(String(sp.goal))+'">';
-  if(sp.type==='regular'){const adj=spShares(sp);h+='<label for="st-b">Monthly bill ('+CUR+''+(adj?'':', optional')+')</label><input id="st-b" inputmode="decimal" value="'+(sp.bill?esc(String(sp.bill)):'')+'"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip'+(adj?'':' on')+'" data-rm="eq">Equally</button><button type="button" class="chip'+(adj?' on':'')+'" data-rm="adj">Adjust shares</button></div><div id="rg-e"'+(adj?' hidden':'')+'><label for="st-ea">Each person pays a month ('+CUR+')</label><input id="st-ea" inputmode="decimal" value="'+esc(String(sp.each))+'"></div><div id="rg-s"></div><label for="st-dd">Payment due on</label><select id="st-dd" class="ppsel">'+ddOpts(sp.dd||1,0)+'</select><label for="st-m">First payment due in</label>'+pkField('st-m','month',sp.start)+'<div class="muted">Changing the amount changes every month, including past ones. People with their own Paid until date are counted from that date.</div>';}
+  if(sp.type==='regular'){const adj=spShares(sp);h+='<label for="st-b">Monthly bill ('+CUR+''+(adj?'':', optional')+')</label><input id="st-b" inputmode="decimal" value="'+(sp.bill?esc(String(sp.bill)):'')+'"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip'+(adj?'':' on')+'" data-rm="eq">Equally</button><button type="button" class="chip'+(adj?' on':'')+'" data-rm="adj">Adjust shares</button></div><div id="rg-e"'+(adj?' hidden':'')+'><label for="st-ea">Each person pays a month ('+CUR+')</label><input id="st-ea" inputmode="decimal" value="'+esc(String(sp.each))+'"></div><div id="rg-s"></div><label for="st-dd">Payment due on</label>'+ddField('st-dd',sp.dd||1,0)+'<label for="st-m">First payment due in</label>'+pkField('st-m','month',sp.start)+'<div class="muted">Changing the amount changes every month, including past ones. People with their own Paid until date are counted from that date.</div>';}
   h+='<label>Who can add</label><div id="st-wb"></div><div class="muted">Saved now, and it takes effect once people use their own phones.</div>';
   if(sp.type!=='money'&&sp.type!=='fund'&&sp.type!=='journey')h+='<label>People</label><div id="pe-box"></div>';
   if(sp.type==='pool')h+='<label>What each person was given</label><div id="al-box"></div>';
@@ -3022,13 +3056,15 @@ function spBuild(base,st){
   sp.on.mh=owner?spHash(spCanonMeta(sp)):'';
   return sp;
 }
-const spStat={},spBusy=new Set();
+const spStat={},spBusy=new Set(),spLast={t:0,ok:'',rej:0,err:''};
 function spApply(id,st){
   const ix=spaces.findIndex(x=>x.id===id);if(ix<0)return false;
   const before=JSON.stringify(spaces[ix]);
   const sp=spBuild(spaces[ix],st);if(!sp)return false;
-  spaces[ix]=sp;persistSpaces(true);
-  return JSON.stringify(sp)!==before;
+  // update the space in place, so any open sheet that holds it keeps saving into the live copy
+  const cur=spaces[ix];Object.keys(cur).forEach(k=>{if(!(k in sp))delete cur[k];});Object.assign(cur,sp);
+  persistSpaces(true);
+  return JSON.stringify(cur)!==before;
 }
 function spRefreshViews(){
   if(document.querySelector('.ov'))return;
@@ -3057,6 +3093,7 @@ async function spSync(id){
         persistSpaces(true);continue;
       }
       if(spApply(id,st))changed=true;
+      spLast.t=Date.now();spLast.ok='ok';spLast.rej=st.rejected||0;
       if(st.rejected>0)toast('Some changes weren’t allowed, so they were undone');
       spStat[id]='ok';break;
     }
@@ -3065,6 +3102,7 @@ async function spSync(id){
     if(cur&&/not_member/.test(m)){cur.on.err='access';persistSpaces(true);changed=true;}
     else if(cur&&/gone/.test(m)){cur.on.err='gone';persistSpaces(true);changed=true;}
     else spStat[id]=spOffline(e)?'offline':'error';
+    spLast.t=Date.now();spLast.ok=spStat[id]||'error';spLast.err=m.replace(/[^A-Za-z_ .:-]/g,'').slice(0,60);
     changed=true;
   }finally{spBusy.delete(id);if(spStat[id]==='busy')spStat[id]='ok';}
   if(changed)spRefreshViews();
@@ -3520,7 +3558,9 @@ function openCal(){
 /* ---- v16 picker (Twimali's own date, month and time picker) ---- */
 const pkP=n=>String(n).padStart(2,'0');
 const pkMon=(y,m)=>new Date(y,m,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-function pkLabel(mode,v){
+function pkLabel(mode,v,b){
+  if(mode==='dday'){const n=Number(v)||0;if(!n)return 'Same as the plan ('+ddLab(Number(b&&b.dataset.same)||1)+')';const t=ddLab(n);return t[0].toUpperCase()+t.slice(1);}
+  if(mode==='until'){return v?dLabY(dParse(v)):'Choose';}
   if(!v)return 'Choose';
   if(mode==='month'){const p=v.split('-');return pkMon(+p[0],+p[1]-1);}
   if(mode==='date'){const p=v.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
@@ -3528,8 +3568,10 @@ function pkLabel(mode,v){
   return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+pkP(d.getHours())+':'+pkP(d.getMinutes());
 }
 const PKCHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ddField=(id,sel,same)=>'<button type="button" class="dpb" id="'+id+'" data-pk="dday"'+(same?' data-same="'+same+'"':'')+' value="'+(sel||'')+'"><span>'+esc(pkLabel('dday',String(sel||''),{dataset:{same:same}}))+'</span>'+PKCHEV+'</button>';
+const untilField=(id,dd,v,extra)=>'<button type="button" class="dpb" '+(id?'id="'+id+'" ':'')+'data-pk="until" data-dd="'+dd+'" value="'+esc(v)+'"'+(extra||'')+'><span>'+esc(pkLabel('until',v))+'</span>'+PKCHEV+'</button>';
 const pkField=(id,mode,v)=>'<button type="button" class="dpb" id="'+id+'" data-pk="'+mode+'" value="'+esc(v)+'"><span>'+esc(pkLabel(mode,v))+'</span>'+PKCHEV+'</button>';
-function pkSet(b,v){b.value=v;b.firstElementChild.textContent=pkLabel(b.dataset.pk,v);}
+function pkSet(b,v){b.value=v;b.firstElementChild.textContent=pkLabel(b.dataset.pk,v,b);}
 function pkWire(root){root.querySelectorAll('.dpb').forEach(b=>{b.onclick=()=>openPicker(b);});}
 function calcEval(ex){
   const t=String(ex).replace(/[+−×÷]+$/,'');if(!t)return null;
@@ -3663,7 +3705,50 @@ function calcWire(){
 }
 {const calcObs=new MutationObserver(()=>calcWire());calcObs.observe(document.documentElement,{childList:true,subtree:true});calcWire();}
 
+
+function pkSheet(){const ov=document.createElement('div');ov.className='ov pkov';ov.innerHTML='<div class="sheet pk" role="dialog"></div>';ov.addEventListener('click',e=>{if(e.target===ov)ov.remove();});document.body.appendChild(ov);return ov;}
+function pkDone(btn,ov,v){pkSet(btn,v);ov.remove();btn.dispatchEvent(new Event('change',{bubbles:true}));}
+function nextDues(dd,n){const t=new Date();t.setHours(0,0,0,0);let k=ymKey(t);if(dueOn(k,dd)<t)k=monAdd(k,1);const o=[];for(let i=0;i<n;i++){o.push(dueOn(k,dd));k=monAdd(k,1);}return o;}
+function openDayPick(btn){
+  const same=Number(btn.dataset.same)||0,cur=Number(btn.value)||0,ov=pkSheet(),s=ov.firstChild;s.setAttribute('aria-label','Pick the due day');
+  const lab=btn.closest('.sheet')&&btn.id==='pp-d'?(btn.closest('.sheet').querySelector('h2')||{}).textContent:'';
+  const eff=cur||same||1;
+  let h='<div class="ddh"><b>'+(lab?esc(lab)+'’s payment is due on':'Payment due on')+'</b><small>The day of the month the plan bills</small></div>';
+  if(same)h+='<button type="button" class="ddsame'+(cur?'':' on')+'" data-day="0">Same as the plan ('+esc(ddLab(same))+')</button>';
+  h+='<div class="cg">';for(let d=1;d<=31;d++)h+='<button type="button" class="cd'+(d===cur||(!same&&!cur&&d===1)?' sel':'')+(d>28?' sh':'')+'" data-day="'+d+'" aria-label="The '+ordN(d)+(d>28?', or the last day in shorter months':'')+'"><span>'+d+'</span><i></i></button>';h+='</div>';
+  const nx=nextDues(eff,3);
+  h+='<div class="ddnx">Next three due dates<div class="r">'+nx.map(d=>'<span'+(d.getDate()<eff?' class="mv"':'')+'>'+esc(d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+'</span>').join('')+'</div>'+(eff>28?'<div style="margin-top:6px">Days with a dot don’t exist in every month. Then it falls on the month’s last day.</div>':'')+'</div>';
+  h+='<div class="cf"><span></span><button type="button" class="link" data-c="cancel">Cancel</button></div>';
+  s.innerHTML=h;
+  s.onclick=e=>{const b=e.target.closest('[data-day]');if(b){pkDone(btn,ov,b.dataset.day==='0'?'':b.dataset.day);return;}if(e.target.closest('[data-c="cancel"]'))ov.remove();};
+}
+function openUntilPick(btn){
+  const dd=Number(btn.dataset.dd)||1,t=new Date();t.setHours(0,0,0,0);
+  const row=btn.closest('.plr'),hd=btn.closest('.sheet')&&btn.id==='pp-u'?(btn.closest('.sheet').querySelector('h2')||{}).textContent:(row?(row.querySelector('b')||{}).textContent:'');
+  const cur=btn.value,ny=t.getFullYear(),nowK=ymKey(t),lo=dKey(dayBefore(dueOn(monAdd(nowK,-36),dd))),hi=dKey(dayBefore(dueOn(monAdd(nowK,13),dd)));
+  const nd=nextDues(dd,2).find(d=>d>t),todK=dKey(dayBefore(nd));
+  let k0=ymKey(t);if(dueOn(k0,dd)>t)k0=monAdd(k0,-1);const notYet=dKey(dayBefore(dueOn(k0,dd)));
+  let vy=cur?dParse(cur).getFullYear():ny;const ov=pkSheet(),s=ov.firstChild;s.setAttribute('aria-label','Pick the paid until day');
+  const L='M15 5.5L8.5 12 15 18.5',Rt='M9 5.5L15.5 12 9 18.5',chev=(d,l,x,dis)=>'<button type="button" class="mnb" data-c="'+l+'" aria-label="'+x+'"'+(dis?' disabled style="opacity:.3"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  const sm=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  function draw(){
+    let h='<div class="ddh"><b>'+(hd?esc(hd)+' has paid until':'Paid until')+'</b><small>Up to and including this day</small></div>';
+    h+='<div class="ch">'+chev(L,'prev','Previous year',vy<=ny-3)+'<span class="ct">'+vy+'</span>'+chev(Rt,'next','Next year',vy>=ny+1)+'</div><div class="cm">';
+    for(let i=0;i<12;i++){let k=vy+'-'+pkP(i+1);if(dd===1)k=monAdd(k,1);const due=dueOn(k,dd),v=dKey(dayBefore(due)),off=v<lo||v>hi;
+      h+='<button type="button" class="cmo'+(v===cur?' sel':'')+(v===todK?' td':'')+'" data-v="'+v+'"'+(off?' disabled':'')+'><span>'+esc(sm(dayBefore(due)))+'</span><small>next due '+esc(sm(due))+'</small></button>';}
+    h+='</div>';
+    if(cur){const c=dParse(cur);h+='<div class="ddnx">Paid until '+esc(dLabY(c))+' · next due '+esc(sm(new Date(c.getFullYear(),c.getMonth(),c.getDate()+1)))+'. The outlined box is where today falls.</div>';}
+    h+='<div class="cf"><button type="button" class="link" data-c="none">Not paid yet</button><button type="button" class="link" data-c="cancel">Cancel</button></div>';
+    s.innerHTML=h;
+  }
+  draw();
+  s.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&!b.disabled){pkDone(btn,ov,b.dataset.v);return;}
+    const c=e.target.closest('[data-c]');if(!c||c.disabled)return;const x=c.dataset.c;
+    if(x==='prev'){vy--;draw();}else if(x==='next'){vy++;draw();}else if(x==='none')pkDone(btn,ov,notYet);else if(x==='cancel')ov.remove();};
+}
 function openPicker(btn){
+  if(btn.dataset.pk==='dday')return openDayPick(btn);
+  if(btn.dataset.pk==='until')return openUntilPick(btn);
   const mode=btn.dataset.pk,now=new Date();let sy,sm,sd,hh=now.getHours(),mm=now.getMinutes();const v=btn.value;
   if(mode==='month'){const p=(v||ymKey(now)).split('-').map(Number);sy=p[0];sm=p[1]-1;sd=1;}
   else if(mode==='date'){const p=(v||ymd(now)).split('-').map(Number);sy=p[0];sm=p[1]-1;sd=p[2];}
@@ -4843,17 +4928,20 @@ function openRestore(){
 }
 function tryPayForm(purpose,how){
   const pl=planOf(purpose);let card=how==='card';
-  const s=openSheet('<h2>Pay for Twimali Long</h2><div class="muted">'+esc(pl.name)+'</div><div style="font-size:30px;font-weight:700;margin:2px 0 12px">'+esc(kesFmt(pl.kes))+'</div>'
-   +'<div class="chips" id="pk-how"><button type="button" class="chip'+(card?'':' on')+'" data-how="mp">M-Pesa</button><button type="button" class="chip'+(card?' on':'')+'" data-how="card">Card or other ways</button></div>'
-   +'<div class="muted" id="pk-hw" style="margin:8px 0 2px"></div>'
+  const gets=(PLX[pl.id]&&PLX[pl.id].gets)||[];
+  const s=openSheet('<h2>Pay for Twimali Long</h2><div class="pyh"><span><b>'+esc(pl.name)+'</b><small>'+esc(pl.sub||'')+'</small></span><span class="pyp">'+esc(kesFmt(pl.kes))+'</span></div>'
+   +'<div class="ph4">How you pay</div><div id="pk-how">'
+   +'<button type="button" class="pm pmM" data-how="mp" aria-pressed="false"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="t"><b>M-Pesa</b><small>A prompt pops up on your phone. Enter your M-PESA PIN.</small></span><span class="pmr"></span></button>'
+   +'<button type="button" class="pm pmC" data-how="card" aria-pressed="false"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 10h20" stroke="currentColor" stroke-width="2.4"/><path d="M6 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="t"><b>Card or other ways</b><small>Paystack’s secure page opens, then brings you back here.</small><span class="ways"><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span><span>Bank</span></span></span><span class="pmr"></span></button></div>'
+   +'<div class="ph4">Your details</div>'
    +'<div id="pk-pw"><label for="pk-p">M-PESA number</label><input id="pk-p" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" value="'+esc(payS.phone||'')+'"></div>'
-   +'<label for="pk-e">Email for your receipt</label><input id="pk-e" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(payS.email||'')+'"><div class="note warn rcn" id="pk-rc">'+RCN+'</div><div class="ferr" id="pk-er" hidden></div><button class="btn pri" id="pk-s"></button><button class="btn" id="pk-x">Cancel</button>');
+   +'<label for="pk-e">Email for your receipt</label><input id="pk-e" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(payS.email||'')+'"><div class="note warn rcn" id="pk-rc">'+RCN+'</div>'+(gets.length?'<div class="ph4">You get</div><ul class="pgl">'+gets.map(g=>'<li><span>'+g+'</span></li>').join('')+'</ul>':'')+'<div class="ferr" id="pk-er" hidden></div><button class="btn pri pbig" id="pk-s"></button><button class="btn" id="pk-x">Not now</button>');
   const er=s.querySelector('#pk-er'),show=m=>{er.textContent=m;er.hidden=!m;};
   const go=s.querySelector('#pk-s');
   const lab=()=>{s.querySelector('#pk-pw').hidden=card;go.textContent=card?'Continue to Paystack':'Send M-PESA prompt';
-    s.querySelector('#pk-hw').textContent=card?'Visa, Mastercard, Apple Pay, Google Pay or bank. Paystack’s secure page opens, then brings you back here.':'A prompt pops up on your phone. Enter your M-PESA PIN.';};
+    s.querySelectorAll('#pk-how .pm').forEach(x=>{const on=(x.dataset.how==='card')===card;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});};
   lab();
-  s.querySelector('#pk-how').onclick=e=>{const b=e.target.closest('[data-how]');if(!b)return;card=b.dataset.how==='card';s.querySelectorAll('#pk-how .chip').forEach(x=>x.classList.toggle('on',x===b));show('');lab();};
+  s.querySelector('#pk-how').onclick=e=>{const b=e.target.closest('[data-how]');if(!b)return;card=b.dataset.how==='card';show('');lab();};
   s.querySelector('#pk-x').onclick=openPayments;
   go.onclick=async()=>{
     const ph=s.querySelector('#pk-p').value.trim(),em=s.querySelector('#pk-e').value.trim();
@@ -4918,7 +5006,7 @@ function renderSettings(){
    +'<div class="sect">Twimali Long</div><div class="card">'+st+'<button type="button" class="btn" id="st-pl">See plans</button><button type="button" class="btn" id="st-py">Your payments</button><button type="button" class="btn" id="st-rs">Restore my plan</button><button type="button" class="link" id="st-oc">O.C?</button></div>'
    +'<div class="sect">Security</div><div class="card"><button type="button" class="btn" id="st-pin">PIN lock · '+(pin?'on':'off')+'</button><div class="muted" style="margin-top:8px">Asks for a PIN when you open Twimali.</div></div>'
    +'<div class="sect">Your data</div><div class="card"><button type="button" class="btn pri" id="st-bkn">Back up now</button><div class="muted" id="st-bkl" style="margin:6px 0 10px">Last backed up: '+bkAgo()+'.</div><button type="button" class="btn" id="st-csv">Export as spreadsheet (CSV)</button><button type="button" class="btn" id="st-bk">Back up entries and photos</button><button type="button" class="btn" id="st-bk2">Back up entries only (small file)</button><button type="button" class="btn" id="st-res">Restore from a backup</button><div class="muted" style="margin-top:8px">Keep a backup somewhere safe, such as your email or Drive. If you clear your browser data, entries and photos on this phone are lost.'+(bkPersisted()?' Chrome has agreed to protect Twimali’s storage from automatic clean-up. Clearing the browser’s data yourself still erases it.':'')+'</div></div>'
-   +'<div class="sect">Help</div><div class="card"><button type="button" class="btn" id="st-g1">Learn how to use Money Out</button><button type="button" class="btn" id="st-g2">Learn shared spaces</button><button type="button" class="btn" id="st-li">What Twimali Long gives</button><button type="button" class="btn" id="st-wel">Show the welcome advice again</button><button type="button" class="btn" id="st-pv">Privacy and terms</button></div>'
+   +'<div class="sect">Help</div><div class="card"><button type="button" class="btn" id="st-rp">Report a problem or ask</button><button type="button" class="btn" id="st-g1">Learn how to use Money Out</button><button type="button" class="btn" id="st-g2">Learn shared spaces</button><button type="button" class="btn" id="st-li">What Twimali Long gives</button><button type="button" class="btn" id="st-wel">Show the welcome advice again</button><button type="button" class="btn" id="st-pv">Privacy and terms</button></div>'
    +'<div class="stcr">© 2026 MK · Twimali · All rights reserved</div>';
   el.onclick=e=>{
     const t=e.target.closest('[data-th]');if(t){themeSet(t.dataset.th);renderSettings();return;}
@@ -4926,7 +5014,7 @@ function renderSettings(){
     const gl=e.target.closest('[data-gl]');if(gl){glowSet(gl.dataset.gl);renderSettings();return;}
     const opb=e.target.closest('[data-op]');if(opb){openingSet(opb.dataset.op);renderSettings();return;}
     const b=e.target.closest('button[id]');if(!b)return;
-    const f={'st-pl':openPayments,'st-li':openLongInfo,'st-py':openPayList,'st-rs':openRestore,'st-oc':openOwner,'st-pin':openPinMenu,'st-csv':exportCsv,'st-bkn':openBackupNow,'st-bk':()=>backup(true),'st-bk2':()=>backup(false),'st-res':pickRestore,'st-wel':()=>showWelcome(false),'st-rg':openRegion,'st-g1':()=>openGuide('money',0),'st-g2':()=>openGuide('spaces',0),'st-pv':openPrivacy}[b.id];
+    const f={'st-rp':openReport,'st-pl':openPayments,'st-li':openLongInfo,'st-py':openPayList,'st-rs':openRestore,'st-oc':openOwner,'st-pin':openPinMenu,'st-csv':exportCsv,'st-bkn':openBackupNow,'st-bk':()=>backup(true),'st-bk2':()=>backup(false),'st-res':pickRestore,'st-wel':()=>showWelcome(false),'st-rg':openRegion,'st-g1':()=>openGuide('money',0),'st-g2':()=>openGuide('spaces',0),'st-pv':openPrivacy}[b.id];
     if(f)f();
   };
 }
@@ -4967,7 +5055,7 @@ function exportCsv(){
     [...entries].sort((a,b)=>a.ts-b.ts).forEach(e=>{const d=new Date(e.ts),b=e.bear||'mine';rows.push([d.toLocaleDateString('en-CA'),d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),e.amount,e.fee||0,tot(e),mine(e),b==='shared'?'Shared':(b==='covered'?'Covered':'Mine'),e.who||'',e.place,e.medium,IMP[e.imp]?IMP[e.imp].label:'',e.freq==='regular'?'Regular':(e.freq==='irregular'?'Irregular':''),e.reason,e.code,(sentInfo(e)||{}).sent||'',sentInfo(e)?sentInfo(e).left:'']);});
     download('spending-'+new Date().toISOString().slice(0,10)+'.csv','text/csv',rows.map(r=>r.map(csvCell).join(',')).join('\n'));toast('Spreadsheet downloaded');}
 function pickRestore(){noLockOnce();$('#restoreIn').value='';$('#restoreIn').click();}
-const CONTACT='';
+const CONTACT='twimali.by.mk@gmail.com';
 const gx=(t,rows,n)=>()=>'<div class="gxs"><b>'+t+'</b>'+rows.map(r=>'<div class="r"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('')+(n?'<div class="m">'+n+'</div>':'')+'</div>';
 const GUIDES={
  money:{title:'Learn how to use Money Out',steps:[
@@ -5006,6 +5094,41 @@ function openGuide(key,i){
   const b=s.querySelector('#gd-b');if(b)b.onclick=()=>openGuide(key,i-1);
   const ab=s.querySelector('#gd-a');if(ab)ab.onclick=a.go;
 }
+
+const TW_BUILD=65;
+function techInfo(){
+  const ua=navigator.userAgent,br=(ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/)||[]),bn={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[br[1]]||'Browser';
+  const os=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iPhone/iPad':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'Other';
+  const w=innerWidth,h=innerHeight,kind=w<600?'phone':w<900?'tablet':'computer';
+  const inst=matchMedia('(display-mode: standalone)').matches?' · installed':'';
+  let l1='Twimali build '+TW_BUILD+' · '+bn+(br[2]?' '+br[2]:'')+' · '+os+' · '+kind+' '+w+'×'+h+inst+' · page '+page;
+  const sp=page==='shared'&&curSp?spaces.find(x=>x.id===curSp):null;
+  let l2=sp?'Space: '+sp.type+' · '+(sp.on?'online':'on this device')+(sp.on?(sp.on.owner?' · you manage it':' · you joined it'):'')+' · '+(sp.members||[]).length+' people · '+(sp.items||[]).length+' entries'+(sp.on&&sp.on.err?' · '+sp.on.err:''):'Spaces: '+spaces.length+' ('+spaces.filter(x=>x.on).length+' online)';
+  const l3='Last sync '+(spLast.t?new Date(spLast.t).toTimeString().slice(0,5)+' · '+spLast.ok+' · '+spLast.rej+' refused':'none yet')+' · last error: '+(spLast.err||'none');
+  return l1+'\n'+l2+'\n'+l3;
+}
+function rpMail(u){location.href=u;}
+function openReport(){
+  const tech=techInfo();let kind='bug';
+  const K={bug:'Something isn’t working',q:'A question',idea:'An idea'};
+  const s=openSheet('<h2>Report a problem or ask</h2><div class="muted">Tell us what happened or what you’d like to know.</div>'
+   +'<div class="rpto">✉️ It goes to <b>'+esc(CONTACT)+'</b> from your own email app. The reply comes back there.</div>'
+   +'<label>What is it about?</label><div class="chips" id="rp-k">'+Object.keys(K).map(k=>'<button type="button" class="chip'+(k===kind?' on':'')+'" data-k="'+k+'">'+K[k]+'</button>').join('')+'</div>'
+   +'<div class="rpf"><label for="rp-m">What happened?</label><textarea id="rp-m" maxlength="1500" placeholder="For example: I tapped Payment received for Rhoda, it said Saved, but nothing changed."></textarea></div>'
+   +'<label class="rpck"><input type="checkbox" id="rp-t" checked> Add technical details (no names or amounts)</label>'
+   +'<div class="tech" id="rp-tx">'+esc(tech)+'</div>'
+   +'<div class="ferr" id="rp-er" hidden></div><button type="button" class="btn pri" id="rp-s" style="margin-top:12px">Send by email</button><button type="button" class="btn" id="rp-x">Cancel</button>');
+  const q=x=>s.querySelector(x),lab=()=>{q('label[for="rp-m"]').textContent=kind==='bug'?'What happened?':kind==='q'?'Your question':'Your idea';};
+  q('#rp-k').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;s.querySelectorAll('#rp-k .chip').forEach(x=>x.classList.toggle('on',x===b));lab();};
+  q('#rp-t').onchange=()=>{q('#rp-tx').hidden=!q('#rp-t').checked;};
+  q('#rp-x').onclick=closeSheet;
+  q('#rp-s').onclick=()=>{
+    const m=q('#rp-m').value.trim(),er=q('#rp-er');if(!m){er.textContent='Write a few words first.';er.hidden=false;return;}er.hidden=true;
+    const body=m+(q('#rp-t').checked?'\n\n-- Technical details --\n'+tech:'');
+    rpMail('mailto:'+CONTACT+'?subject='+encodeURIComponent('Twimali: '+K[kind])+'&body='+encodeURIComponent(body));
+    toast('Your email app should open now');
+  };
+}
 function openPrivacy(){
   const sec=(h,ps)=>'<h3>'+h+'</h3>'+ps.map(p=>'<p>'+p+'</p>').join('');
   const s=openSheet('<h2>Privacy and terms</h2><div class="pv"><div class="muted">Last updated 15 December 2026. Written in plain English on purpose.</div>'
@@ -5013,7 +5136,7 @@ function openPrivacy(){
    +sec('What stays on your phone',['Your Money Out entries, your reasons and notes, Owed and loans, receipt photos, backups and your PIN are kept only on this phone, in this browser. I cannot see them. If you clear your browser data they are gone, unless you made a backup.','Reading a receipt photo happens on your phone. The reading tool is downloaded from a public content network (jsDelivr) the first time you use it, so that network sees a normal web request from you. Your photo is not uploaded.'])
    +'<button type="button" class="btn" id="pv-rk">Your data and risks: what can wipe your records, and how to back up</button>'
    +sec('What goes online, only if you use it',['If you put a shared space online, its name, the people in it (the names you typed), and its entries (who paid or gave, amounts, notes and times) are stored with Supabase, our database host, so everyone with the link sees the same numbers. Receipt photos are not uploaded.','There are no accounts. Your phone gets an anonymous sign-in with no email and no password. Anyone who has a space\u2019s private link can open it, so share links only with people you trust. You can leave or delete a space in the app.'])
-   +sec('Payments',['Paid plans are taken by Paystack, through M-PESA. Paystack handles your phone number, your email and the payment itself, and sends your receipt. I never see your M-PESA PIN.','On my side I keep the payment reference, the amount, the plan, the last 3 digits of your phone number, and a scrambled fingerprint (a hash) of your email, so that Restore my plan can check you. The email itself is not stored in readable form.'])
+   +sec('Payments',['Paid plans are taken by Paystack, through M-PESA, card or other ways Paystack offers. Paystack handles your phone number, your email and the payment itself, and sends your receipt. I never see your M-PESA PIN.','On my side I keep the payment reference, the amount, the plan, the last 3 digits of your phone number, and a scrambled fingerprint (a hash) of your email, so that Restore my plan can check you. The email itself is not stored in readable form.'])
    +sec('What I do not do',['No adverts. I do not sell or share your data. There is no tracking by advertisers or analytics tools in Twimali.'])
    +sec('Your rights',['Under the Kenya Data Protection Act, 2019, you can ask what is held about you, ask for it to be corrected, and ask for it to be deleted.','Most of your data is on your phone and you control it: delete entries, clear the browser data, or remove a space. For anything held online, or a payment record, contact me with your payment reference or the space name.'])
    +sec('Children',['Twimali is not made for children.'])
