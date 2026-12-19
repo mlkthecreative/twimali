@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-YEaCnh3e2FsYCyp39wU2swy9Q2tt7RduMfcrh3q12g8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-dFwjo9Q/nSGCc/Zk+wlDh0GD7R6WxFTgB+OjBAYcDqk=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -909,6 +909,19 @@ mark.hl-g{background:var(--hl-g)}mark.hl-p{background:var(--hl-p)}mark.hl-b{back
 @media (prefers-reduced-motion:reduce){.pxr,.pxl,.pxc,.lhero,.llst{transition:none}.pdm{transform:none}}
 
 
+
+.qrw{position:relative;margin:14px auto 6px;width:min(260px,70vw);padding:14px;background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.qrs{display:block;width:100%;height:auto}
+.qri{position:absolute;left:50%;top:50%;width:21%;height:21%;transform:translate(-50%,-50%);border-radius:12px;background:#fff;padding:4px}
+.qri img{width:100%;height:100%;border-radius:9px;display:block}
+.qrl{text-align:center;font-size:calc(14px*var(--fs,1));color:var(--muted);margin:6px 0 2px;overflow-wrap:anywhere}
+.qrn{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:calc(14px*var(--fs,1));line-height:1.4}
+.qrst{margin:10px 0 0;padding-left:20px;font-size:calc(14px*var(--fs,1));color:var(--muted);line-height:1.5}
+.rpd{margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.rpd[hidden]{display:none}
+.rpd summary{padding:10px 12px;cursor:pointer;color:var(--accent);font-weight:600;font-size:calc(14px*var(--fs,1))}
+.rpd ul{margin:0;padding:0 14px 8px 30px;font-size:calc(14px*var(--fs,1));line-height:1.55;color:var(--muted)}
+.rpd .rpnb{padding:0 14px 12px;font-size:calc(13px*var(--fs,1));color:var(--muted)}
 /* build 65 */
 .ph4{margin:16px 0 6px;font-size:calc(12.5px*var(--fs,1));letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .pyh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--line);margin-top:6px}
@@ -2051,11 +2064,11 @@ function navHtml(){
   let h=g?'':'<div class="drm"><button type="button" class="drb'+(page==='home'?' on':'')+'" data-p="home">Money Out</button><button type="button" class="drx" data-tog="mo" aria-label="Show Yours, Breakdown and Guide" aria-expanded="'+open+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="drsub" id="drsub"'+(open?'':' hidden')+'>'+subHtml()+'</div>';
   h+=(g?all.filter(a=>a[0]==='shared'):all).map(a=>'<button type="button" class="drb'+(page===a[0]?' on':'')+'" data-p="'+a[0]+'">'+a[1]+'</button>').join('');
   if(!g)h+='<div class="drsep"></div><button type="button" class="drb" data-x="pay"><span>Twimali Long</span><span class="drs">'+esc(planShort())+'</span></button><button type="button" class="drb'+(page==='settings'?' on':'')+'" data-p="settings">Settings</button>';
-  h+=(g?'<div class="drsep"></div>':'')+'<button type="button" class="drb" data-x="risks">Your data and risks</button><button type="button" class="drb" data-x="report">Report a problem or ask</button>';
+  h+=(g?'<div class="drsep"></div>':'')+'<button type="button" class="drb" data-x="risks">Your data and risks</button><button type="button" class="drb" data-x="share">Share Twimali</button><button type="button" class="drb" data-x="report">Report a problem or ask</button>';
   return h;
 }
 function navTog(b){const sb=b.closest('.drp,#side').querySelector('.drsub');if(!sb)return;moOpen=sb.hidden;sb.hidden=!moOpen;b.setAttribute('aria-expanded',String(moOpen));}
-function navGo(b){const x=b.dataset.x;if(x==='risks')openRisks();else if(x==='report')openReport();else if(x==='pay')openPayments();else if(x==='yours')openYours();else if(x==='guide')openGuide('money',0);else showPage(b.dataset.p);}
+function navGo(b){const x=b.dataset.x;if(x==='risks')openRisks();else if(x==='report')openReport();else if(x==='share')openShare();else if(x==='pay')openPayments();else if(x==='yours')openYours();else if(x==='guide')openGuide('money',0);else showPage(b.dataset.p);}
 function renderAside(list){
   const el=$('#aside');if(!el)return;
   if(page!=='home'||!list||!list.length){el.innerHTML='';return;}
@@ -2705,7 +2718,7 @@ function renderSpace(el,sp){
     h+='<div class="shhero"><div class="shl">'+(jr?'You owe':'Owed to you')+'</div><div class="shbig'+((jr?mya:c.owed)>0.004?' neg':'')+'">'+esc(fmt(jr?mya:c.owed))+'</div><div class="shs">'+(jr?'You pay '+money(myr?myr.mo:sp.each)+' a month':(spShares(sp)?'Shares set by you · '+money(sp.bill)+' a month':'Each pays '+money(sp.each)+' a month'))+' · due on '+esc(ddLab(jr&&myr?myr.dd:c.dd))+(c.own&&!jr?' · some on their own dates':'')+'</div>'+(jr&&myr&&myr.pend>0.004?'<div class="shs cf-p">'+CUR+' '+money(myr.pend)+' waiting for '+esc(nmOf(sp,'o'))+' to confirm</div>':'')+'</div>';
     if(!jr){const q=sp.items.filter(i=>i.kind==='pay'&&cfOf(i)!=='c').sort((x,y)=>x.ts-y.ts);
       if(q.length)h+='<div class="tcf"><div class="tcft">To confirm ('+q.length+')</div>'+q.map(i=>'<div class="tcr"><div class="tcl" data-it="'+esc(i.id)+'"><b>'+esc(nmOf(sp,i.mid))+'</b> · '+CUR+' '+money(i.amount)+'<div class="s">'+esc((i.what?i.what+' · ':'')+stDay(i.ts)+(pfHas(i)?' · Proof':'')+(cfOf(i)==='x'?' · Not received':''))+'</div></div><div class="tcb"><button type="button" class="btn pri" data-cf="c" data-id="'+esc(i.id)+'">Confirm</button>'+(cfOf(i)==='p'?'<button type="button" class="btn" data-cf="x" data-id="'+esc(i.id)+'">Not received</button>':'')+'</div></div>').join('')+'</div>';}
-    if(!jr)h+='<div class="shbal">'+c.rows.map(x=>'<button type="button" class="ppr" data-pp="'+esc(x.id)+'"><span><b>'+esc(x.name)+'</b><small>'+money(x.mo)+' a month · due '+esc(ddLab(x.dd))+(x.en?' · stopped '+esc(monLab(x.en)):'')+'</small></span><span class="r">'+(x.arrears>0.004?(x.today?'<span class="ok">Due today</span><small>'+CUR+' '+money(x.arrears)+' · '+esc(dLab(x.next))+'</small>':'<span class="neg">'+(x.behind===1?'1 month behind':x.behind+' months behind')+'</span><small>'+CUR+' '+money(x.arrears)+' · due since '+esc(dLab(x.next))+'</small>'):(x.en?'<span class="ok">Settled</span>':'<span class="ok">Paid until '+esc(dLab(x.until))+'</span><small>next due '+esc(dLab(x.next))+(x.arrears<-0.004?' · ahead by '+money(-x.arrears):'')+'</small>'))+'</span></button>').join('')+'</div><div class="pph">Tap a person to set their own amount, due date, paid until, or when they stopped.</div>';
+    if(!jr)h+='<div class="shbal">'+c.rows.map(x=>'<button type="button" class="ppr" data-pp="'+esc(x.id)+'"><span><b>'+esc(x.name)+'</b><small>'+money(x.mo)+' a month<br>due '+esc(ddLab(x.dd))+(x.en?' · stopped '+esc(monLab(x.en)):'')+'</small></span><span class="r">'+(x.arrears>0.004?(x.today?'<span class="ok">Due today</span><small>'+CUR+' '+money(x.arrears)+' · '+esc(dLab(x.next))+'</small>':'<span class="neg">'+(x.behind===1?'1 month behind':x.behind+' months behind')+'</span><small>'+CUR+' '+money(x.arrears)+' · due since '+esc(dLab(x.next))+'</small>'):(x.en?'<span class="ok">Settled</span>':'<span class="ok">Paid until '+esc(dLab(x.until))+'</span><small>next due '+esc(dLab(x.next))+(x.arrears<-0.004?' · ahead by '+money(-x.arrears):'')+'</small>'))+'</span></button>').join('')+'</div><div class="pph">Tap a person to set their own amount, due date, paid until, or when they stopped.</div>';
     h+='<div class="shbtns">'+addBtn('pay',spIsJoiner(sp)?'Add my payment':'Payment received',1)+'</div>'+dayBlocks(sp,['pay']);
   }
   if(sp.type!=='money'&&sp.type!=='journey'&&!sp.items.length)h+='<div class="empty"><b>Nothing recorded yet</b>Use the button above to add the first entry.</div>';
@@ -5006,7 +5019,7 @@ function renderSettings(){
    +'<div class="sect">Twimali Long</div><div class="card">'+st+'<button type="button" class="btn" id="st-pl">See plans</button><button type="button" class="btn" id="st-py">Your payments</button><button type="button" class="btn" id="st-rs">Restore my plan</button><button type="button" class="link" id="st-oc">O.C?</button></div>'
    +'<div class="sect">Security</div><div class="card"><button type="button" class="btn" id="st-pin">PIN lock · '+(pin?'on':'off')+'</button><div class="muted" style="margin-top:8px">Asks for a PIN when you open Twimali.</div></div>'
    +'<div class="sect">Your data</div><div class="card"><button type="button" class="btn pri" id="st-bkn">Back up now</button><div class="muted" id="st-bkl" style="margin:6px 0 10px">Last backed up: '+bkAgo()+'.</div><button type="button" class="btn" id="st-csv">Export as spreadsheet (CSV)</button><button type="button" class="btn" id="st-bk">Back up entries and photos</button><button type="button" class="btn" id="st-bk2">Back up entries only (small file)</button><button type="button" class="btn" id="st-res">Restore from a backup</button><div class="muted" style="margin-top:8px">Keep a backup somewhere safe, such as your email or Drive. If you clear your browser data, entries and photos on this phone are lost.'+(bkPersisted()?' Chrome has agreed to protect Twimali’s storage from automatic clean-up. Clearing the browser’s data yourself still erases it.':'')+'</div></div>'
-   +'<div class="sect">Help</div><div class="card"><button type="button" class="btn" id="st-rp">Report a problem or ask</button><button type="button" class="btn" id="st-g1">Learn how to use Money Out</button><button type="button" class="btn" id="st-g2">Learn shared spaces</button><button type="button" class="btn" id="st-li">What Twimali Long gives</button><button type="button" class="btn" id="st-wel">Show the welcome advice again</button><button type="button" class="btn" id="st-pv">Privacy and terms</button></div>'
+   +'<div class="sect">Help</div><div class="card"><button type="button" class="btn" id="st-sh">Share Twimali</button><button type="button" class="btn" id="st-rp">Report a problem or ask</button><button type="button" class="btn" id="st-g1">Learn how to use Money Out</button><button type="button" class="btn" id="st-g2">Learn shared spaces</button><button type="button" class="btn" id="st-li">What Twimali Long gives</button><button type="button" class="btn" id="st-wel">Show the welcome advice again</button><button type="button" class="btn" id="st-pv">Privacy and terms</button></div>'
    +'<div class="stcr">© 2026 MK · Twimali · All rights reserved</div>';
   el.onclick=e=>{
     const t=e.target.closest('[data-th]');if(t){themeSet(t.dataset.th);renderSettings();return;}
@@ -5014,7 +5027,7 @@ function renderSettings(){
     const gl=e.target.closest('[data-gl]');if(gl){glowSet(gl.dataset.gl);renderSettings();return;}
     const opb=e.target.closest('[data-op]');if(opb){openingSet(opb.dataset.op);renderSettings();return;}
     const b=e.target.closest('button[id]');if(!b)return;
-    const f={'st-rp':openReport,'st-pl':openPayments,'st-li':openLongInfo,'st-py':openPayList,'st-rs':openRestore,'st-oc':openOwner,'st-pin':openPinMenu,'st-csv':exportCsv,'st-bkn':openBackupNow,'st-bk':()=>backup(true),'st-bk2':()=>backup(false),'st-res':pickRestore,'st-wel':()=>showWelcome(false),'st-rg':openRegion,'st-g1':()=>openGuide('money',0),'st-g2':()=>openGuide('spaces',0),'st-pv':openPrivacy}[b.id];
+    const f={'st-sh':openShare,'st-rp':openReport,'st-pl':openPayments,'st-li':openLongInfo,'st-py':openPayList,'st-rs':openRestore,'st-oc':openOwner,'st-pin':openPinMenu,'st-csv':exportCsv,'st-bkn':openBackupNow,'st-bk':()=>backup(true),'st-bk2':()=>backup(false),'st-res':pickRestore,'st-wel':()=>showWelcome(false),'st-rg':openRegion,'st-g1':()=>openGuide('money',0),'st-g2':()=>openGuide('spaces',0),'st-pv':openPrivacy}[b.id];
     if(f)f();
   };
 }
@@ -5095,17 +5108,38 @@ function openGuide(key,i){
   const ab=s.querySelector('#gd-a');if(ab)ab.onclick=a.go;
 }
 
-const TW_BUILD=65;
+const TW_BUILD=66;
 function techInfo(){
-  const ua=navigator.userAgent,br=(ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/)||[]),bn={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[br[1]]||'Browser';
-  const os=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iPhone/iPad':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'Other';
+  const ua=navigator.userAgent,br=(ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/)||[]),bn={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[br[1]]||'a browser';
+  const os=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iPhone or iPad':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'another system';
   const w=innerWidth,h=innerHeight,kind=w<600?'phone':w<900?'tablet':'computer';
-  const inst=matchMedia('(display-mode: standalone)').matches?' · installed':'';
-  let l1='Twimali build '+TW_BUILD+' · '+bn+(br[2]?' '+br[2]:'')+' · '+os+' · '+kind+' '+w+'×'+h+inst+' · page '+page;
+  const inst=matchMedia('(display-mode: standalone)').matches?'installed app':'in the browser';
+  const PN={home:'Money Out',shared:'Shared expense',loans:'Owed',brain:'Brainstorm',ideas:'Brainstorm',settings:'Settings',yours:'Yours',mine:'Yours',breakdown:'Breakdown',guide:'Guide',all:'Money Out'};
+  const TN={regular:'a regular plan',cost:'shared costs',fund:'a fundraising',split:'a split'};
+  const L=['Twimali version '+TW_BUILD,os+' '+kind+' ('+w+'×'+h+'), '+bn+(br[2]?' '+br[2]:'')+', '+inst,'You were on: '+(PN[page]||page)];
   const sp=page==='shared'&&curSp?spaces.find(x=>x.id===curSp):null;
-  let l2=sp?'Space: '+sp.type+' · '+(sp.on?'online':'on this device')+(sp.on?(sp.on.owner?' · you manage it':' · you joined it'):'')+' · '+(sp.members||[]).length+' people · '+(sp.items||[]).length+' entries'+(sp.on&&sp.on.err?' · '+sp.on.err:''):'Spaces: '+spaces.length+' ('+spaces.filter(x=>x.on).length+' online)';
-  const l3='Last sync '+(spLast.t?new Date(spLast.t).toTimeString().slice(0,5)+' · '+spLast.ok+' · '+spLast.rej+' refused':'none yet')+' · last error: '+(spLast.err||'none');
-  return l1+'\n'+l2+'\n'+l3;
+  if(sp)L.push('The space: '+(TN[sp.type]||sp.type)+', '+(sp.on?'online, '+(sp.on.owner?'you manage it':'you joined it'):'kept on this device')+', '+(sp.members||[]).length+' people, '+(sp.items||[]).length+' entries');
+  else L.push('Spaces: '+spaces.length+' ('+spaces.filter(x=>x.on).length+' online)');
+  L.push('Last sync: '+(spLast.t?new Date(spLast.t).toTimeString().slice(0,5)+', '+(spLast.ok==='ok'?'worked':spLast.ok)+(spLast.rej?', '+spLast.rej+' changes undone':''):'none since you opened the app'));
+  L.push('Problems noticed: '+(spLast.err||(sp&&sp.on&&sp.on.err)||'none'));
+  return L;
+}
+
+const APP_URL='https://mlkthecreative.github.io/twimali/';
+const QR_SVG='<svg viewBox="-4 -4 45 45" class="qrs" role="img" aria-label="QR code that opens Twimali"><rect x="-4" y="-4" width="45" height="45" fill="#fff"/><path d="M0 0h7v1h-7zM13 0h1v1h-1zM15 0h1v1h-1zM19 0h1v1h-1zM21 0h5v1h-5zM27 0h2v1h-2zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h5v1h-5zM14 1h2v1h-2zM18 1h1v1h-1zM20 1h5v1h-5zM26 1h1v1h-1zM28 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM19 2h3v1h-3zM24 2h1v1h-1zM27 2h2v1h-2zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM11 3h2v1h-2zM14 3h3v1h-3zM20 3h1v1h-1zM22 3h4v1h-4zM27 3h2v1h-2zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h5v1h-5zM17 4h2v1h-2zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h2v1h-2zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h5v1h-5zM17 5h2v1h-2zM22 5h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM8 7h2v1h-2zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM22 7h2v1h-2zM26 7h1v1h-1zM4 8h4v1h-4zM10 8h1v1h-1zM12 8h1v1h-1zM17 8h2v1h-2zM21 8h1v1h-1zM25 8h3v1h-3zM30 8h2v1h-2zM35 8h1v1h-1zM0 9h2v1h-2zM3 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM17 9h1v1h-1zM20 9h2v1h-2zM23 9h2v1h-2zM26 9h2v1h-2zM32 9h2v1h-2zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM16 10h2v1h-2zM21 10h1v1h-1zM24 10h4v1h-4zM29 10h1v1h-1zM31 10h1v1h-1zM33 10h3v1h-3zM0 11h1v1h-1zM3 11h1v1h-1zM9 11h1v1h-1zM11 11h4v1h-4zM17 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM26 11h4v1h-4zM31 11h2v1h-2zM34 11h1v1h-1zM0 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM11 12h1v1h-1zM13 12h3v1h-3zM18 12h1v1h-1zM21 12h2v1h-2zM27 12h1v1h-1zM29 12h2v1h-2zM33 12h4v1h-4zM1 13h2v1h-2zM7 13h2v1h-2zM10 13h3v1h-3zM18 13h1v1h-1zM20 13h3v1h-3zM25 13h5v1h-5zM32 13h1v1h-1zM34 13h2v1h-2zM0 14h2v1h-2zM3 14h1v1h-1zM6 14h3v1h-3zM10 14h4v1h-4zM15 14h1v1h-1zM19 14h2v1h-2zM22 14h3v1h-3zM26 14h2v1h-2zM29 14h1v1h-1zM31 14h1v1h-1zM33 14h2v1h-2zM0 15h2v1h-2zM4 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h2v1h-2zM21 15h1v1h-1zM23 15h2v1h-2zM27 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM34 15h1v1h-1zM36 15h1v1h-1zM0 16h2v1h-2zM3 16h1v1h-1zM5 16h3v1h-3zM11 16h3v1h-3zM20 16h3v1h-3zM29 16h3v1h-3zM33 16h2v1h-2zM1 17h1v1h-1zM3 17h2v1h-2zM8 17h1v1h-1zM11 17h2v1h-2zM14 17h5v1h-5zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM26 17h4v1h-4zM32 17h2v1h-2zM0 18h1v1h-1zM6 18h1v1h-1zM8 18h2v1h-2zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h2v1h-2zM21 18h1v1h-1zM25 18h3v1h-3zM31 18h1v1h-1zM33 18h2v1h-2zM0 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h6v1h-6zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM34 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h3v1h-3zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h4v1h-4zM21 20h1v1h-1zM23 20h1v1h-1zM29 20h2v1h-2zM34 20h1v1h-1zM0 21h4v1h-4zM7 21h3v1h-3zM11 21h3v1h-3zM15 21h2v1h-2zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h2v1h-2zM26 21h2v1h-2zM32 21h4v1h-4zM0 22h1v1h-1zM2 22h6v1h-6zM10 22h1v1h-1zM15 22h2v1h-2zM18 22h3v1h-3zM23 22h7v1h-7zM33 22h1v1h-1zM0 23h2v1h-2zM3 23h1v1h-1zM5 23h1v1h-1zM8 23h2v1h-2zM11 23h5v1h-5zM21 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM2 24h1v1h-1zM4 24h6v1h-6zM14 24h4v1h-4zM19 24h7v1h-7zM27 24h1v1h-1zM29 24h3v1h-3zM34 24h2v1h-2zM0 25h6v1h-6zM9 25h4v1h-4zM14 25h1v1h-1zM16 25h1v1h-1zM21 25h1v1h-1zM26 25h3v1h-3zM32 25h2v1h-2zM3 26h1v1h-1zM5 26h4v1h-4zM13 26h1v1h-1zM15 26h2v1h-2zM20 26h1v1h-1zM22 26h1v1h-1zM26 26h4v1h-4zM31 26h1v1h-1zM2 27h3v1h-3zM7 27h1v1h-1zM9 27h4v1h-4zM14 27h1v1h-1zM16 27h3v1h-3zM20 27h1v1h-1zM24 27h1v1h-1zM26 27h2v1h-2zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h3v1h-3zM0 28h2v1h-2zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h3v1h-3zM12 28h1v1h-1zM15 28h1v1h-1zM18 28h2v1h-2zM23 28h2v1h-2zM27 28h6v1h-6zM34 28h3v1h-3zM8 29h1v1h-1zM11 29h2v1h-2zM14 29h4v1h-4zM20 29h1v1h-1zM22 29h3v1h-3zM26 29h3v1h-3zM32 29h2v1h-2zM0 30h7v1h-7zM8 30h2v1h-2zM13 30h1v1h-1zM15 30h2v1h-2zM18 30h2v1h-2zM23 30h2v1h-2zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h3v1h-3zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM11 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM21 31h2v1h-2zM24 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM34 31h2v1h-2zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM8 32h2v1h-2zM11 32h1v1h-1zM16 32h1v1h-1zM18 32h2v1h-2zM22 32h2v1h-2zM28 32h8v1h-8zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM9 33h2v1h-2zM12 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM24 33h1v1h-1zM30 33h2v1h-2zM34 33h1v1h-1zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM12 34h1v1h-1zM17 34h3v1h-3zM23 34h2v1h-2zM27 34h1v1h-1zM30 34h2v1h-2zM33 34h3v1h-3zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h2v1h-2zM12 35h5v1h-5zM19 35h2v1h-2zM23 35h1v1h-1zM26 35h2v1h-2zM29 35h1v1h-1zM31 35h2v1h-2zM34 35h2v1h-2zM0 36h7v1h-7zM13 36h3v1h-3zM17 36h5v1h-5zM24 36h1v1h-1zM27 36h1v1h-1zM32 36h1v1h-1zM34 36h3v1h-3z" fill="#161614"/></svg>';
+function openShare(){
+  const s=openSheet('<h2>Share Twimali</h2><div class="muted">Someone can scan this with their phone camera. It opens Twimali, and they can install it from there.</div>'
+   +'<div class="qrw">'+QR_SVG+'<span class="qri"><img src="icon-192.png" alt=""></span></div><div class="qrl">'+esc(APP_URL.replace('https://','').replace(/\/$/,''))+'</div>'
+   +'<div class="qrn">Only the app’s address is in the code. Nothing about you or your entries.</div>'
+   +'<ol class="qrst"><li>They point their camera at the code.</li><li>Twimali opens in their browser.</li><li>They tap Install (or Add to Home screen).</li></ol>'
+   +'<button type="button" class="btn pri" id="sh-s" style="margin-top:14px">Share link</button><button type="button" class="btn" id="sh-c">Copy link</button><button type="button" class="btn" id="sh-x">Done</button>');
+  const q=x=>s.querySelector(x);
+  const copy=()=>{const ok=()=>toast('Link copied');
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(APP_URL).then(ok,fb);else fb();
+    function fb(){const t=document.createElement('textarea');t.value=APP_URL;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){toast('Copy failed. The link is '+APP_URL);}t.remove();}};
+  q('#sh-c').onclick=copy;
+  q('#sh-s').onclick=()=>{if(navigator.share)navigator.share({title:'Twimali',text:'Twimali: see where your money goes.',url:APP_URL}).catch(()=>{});else copy();};
+  q('#sh-x').onclick=closeSheet;
 }
 function rpMail(u){location.href=u;}
 function openReport(){
@@ -5115,8 +5149,8 @@ function openReport(){
    +'<div class="rpto">✉️ It goes to <b>'+esc(CONTACT)+'</b> from your own email app. The reply comes back there.</div>'
    +'<label>What is it about?</label><div class="chips" id="rp-k">'+Object.keys(K).map(k=>'<button type="button" class="chip'+(k===kind?' on':'')+'" data-k="'+k+'">'+K[k]+'</button>').join('')+'</div>'
    +'<div class="rpf"><label for="rp-m">What happened?</label><textarea id="rp-m" maxlength="1500" placeholder="For example: I tapped Payment received for Rhoda, it said Saved, but nothing changed."></textarea></div>'
-   +'<label class="rpck"><input type="checkbox" id="rp-t" checked> Add technical details (no names or amounts)</label>'
-   +'<div class="tech" id="rp-tx">'+esc(tech)+'</div>'
+   +'<label class="rpck"><input type="checkbox" id="rp-t" checked> Add app details to help fix it faster</label>'
+   +'<details class="rpd" id="rp-tx"><summary>See what gets added</summary><ul>'+tech.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="rpnb">No names, amounts or messages.</div></details>'
    +'<div class="ferr" id="rp-er" hidden></div><button type="button" class="btn pri" id="rp-s" style="margin-top:12px">Send by email</button><button type="button" class="btn" id="rp-x">Cancel</button>');
   const q=x=>s.querySelector(x),lab=()=>{q('label[for="rp-m"]').textContent=kind==='bug'?'What happened?':kind==='q'?'Your question':'Your idea';};
   q('#rp-k').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;s.querySelectorAll('#rp-k .chip').forEach(x=>x.classList.toggle('on',x===b));lab();};
@@ -5124,7 +5158,7 @@ function openReport(){
   q('#rp-x').onclick=closeSheet;
   q('#rp-s').onclick=()=>{
     const m=q('#rp-m').value.trim(),er=q('#rp-er');if(!m){er.textContent='Write a few words first.';er.hidden=false;return;}er.hidden=true;
-    const body=m+(q('#rp-t').checked?'\n\n-- Technical details --\n'+tech:'');
+    const body=m+(q('#rp-t').checked?'\n\n-- App details --\n'+tech.map(x=>'• '+x).join('\n'):'');
     rpMail('mailto:'+CONTACT+'?subject='+encodeURIComponent('Twimali: '+K[kind])+'&body='+encodeURIComponent(body));
     toast('Your email app should open now');
   };
