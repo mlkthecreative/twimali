@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-+KuyOSdoqZOUC4EgHKudDWN9mocJ5sloftzAFMxCrGM=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-3JCf8pcxVYS2tV21MEmQu1XDzm7dEvEt9P8y7VV5aU0=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -670,11 +670,11 @@ body.guest #ghBtn{pointer-events:none}
   .drb:hover:not(.on),.xt:hover,.nc:hover,.spc:hover{background:var(--accent-soft)}
 }
 @media (min-width:1360px) and (min-height:560px){
-  body[data-pg="home"] .wrap{max-width:1380px;display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:32px;align-items:start}
+  body[data-pg="home"] .wrap{max-width:1380px}
   body[data-pg="home"] .wrap>header,body[data-pg="home"] .wrap>.monthnav{grid-column:1/-1}
   body[data-pg="home"] .wrap>#bkstrip{grid-column:1/-1;grid-row:3}
   body[data-pg="home"] .wrap>main#pg-home{grid-column:1;grid-row:4}
-  body[data-pg="home"] #aside{display:block;grid-column:2;grid-row:4;position:sticky;top:16px;align-self:start;padding:16px 18px;border:1px solid var(--edge);border-radius:14px;background:var(--card);font-size:calc(14px*var(--fs,1))}
+  body[data-pg="home"] #aside{display:none;grid-column:2;grid-row:4;position:sticky;top:16px;align-self:start;padding:16px 18px;border:1px solid var(--edge);border-radius:14px;background:var(--card);font-size:calc(14px*var(--fs,1))}
   body[data-pg="home"] #aside:empty{display:none}
   #aside .at{font-size:calc(12px*var(--fs,1));font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
   #aside .ar{display:flex;justify-content:space-between;gap:10px;margin:6px 0}
@@ -959,6 +959,16 @@ mark.hl-g{background:var(--hl-g)}mark.hl-p{background:var(--hl-p)}mark.hl-b{back
 .gtl .btn.hl{border-color:var(--accent);color:var(--accent)}
 .plr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.plr:first-of-type{border-top:0}.plr b{font-size:calc(16px*var(--fs,1))}.plr small{font-size:calc(12.5px*var(--fs,1))}
 .kesn{color:var(--muted);font-size:calc(13px*var(--fs,1));line-height:1.45;margin:6px 2px 10px}
+
+.dueh{display:flex;justify-content:flex-end;margin:10px 2px -4px}.dueh button{background:none;border:0;color:var(--muted);font:inherit;font-size:calc(13px*var(--fs,1));display:flex;align-items:center;gap:6px;padding:6px 2px;cursor:pointer}
+.dueh svg{width:14px;height:14px}
+.dotw{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:10px 6px 0;color:var(--muted);font-size:calc(13px*var(--fs,1))}
+.ddot{--dc:217,150,63;position:relative;width:36px;height:36px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 40% 35%,#ffd27a,#d9963f 70%);color:#2a1c06;font:inherit;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px 4px rgba(var(--dc),.5);animation:dglow 1.8s ease-in-out infinite}
+.ddot.red{--dc:212,87,75;background:radial-gradient(circle at 40% 35%,#ff9a8f,#d4574b 70%);color:#2a0b07}
+.ddot::after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid rgb(var(--dc));opacity:0;animation:dring 1.8s ease-out infinite;pointer-events:none}
+@keyframes dglow{0%,100%{box-shadow:0 0 10px 2px rgba(var(--dc),.4)}50%{box-shadow:0 0 18px 6px rgba(var(--dc),.7)}}
+@keyframes dring{0%{transform:scale(1);opacity:.75}100%{transform:scale(2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ddot,.ddot::after{animation:none}}
 </style>
 </head>
 <body>
@@ -2423,12 +2433,27 @@ function dueCards(where){
     }}
   return out;
 }
+const DFK='wiw.duefold.v1';
+const dueKey=x=>x.l?'l:'+x.l.id+':'+(x.late?1:0):'s:'+x.sp.id+':'+(x.k==='open'?(x.d.match(/^\d+/)||['1'])[0]:x.pin);
 function renderDueCards(){
   const el=$('#dueBox');if(!el)return;
   const where=page==='home'?'home':(page==='shared'&&!curSp?'shared':(page==='loans'?'loans':''));
   const it=where?dueCards(where):[];
-  el.innerHTML=it.slice(0,5).map((x,n)=>'<div class="duec'+(x.late?' late':'')+'"><div class="dt"><div class="dpin">'+esc(x.pin)+'</div><b>'+esc(x.t)+'</b><span>'+esc(x.d)+'</span></div><button type="button" class="btn pri" data-dn="'+n+'">'+x.b+'</button></div>').join('');
-  el.onclick=e=>{const b=e.target.closest('[data-dn]');if(!b)return;const x=it[+b.dataset.dn];if(!x)return;
+  let fold=null;try{fold=JSON.parse(localStorage.getItem(DFK)||'null');}catch(e){}
+  const keys=it.map(dueKey);
+  if(fold&&Array.isArray(fold.k)&&keys.some(k=>!fold.k.includes(k))){fold=null;try{localStorage.removeItem(DFK);}catch(e){}}
+  if(!it.length){el.innerHTML='';return;}
+  const red=it.some(x=>x.late);
+  if(fold){
+    el.innerHTML='<div class="dotw"><span>'+it.length+' due</span><button type="button" class="ddot'+(red?' red':'')+'" data-dopen aria-label="'+it.length+(it.length===1?' thing':' things')+' due. Tap to show">'+it.length+'</button></div>';
+  }else{
+    el.innerHTML='<div class="dueh"><button type="button" data-dfold aria-label="Fold the due cards away">Fold away <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'
+     +it.slice(0,5).map((x,n)=>'<div class="duec'+(x.late?' late':'')+'"><div class="dt"><div class="dpin">'+esc(x.pin)+'</div><b>'+esc(x.t)+'</b><span>'+esc(x.d)+'</span></div><button type="button" class="btn pri" data-dn="'+n+'">'+x.b+'</button></div>').join('');
+  }
+  el.onclick=e=>{
+    if(e.target.closest('[data-dfold]')){try{localStorage.setItem(DFK,JSON.stringify({k:keys}));}catch(e){}renderDueCards();const d=el.querySelector('[data-dopen]');if(d)d.focus();return;}
+    if(e.target.closest('[data-dopen]')){try{localStorage.removeItem(DFK);}catch(e){}renderDueCards();return;}
+    const b=e.target.closest('[data-dn]');if(!b)return;const x=it[+b.dataset.dn];if(!x)return;
     if(x.k==='loan'){if(page!=='loans')showPage('loans');openLoan(x.l.id);return;}
     const sp=spaces.find(y=>y.id===x.sp.id);if(!sp)return;
     showPage('shared');curSp=sp.id;curStep=null;renderShared();window.scrollTo(0,0);if(x.k==='pay')openItemForm(sp,null,'pay');};
