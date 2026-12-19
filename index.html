@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-Yb4ZWz72DeMhtfjxEEcrosNthGbjatDaik/VH/a0J+U=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-+KuyOSdoqZOUC4EgHKudDWN9mocJ5sloftzAFMxCrGM=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -2037,7 +2037,7 @@ function showSplash(){
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sm=location.search.match(/[?&]splash=(\w+)/);
   if(reduce||(!sm&&navigator.webdriver))return;
-  if(/[#&](j|recover)=/.test(location.hash)||/[?&](title|text|url)=/.test(location.search))return;
+  if(/[#&](j|recover)=/.test(location.hash)||/[?&](title|text|url|reference|trxref)=/.test(location.search))return;
   const hm=LOGO.match(SPL_HEADRE);if(!hm||!document.body.animate)return;
   let seen=false;try{seen=!!localStorage.getItem(SEENK);}catch(e){}
   const forced=sm&&({'1':'full','name':'name'})[sm[1]];
@@ -4657,7 +4657,7 @@ function payAddEntry(ref,amount){
   if(payS.done===ref)return;
   const id='pay_'+ref;
   if(!entries.some(x=>x.id===id)){
-    entries.push({id,amount:Math.round(Number(amount)||0)/100,fee:0,place:'Twimali Long',medium:'M-Pesa',imp:'',ts:Date.now(),reason:'Paid through Paystack for Twimali Long ('+planOf(payS.buy).name.toLowerCase()+')',code:ref,source:'paystack'});
+    entries.push({id,amount:Math.round(Number(amount)||0)/100,fee:0,place:'Twimali Long',medium:payS.via==='card'?'Card':'M-Pesa',imp:'',ts:Date.now(),reason:'Paid through Paystack for Twimali Long ('+planOf(payS.buy).name.toLowerCase()+')',code:ref,source:'paystack'});
     if(!persist())return;
   }
   payHistAdd({ref,amount:Math.round(Number(amount)||0)/100,plan:payS.buy,ts:Date.now(),phone:String(payS.phone||'').replace(/[^0-9]/g,'').slice(-3),email:payS.email||''});
@@ -4816,27 +4816,46 @@ function openRestore(){
     }catch(e){go.disabled=false;go.textContent='Restore my plan';show(payErrText(e));}
   };
 }
-function tryPayForm(purpose){
-  const pl=planOf(purpose);
-  const s=openSheet('<h2>Pay with M-PESA</h2><div class="muted">Twimali Long · '+esc(pl.name.toLowerCase())+'</div><div style="font-size:30px;font-weight:700;margin:2px 0 12px">'+esc(kesFmt(pl.kes))+'</div><label for="pk-p">M-PESA number</label><input id="pk-p" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" value="'+esc(payS.phone||'')+'"><label for="pk-e">Email for your receipt</label><input id="pk-e" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(payS.email||'')+'"><div class="note warn rcn" id="pk-rc">'+RCN+'</div><div class="ferr" id="pk-er" hidden></div><button class="btn pri" id="pk-s">Send M-PESA prompt</button><button class="btn" id="pk-x">Cancel</button>');
+function tryPayForm(purpose,how){
+  const pl=planOf(purpose);let card=how==='card';
+  const s=openSheet('<h2>Pay for Twimali Long</h2><div class="muted">'+esc(pl.name)+'</div><div style="font-size:30px;font-weight:700;margin:2px 0 12px">'+esc(kesFmt(pl.kes))+'</div>'
+   +'<div class="chips" id="pk-how"><button type="button" class="chip'+(card?'':' on')+'" data-how="mp">M-Pesa</button><button type="button" class="chip'+(card?' on':'')+'" data-how="card">Card or other ways</button></div>'
+   +'<div class="muted" id="pk-hw" style="margin:8px 0 2px"></div>'
+   +'<div id="pk-pw"><label for="pk-p">M-PESA number</label><input id="pk-p" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" value="'+esc(payS.phone||'')+'"></div>'
+   +'<label for="pk-e">Email for your receipt</label><input id="pk-e" type="email" autocomplete="email" placeholder="name@example.com" value="'+esc(payS.email||'')+'"><div class="note warn rcn" id="pk-rc">'+RCN+'</div><div class="ferr" id="pk-er" hidden></div><button class="btn pri" id="pk-s"></button><button class="btn" id="pk-x">Cancel</button>');
   const er=s.querySelector('#pk-er'),show=m=>{er.textContent=m;er.hidden=!m;};
-  s.querySelector('#pk-x').onclick=openPayments;
   const go=s.querySelector('#pk-s');
+  const lab=()=>{s.querySelector('#pk-pw').hidden=card;go.textContent=card?'Continue to Paystack':'Send M-PESA prompt';
+    s.querySelector('#pk-hw').textContent=card?'Visa, Mastercard, Apple Pay, Google Pay or bank. Paystack’s secure page opens, then brings you back here.':'A prompt pops up on your phone. Enter your M-PESA PIN.';};
+  lab();
+  s.querySelector('#pk-how').onclick=e=>{const b=e.target.closest('[data-how]');if(!b)return;card=b.dataset.how==='card';s.querySelectorAll('#pk-how .chip').forEach(x=>x.classList.toggle('on',x===b));show('');lab();};
+  s.querySelector('#pk-x').onclick=openPayments;
   go.onclick=async()=>{
     const ph=s.querySelector('#pk-p').value.trim(),em=s.querySelector('#pk-e').value.trim();
     const d=ph.replace(/[^0-9]/g,'');
-    if(!/^(0|254)?[17][0-9]{8}$/.test(d)){show('Enter a Safaricom number such as 0712 345 678.');return;}
+    if(!card&&!/^(0|254)?[17][0-9]{8}$/.test(d)){show('Enter a Safaricom number such as 0712 345 678.');return;}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){show('Enter your email so Paystack can send a receipt.');return;}
-    show('');go.textContent='Sending…';go.disabled=true;
+    show('');go.textContent=card?'Opening Paystack…':'Sending…';go.disabled=true;
     try{
+      if(card){
+        const r=await payCall({action:'start',mode:'checkout',purpose:pl.id,email:em,back:location.origin+location.pathname});
+        if(!r||!/^https:\/\/checkout\.paystack\.com\//.test(String(r.url||'')))throw new Error('declined');
+        payS.email=em;payS.ref=r.ref;payS.buy=pl.id;payS.via='card';paySave();noLockOnce();location.href=r.url;return;
+      }
       const r=await payCall({action:'start',purpose:pl.id,phone:ph,email:em});
-      payS.phone=ph;payS.email=em;payS.ref=r.ref;payS.buy=pl.id;paySave();payWait(r.ref);
-    }catch(e){go.disabled=false;go.textContent='Send M-PESA prompt';show(payErrText(e));}
+      payS.phone=ph;payS.email=em;payS.ref=r.ref;payS.buy=pl.id;payS.via='mpesa';paySave();payWait(r.ref);
+    }catch(e){go.disabled=false;lab();show(payErrText(e));}
   };
+}
+function payReturn(){
+  try{const u=new URL(location.href),ref=u.searchParams.get('reference')||u.searchParams.get('trxref');if(!ref)return;
+    u.searchParams.delete('reference');u.searchParams.delete('trxref');history.replaceState(history.state,'',u.pathname+(u.search?u.search:'')+u.hash);
+    if(payS&&payS.ref&&payS.ref===ref)setTimeout(()=>payWait(ref),600);}catch(e){}
 }
 function payWait(ref){
   const my=++payTok;
-  const s=openSheet('<h2>Check your phone</h2><div class="muted" id="pw-t" style="margin:4px 0 14px">Enter your M-PESA PIN to pay '+esc(kesFmt(planOf(payS.buy).kes))+'.</div><div class="muted" id="pw-s">Waiting for confirmation…</div><div style="height:4px;background:var(--accent-soft);border-radius:2px;margin:12px 0"><div id="pw-bar" style="width:5%;height:4px;background:var(--accent);border-radius:2px;transition:width 1s linear"></div></div><div class="muted">You can close this. Tap Twimali Long later to check.</div><div id="pw-b"></div><button class="btn" id="pw-x">Close</button>');
+  const cv=payS.via==='card';
+  const s=openSheet('<h2>'+(cv?'Confirming your payment':'Check your phone')+'</h2><div class="muted" id="pw-t" style="margin:4px 0 14px">'+(cv?'Paystack is confirming your payment of '+esc(kesFmt(planOf(payS.buy).kes))+'.':'Enter your M-PESA PIN to pay '+esc(kesFmt(planOf(payS.buy).kes))+'.')+'</div><div class="muted" id="pw-s">Waiting for confirmation…</div><div style="height:4px;background:var(--accent-soft);border-radius:2px;margin:12px 0"><div id="pw-bar" style="width:5%;height:4px;background:var(--accent);border-radius:2px;transition:width 1s linear"></div></div><div class="muted">You can close this. Tap Twimali Long later to check.</div><div id="pw-b"></div><button class="btn" id="pw-x">Close</button>');
   s.querySelector('#pw-x').onclick=()=>{payTok++;closeSheet();};
   const live=()=>my===payTok&&document.body.contains(s);
   const fail=(msg,again)=>{if(!live())return;s.querySelector('#pw-s').textContent=msg;s.querySelector('#pw-bar').style.width='0%';s.querySelector('#pw-b').innerHTML=again?'<button class="btn pri" id="pw-r">'+again+'</button>':'';const r=s.querySelector('#pw-r');if(r)r.onclick=again==='Try again'?()=>{payS.ref='';paySave();openPayments();}:()=>payWait(ref);};
@@ -4855,7 +4874,7 @@ function payWait(ref){
   })();
 }
 function payDone(ref,amount){
-  const s=openSheet('<h2>Payment confirmed</h2><div class="muted">KES '+esc(String(Math.round(Number(amount)||0)/100))+' · M-PESA · reference '+esc(ref)+'</div><div class="card" style="margin-top:12px"><b>Twimali Long</b><div class="muted" id="pd-l">'+esc(planLine(planNow)||'Your payment was received.')+'</div><div class="note warn rcn" id="pd-rc">'+RCN+'</div><div class="muted">The payment is in Money Out. You can find these details again in Settings, under Twimali Long, in Your payments.</div></div><button class="btn pri" id="pd-x">Done</button>');
+  const s=openSheet('<h2>Payment confirmed</h2><div class="muted">KES '+esc(String(Math.round(Number(amount)||0)/100))+' · '+(payS.via==='card'?'Paystack':'M-PESA')+' · reference '+esc(ref)+'</div><div class="card" style="margin-top:12px"><b>Twimali Long</b><div class="muted" id="pd-l">'+esc(planLine(planNow)||'Your payment was received.')+'</div><div class="note warn rcn" id="pd-rc">'+RCN+'</div><div class="muted">The payment is in Money Out. You can find these details again in Settings, under Twimali Long, in Your payments.</div></div><button class="btn pri" id="pd-x">Done</button>');
   s.querySelector('#pd-x').onclick=closeSheet;
 }
 function renderSettings(){
@@ -5167,7 +5186,7 @@ document.addEventListener('visibilitychange',()=>{
   const shared=[p.get('title'),p.get('text'),p.get('url')].filter(Boolean).join(' ').trim();
   if(shared){history.replaceState(null,'',location.pathname);handleMessage(shared,'');}
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-  spCheckJoin();spCheckRecover();
+  spCheckJoin();spCheckRecover();payReturn();
   if(spaces.some(x=>x.on))setTimeout(spSyncAll,1200);
   if(payS.plan&&!isGuest())setTimeout(()=>{planGet().catch(()=>{});},1500);
 })();
