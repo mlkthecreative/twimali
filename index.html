@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-7eycGn19t0prDp9h3/7blgBL/BjmH64gIsXFThDJCVs=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-Yb4ZWz72DeMhtfjxEEcrosNthGbjatDaik/VH/a0J+U=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -914,7 +914,7 @@ mark.hl-g{background:var(--hl-g)}mark.hl-p{background:var(--hl-p)}mark.hl-b{back
 #dueBox:empty{display:none}
 .duec{display:flex;gap:12px;align-items:center;margin:10px 0 0;padding:14px;border-radius:16px;background:var(--card);border:1px solid #c98a3e;border-left:5px solid #d9963f}
 .duec .dt{flex:1;min-width:0;font-size:calc(14px*var(--fs,1));line-height:1.4}.duec .dt b{display:block;font-size:calc(16px*var(--fs,1))}.due .dt span{color:var(--muted)}
-.duec .btn{margin:0;width:auto;padding:10px 16px;flex:0 0 auto}.dpin{font-size:calc(11px*var(--fs,1));letter-spacing:.06em;text-transform:uppercase;color:#b8761f;font-weight:700;margin-bottom:2px}
+.duec.late{border-color:#c9574b;border-left-color:#d4574b}.duec.late .dpin{color:#d4574b}.duec .btn{margin:0;width:auto;padding:10px 16px;flex:0 0 auto}.dpin{font-size:calc(11px*var(--fs,1));letter-spacing:.06em;text-transform:uppercase;color:#b8761f;font-weight:700;margin-bottom:2px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dpin{color:#d9963f}}:root[data-theme=dark] .dpin{color:#d9963f}
 .ppr{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;padding:11px 0;cursor:pointer}
 .ppr:first-child{border-top:0}.ppr b{font-size:calc(16px*var(--fs,1))}.ppr small{display:block;color:var(--muted);font-size:calc(13px*var(--fs,1));margin-top:2px}
@@ -933,6 +933,32 @@ mark.hl-g{background:var(--hl-g)}mark.hl-p{background:var(--hl-p)}mark.hl-b{back
 .gok{color:var(--muted);font-size:calc(13px*var(--fs,1));line-height:1.4;margin-top:10px}
 .rk h3{margin:18px 0 6px;font-size:calc(16px*var(--fs,1))}.rk ol{margin:0;padding-left:20px}.rk li{margin:4px 0;line-height:1.45}.rk p{margin:0;color:var(--muted);line-height:1.45}
 .rkw{padding:12px 14px;border-radius:14px;background:var(--tint,#F3ECE2);border:1px solid var(--tint-line,#E2D6C6);line-height:1.45}
+
+.gbw{position:relative;display:inline-block;padding:2px 14px;min-width:200px;vertical-align:middle}
+.gbw .heroamt{position:relative}
+.gbk{position:absolute;left:0;top:-3px;width:100%;height:calc(100% + 6px);border-radius:14px;overflow:hidden;pointer-events:none}
+.gs{transition:opacity .28s ease var(--d),transform .28s ease var(--d);transform-box:fill-box;transform-origin:center}
+.gbw.open .gs{opacity:0;transform:scale(.5)}
+.gc{fill:var(--gbg,#E9E1D4)}.gp{fill:var(--gsp,#D8CCB8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--gbg:#22201C;--gsp:#3A342C}}:root[data-theme=dark]{--gbg:#22201C;--gsp:#3A342C}
+@media (prefers-reduced-motion:reduce){.gs{transition:none}}
+.bgw{margin-top:10px;padding:10px 12px;border-radius:12px;background:#F6E7CF;color:#7a4b12;font-size:calc(14px*var(--fs,1));line-height:1.4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bgw{background:#3a2c17;color:#f1c98a}}:root[data-theme=dark] .bgw{background:#3a2c17;color:#f1c98a}
+.crw{position:fixed;inset:0;background:#0b0b0a;z-index:400;display:flex;flex-direction:column;touch-action:none}
+.crh{padding:16px 18px 6px;color:#f4eee4}.crh b{font-size:calc(18px*var(--fs,1));display:block}.crh span{color:#b9b2a6;font-size:calc(14px*var(--fs,1));line-height:1.4}
+.crs{flex:1;min-height:0;position:relative;margin:4px 0;padding:16px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.crs .in{position:relative;max-width:100%;max-height:100%;display:flex}.crs img{max-width:100%;max-height:calc(100vh - 215px);display:block;user-select:none;-webkit-user-drag:none}
+.crb{position:absolute;border:2px solid #2bb38c;box-shadow:0 0 0 9999px rgba(0,0,0,.62);touch-action:none;cursor:move}
+.crb i{position:absolute;width:34px;height:34px;touch-action:none}
+.crb i::after{content:'';position:absolute;width:22px;height:22px;border:4px solid #fff;border-radius:3px}
+.crb i[data-h="0"]{left:-14px;top:-14px}.crb i[data-h="0"]::after{left:8px;top:8px;border-right:0;border-bottom:0}
+.crb i[data-h="1"]{right:-14px;top:-14px}.crb i[data-h="1"]::after{right:8px;top:8px;border-left:0;border-bottom:0}
+.crb i[data-h="2"]{left:-14px;bottom:-14px}.crb i[data-h="2"]::after{left:8px;bottom:8px;border-right:0;border-top:0}
+.crb i[data-h="3"]{right:-14px;bottom:-14px}.crb i[data-h="3"]::after{right:8px;bottom:8px;border-left:0;border-top:0}
+.crf{display:flex;gap:10px;padding:10px 14px max(18px,env(safe-area-inset-bottom))}.crf .btn{margin:0;flex:1}
+.gtl .btn.hl{border-color:var(--accent);color:var(--accent)}
+.plr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.plr:first-of-type{border-top:0}.plr b{font-size:calc(16px*var(--fs,1))}.plr small{font-size:calc(12.5px*var(--fs,1))}
+.kesn{color:var(--muted);font-size:calc(13px*var(--fs,1));line-height:1.45;margin:6px 2px 10px}
 </style>
 </head>
 <body>
@@ -1172,7 +1198,9 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const tot=e=>(e.amount||0)+(e.fee||0);
 const fmt=n=>''+CUR+' '+new Intl.NumberFormat('en-GB',{maximumFractionDigits:2}).format(n||0);
 let veil=true;
-function drawPx(){const c=document.getElementById('pxc');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle=getComputedStyle(document.body).color;x.font='700 5px IN, system-ui, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(c.dataset.t,c.width/2,c.height/2+.5);}
+const GSPOTS=[["M0.6 59.5 0.6 63.9 3.2 63.9 4.6 60.7Z","M-4.6 60.8Q-11 59.8 -28.3 63.6Q-45.7 67.4 -28 70.9Q-10.3 74.5 -7.5 74Q-4.7 73.5 -1.5 67.6Q1.7 61.7 -4.6 60.8Z"],["M0.5 37.9 0.5 25.8 2.7 26.5 2.6 37.1Z","M-5.3 37.4Q-9.7 38.8 -25.5 37.4Q-41.3 35.9 -24.8 31Q-8.4 26 -4.8 27.1Q-1.2 28.3 -1 32.2Q-0.9 36 -5.3 37.4Z"],["M13.7 0.2 -0.1 0.2 -0.1 5.7 3.4 7.3 13.5 1Z","M11.1 -3.6Q12.1 -6.6 5.9 -11.7Q-0.4 -16.8 -4.5 -12.3Q-8.6 -7.9 -7.8 -4Q-7 -0.1 -2.1 1.8Q2.8 3.7 6.5 1.6Q10.1 -0.6 11.1 -3.6Z"],["M31.9 46.4 40.8 41.9 39.2 30.9 23.3 20 21 21.6 21.8 40.3Z","M27.9 40.8Q31.4 43.5 34.8 41.7Q38.2 40 37.2 35.8Q36.1 31.7 30.4 27.3Q24.6 22.8 24 23.9Q23.4 24.9 23.9 31.5Q24.4 38.1 27.9 40.8Z"],["M6.6 58.9 3.7 60.6 2.2 63.8 21.1 63.8 21.1 63.7Z","M12.7 63.7Q7.5 62 6.5 62.7Q5.6 63.5 2.8 68.7Q0.1 73.9 4.9 78.7Q9.7 83.4 13.8 77.9Q17.9 72.4 17.9 68.9Q18 65.4 12.7 63.7Z"],["M32.3 45.7 26.3 61.7 20.7 64.4 6.2 59.6 5.7 41.6 22.3 39.5Z","M25.4 44.9Q29.5 47 26.9 53.1Q24.3 59.2 22.3 60.3Q20.3 61.5 14.7 59.7Q9 58 8.5 50.7Q8 43.4 14.7 43.1Q21.4 42.8 25.4 44.9Z"],["M0.1 26.5 2.3 27.2 5.3 23.6 3.6 6.5 0.1 4.9Z","M-2.8 22.5Q0.8 23.9 1.8 22.6Q2.9 21.2 2.3 14.9Q1.8 8.7 -3.3 5.9Q-8.3 3.1 -10.3 6.7Q-12.4 10.3 -9.3 15.7Q-6.3 21.1 -2.8 22.5Z"],["M22.6 40.4 21.8 21.6 4.8 22.9 1.8 26.5 1.8 37.1 6.1 42.5Z","M13.2 38.5Q19.1 38 19 31Q18.9 24.1 12.5 24.7Q6.2 25.3 5.2 26.7Q4.2 28.1 4.2 31.8Q4.2 35.5 5.7 37.3Q7.3 39.1 13.2 38.5Z"],["M7 59.7 4.1 61.4 0 60.2 0 37.2 2.1 36.4 6.5 41.7Z","M4.6 50.4Q4.8 56.6 3.9 57.5Q3 58.4 -2.1 56.7Q-7.2 54.9 -6.9 49.3Q-6.6 43.6 -2.4 41.4Q1.7 39.3 3 41.7Q4.4 44.2 4.6 50.4Z"],["M39 31.5 46.7 19.5 44.2 12.5 32.6 8.4 26.3 11.9 23.1 20.6Z","M32.2 24.3Q38.3 28.8 41.2 23.9Q44.1 19 42.8 16.5Q41.5 14 37.5 12.6Q33.5 11.3 31.3 12.5Q29.1 13.7 27.6 16.7Q26.2 19.8 32.2 24.3Z"],["M35.9 64.4 51 61 42.7 41.9 40.5 41.2 31.6 45.7 25.5 61.7 30.9 64.4Z","M41 60.9Q48.4 59.4 44.9 51.9Q41.4 44.5 40.5 44.3Q39.6 44.2 36.5 46.1Q33.4 47.9 30.9 53.7Q28.4 59.5 31 60.9Q33.6 62.3 41 60.9Z"],["M23.9 20.8 27.1 12.1 12.9 0.2 2.8 6.5 4.6 23.6 21.6 22.3Z","M20.6 19.3Q21.6 19 22.8 15.8Q23.9 12.7 18.7 8.2Q13.5 3.7 9.6 6Q5.6 8.2 6.3 14.9Q6.9 21.6 13.2 20.6Q19.5 19.6 20.6 19.3Z"],["M51.1 0 51.3 5.6 43.9 13.3 32.4 9.1 33.4 0Z","M48.6 -2.1Q48.8 3.8 46.1 6.8Q43.4 9.8 38.9 8.4Q34.4 6.9 35.5 -0.6Q36.7 -8.1 37.8 -9.6Q38.9 -11.1 43.6 -9.5Q48.3 -7.9 48.6 -2.1Z"],["M33.1 9.1 34.1 0 12.8 0 12.6 0.8 26.7 12.7Z","M28.2 7.5Q30.4 6.1 31.7 -1.4Q33 -9 27.3 -8.7Q21.6 -8.3 19.5 -6.9Q17.4 -5.4 16.7 -2.6Q15.9 0.3 20.9 4.6Q25.9 8.9 28.2 7.5Z"],["M31.2 63.7 25.9 60.9 20.3 63.7 20.3 63.7Z","M35.3 72.5Q31.2 67.2 29 65.7Q26.8 64.2 24.6 64.9Q22.4 65.5 22.4 69.1Q22.4 72.6 26.7 77.2Q31 81.7 35.2 79.8Q39.5 77.8 35.3 72.5Z"],["M55.7 63.8 50.6 60.3 35.5 63.8Z","M52.9 72.3Q56.6 67.5 56.4 67.4Q56.1 67.3 53 65.4Q49.9 63.6 43 64.7Q36.1 65.9 39.6 71.3Q43.1 76.7 46.2 77Q49.3 77.2 52.9 72.3Z"],["M55.3 64.4 61.7 64.4 68 58.9 69.2 53 58 38.1 41.8 41.9 50.2 60.9Z","M55.6 60.8Q58.6 63.2 61.8 60.2Q65.1 57.3 65.6 55.2Q66.1 53.1 62 47.5Q57.9 42 51.7 43.2Q45.5 44.5 49.1 51.5Q52.6 58.4 55.6 60.8Z"],["M72.6 0.1 74.1 5.4 92.9 9.1 93 9 94.6 0.1Z","M74.8 -2.6Q77 3.2 83.9 4.8Q90.8 6.4 91 6.6Q91.2 6.8 92.8 -1.4Q94.3 -9.6 87.2 -10.8Q80.1 -12 76.3 -10.1Q72.6 -8.3 74.8 -2.6Z"],["M65.6 25 69.3 11.2 50.7 4.9 43.4 12.6 45.9 19.5 64.7 25.6Z","M62.6 22.7Q63 22.6 64.6 17.5Q66.2 12.5 59.1 9.9Q52 7.4 49.3 10.5Q46.6 13.5 47.6 16.1Q48.6 18.8 55.4 20.8Q62.3 22.9 62.6 22.7Z"],["M65.1 24.3 80.6 31.8 81.9 44.9 68.7 53.7 57.5 38.8 64.2 24.8Z","M66.2 28.1Q66.5 27.9 71.9 30.5Q77.4 33.2 78.3 38.1Q79.3 43 74.1 46.4Q68.9 49.7 65 43.9Q61.1 38.1 63.5 33.2Q65.8 28.4 66.2 28.1Z"],["M65 25 46.2 18.9 38.5 30.9 40 42 42.2 42.7 58.4 39Z","M58.9 31.9Q62 26.4 54.4 24.6Q46.8 22.9 44.3 27.2Q41.8 31.6 42 35.6Q42.2 39.6 43 39.9Q43.8 40.2 49.8 38.8Q55.7 37.4 58.9 31.9Z"],["M69 11.9 50.5 5.6 50.2 0.1 73.4 0.1 75 5.4Z","M69.9 6.4Q67.8 9.1 60.4 6.6Q53.1 4 52.6 -2.4Q52.2 -8.7 57.1 -10.1Q62 -11.4 65.1 -9.6Q68.3 -7.7 70.2 -2Q72.1 3.6 69.9 6.4Z"],["M103.5 63.7 103.5 62.3 97.1 58.1 86.9 63.7Z","M100.9 69.6Q101.2 64.2 98.7 62.7Q96.2 61.2 90.3 64.3Q84.4 67.5 84.8 71.6Q85.2 75.6 88.9 77.1Q92.7 78.6 96.7 76.8Q100.7 75 100.9 69.6Z"],["M77.6 63.8 67.4 58.2 61.2 63.8Z","M67.4 73.8Q73.2 80 76.5 77.8Q79.7 75.6 79.8 71.5Q80 67.3 74.2 64.6Q68.4 61.8 64.8 64.4Q61.1 67.1 61.4 67.3Q61.6 67.6 67.4 73.8Z"],["M81.4 44.1 94.3 49.7 97.6 58.7 87.3 64.4 77.1 64.4 67 58.8 68.2 52.9Z","M76.8 50.3Q81.5 46.9 86.6 48.9Q91.7 50.9 93.1 54.4Q94.6 58 88.4 61.1Q82.1 64.2 76.2 61.1Q70.3 58 71.2 55.8Q72.1 53.6 76.8 50.3Z"],["M107.8 60.6 116.9 63.7 102.8 63.7 102.8 62.3Z","M106.8 64Q108.8 63.6 114.3 65.5Q119.8 67.4 120.6 73.5Q121.4 79.7 115.8 79.7Q110.3 79.8 107.8 77.5Q105.4 75.2 105.1 69.8Q104.8 64.4 106.8 64Z"],["M64.7 25 68.4 11.1 74.3 4.6 93.1 8.3 94 23.5 80.2 32.6Z","M73.6 26.1Q67.4 23.6 69.5 18.3Q71.6 13 73.6 10.6Q75.6 8.1 83 9.2Q90.3 10.2 90.3 16.1Q90.4 22 85.1 25.3Q79.9 28.5 73.6 26.1Z"],["M131.7 22 128.3 6.4 113.9 4.1 108.7 7 113 27.8 124.8 27.7Z","M126.1 22.5Q128.6 20.4 127.2 14.8Q125.9 9.2 120.6 7.9Q115.3 6.6 113.2 7.8Q111.1 8.9 112.9 17Q114.6 25.1 119.1 24.9Q123.6 24.6 126.1 22.5Z"],["M81 44.9 93.9 50.5 104.1 35.2 104.3 31.9 93.5 22.8 79.6 31.8Z","M83.3 37.7Q84.1 42.6 88.9 45.1Q93.7 47.6 97.1 41.6Q100.5 35.5 100.9 34.3Q101.3 33 97.3 29.3Q93.3 25.6 88 29.2Q82.6 32.8 83.3 37.7Z"],["M113.6 0.1 114.6 4.8 109.4 7.7 92.2 9 93.8 0.1Z","M104.4 -9.4Q109.2 -7.9 110.3 -2.6Q111.4 2.8 109.5 3.7Q107.6 4.6 101 5.7Q94.5 6.8 96 -1.3Q97.6 -9.3 98.7 -10.1Q99.7 -10.8 104.4 -9.4Z"],["M131.1 21.3 141.2 24.8 147.3 43.8 145.9 45.6 124.6 46 124.2 26.9Z","M129.5 26.5Q132.1 24.2 135.8 25.9Q139.6 27.7 142.2 34.8Q144.9 41.9 144.4 42.7Q144 43.5 135.6 43.4Q127.2 43.3 127.1 36.1Q127 28.8 129.5 26.5Z"],["M103.9 32.6 113.8 27.7 109.5 6.9 92.3 8.2 92.2 8.3 93.2 23.5Z","M99.2 25.2Q103.1 28.6 107.2 27.2Q111.3 25.8 109.1 18Q107 10.1 100.9 10.6Q94.9 11.1 94.5 10.7Q94 10.4 94.7 16.1Q95.4 21.9 99.2 25.2Z"],["M131.2 0.1 130.9 3.4 128.2 7.2 113.8 4.8 112.9 0.1Z","M117.9 -11.8Q121.8 -15.4 125.1 -9.2Q128.5 -2.9 128.6 -0.6Q128.7 1.7 127.8 3.2Q126.8 4.6 121.7 3.5Q116.6 2.4 115.3 -2.9Q114 -8.3 117.9 -11.8Z"],["M116.6 64.3 107.5 61.2 116.5 47.4 124.9 45.5 129.2 61.5 125.3 64.3Z","M115.9 61.7Q110 60.2 113.8 55.1Q117.6 50 120.6 49.2Q123.7 48.4 125.2 54.2Q126.7 60.1 124.2 61.6Q121.8 63.1 115.9 61.7Z"],["M151.8 19.6 141 25.7 130.8 22.2 127.4 6.6 130.2 2.8 154.6 2.6 155 3.2Z","M150.7 11.3Q149.2 17.6 145.1 20.3Q141.1 23 137.2 21.4Q133.3 19.8 132.3 13.9Q131.3 8 132.3 6.7Q133.3 5.3 142.5 5Q151.7 4.6 152 4.8Q152.2 5 150.7 11.3Z"],["M108.1 61.4 117.2 47.6 103.7 34.6 93.5 49.8 96.7 58.8 103.1 63.1Z","M105.1 59.3Q106.9 59 110.4 53.9Q113.9 48.8 108.8 43.4Q103.7 38 100.2 44.4Q96.8 50.7 97.8 53.8Q98.8 56.9 101 58.3Q103.3 59.7 105.1 59.3Z"],["M125 26.8 113.2 27 103.3 31.9 103.2 35.2 116.7 48.2 125.1 46.2 125.4 45.9Z","M122.9 36.8Q122.6 29.6 118.3 29.7Q113.9 29.8 110.4 31.6Q106.9 33.4 106.7 34.6Q106.5 35.7 111.5 40.3Q116.5 44.8 119.8 44.5Q123.1 44.2 123.2 44.1Q123.3 44 122.9 36.8Z"],["M124.6 45.3 124.4 45.6 128.6 61.6 140.9 63.8 144.5 59.4 145.9 44.8Z","M135.2 47.2Q127.2 47.4 127.3 47.6Q127.4 47.9 129 53.5Q130.6 59 134.9 59.9Q139.2 60.8 140.3 59.2Q141.5 57.5 142.3 52.3Q143.1 47 135.2 47.2Z"],["M141.2 63.7 141.1 63 128.8 60.9 124.9 63.7Z","M125.1 73.8Q125.2 79.8 125.7 79.8Q126.1 79.7 133.3 77.9Q140.4 76 139.7 70.4Q139 64.8 134.1 64.5Q129.3 64.2 127.1 66Q124.9 67.7 125.1 73.8Z"],["M173 0.2 172.4 6.5 154.1 3.9 153.7 3.3 153.7 0.2Z","M170.9 -2.6Q170.4 4 163.4 2.8Q156.4 1.6 156.4 1.3Q156.4 0.9 156.5 -3.3Q156.7 -7.5 158.8 -11.3Q160.9 -15.1 165.4 -12.6Q170 -10 170.7 -9.6Q171.4 -9.2 170.9 -2.6Z"],["M171.5 56.1 170.8 48.3 161.5 42.5 146.4 43.1 145 44.9 143.6 59.5 163.6 64.4Z","M164.8 57.8Q167.6 54.7 167.3 52Q166.9 49.2 163.5 47.3Q160.2 45.4 154.4 45.1Q148.6 44.8 148.2 45.5Q147.8 46.3 147.3 51.9Q146.8 57.6 154.4 59.2Q162 60.9 164.8 57.8Z"],["M176.9 43.7 179.5 27.7 170.9 20.8 162.3 24.3 161 43.2 170.3 49Z","M172.5 43.1Q174.7 40.9 175.9 35.2Q177.1 29.6 173.9 26.7Q170.8 23.8 167.4 25.2Q164 26.5 163.7 33.7Q163.5 40.9 166.9 43.2Q170.3 45.4 172.5 43.1Z"],["M163.9 63.8 163.9 63.6 143.9 58.7 140.4 63.1 140.4 63.8Z","M159.8 70.5Q161.1 64.9 153.1 63Q145.1 61.2 143.9 63.1Q142.8 64.9 143.4 70.1Q144.1 75.3 145.6 76.3Q147 77.2 152.8 76.6Q158.6 76.1 159.8 70.5Z"],["M154.5 0.1 154.5 3.2 130.1 3.4 130.4 0.1Z","M151.7 -2.9Q152 1.8 142.5 1.8Q133.1 1.7 133.4 -0.7Q133.6 -3.1 137.5 -6.6Q141.5 -10.1 146.5 -8.8Q151.5 -7.5 151.7 -2.9Z"],["M192.8 24 191.4 6.8 173.2 7.2 170.5 21.5 179 28.4Z","M184.6 23.9Q189.6 22.2 189.5 15.6Q189.3 9 182.5 9.6Q175.6 10.1 174.7 15.2Q173.8 20.3 176.7 22.9Q179.6 25.6 184.6 23.9Z"],["M184.6 44 197.4 37.1 197.6 27.6 192.5 23.3 178.7 27.8 176.2 43.7Z","M182.5 41Q185.6 41 190.1 38.6Q194.7 36.2 194.9 32.7Q195.2 29.2 193.1 27.9Q191.1 26.6 186.3 28.1Q181.5 29.6 180.4 35.3Q179.4 41 182.5 41Z"],["M163 24.5 161.7 43.3 146.6 43.9 140.5 25 151.3 18.8Z","M155.8 24.2Q159.9 26.4 159.6 33.2Q159.2 40 153.6 40.6Q147.9 41.1 146 33.9Q144.1 26.7 147.9 24.3Q151.7 21.9 155.8 24.2Z"],["M191.3 7.5 173.2 7.8 171.7 6.2 172.3 -0.1 192.1 -0.1 192.8 5.8Z","M189.4 5.3Q189 6 182.5 5.9Q176 5.9 175.5 5.3Q175 4.7 175.2 -1.6Q175.5 -7.9 182.1 -6.4Q188.8 -4.9 189.3 -0.1Q189.8 4.6 189.4 5.3Z"],["M163 63.7 163 63.6 170.9 55.3 182.5 63.7Z","M180.4 71.7Q180.9 77.1 176 80.4Q171.2 83.8 167.1 80.2Q163 76.5 164.4 71.2Q165.8 65.9 168.5 62.7Q171.2 59.5 175.5 62.9Q179.9 66.3 180.4 71.7Z"],["M173.9 7.3 171.2 21.6 162.5 25.2 150.9 19.5 154 3.1 172.4 5.7Z","M170.7 8.5Q171.4 9 170.3 14.2Q169.3 19.5 166.1 20.6Q163 21.8 158.6 19.9Q154.2 18.1 155.4 12Q156.7 5.9 163.4 7Q170 8 170.7 8.5Z"],["M183.9 64.5 182.2 64.5 170.6 56 169.9 48.3 176.5 43 184.9 43.3 197.2 58.4Z","M188.2 59.3Q182.1 61.2 177.8 58.1Q173.5 54.9 173.1 52.1Q172.7 49.4 175.1 47.4Q177.5 45.5 180.5 45.8Q183.5 46 188.9 51.7Q194.2 57.3 188.2 59.3Z"],["M227.2 64.3 228.9 62.6 226.4 42.7 221.7 40.6 206.3 49 203.8 56 211.5 64.3Z","M222.7 64.2Q225.6 60.6 225 53.2Q224.5 45.8 222.6 45.2Q220.8 44.6 215 47.7Q209.2 50.8 208.4 53.4Q207.7 56 213 61.8Q218.3 67.5 219.1 67.6Q219.9 67.7 222.7 64.2Z"],["M196.5 58.5 184.2 43.3 197 36.4 207.1 49.2 204.6 56.2 199.6 58.3Z","M198.1 55.7Q197 55.9 192 50.3Q186.9 44.7 192.1 42.4Q197.3 40 200.7 44.8Q204.2 49.6 203.2 51.8Q202.2 54.1 200.7 54.8Q199.1 55.6 198.1 55.7Z"],["M198.9 63.8 212 63.8 204.3 55.4 199.3 57.6Z","M200.3 68.9Q199.7 77.4 204.4 79.6Q209.1 81.8 212.1 76.3Q215.1 70.8 209.9 65.1Q204.7 59.4 202.8 59.9Q200.8 60.4 200.3 68.9Z"],["M196.5 37.1 206.7 49.9 222.1 41.4 218 25.6 213.7 23.1 196.8 27.6Z","M200 32.8Q200.1 36.2 203.6 41.5Q207.1 46.7 213.4 43.4Q219.6 40 217.8 33.8Q216 27.5 214.1 27Q212.2 26.5 206.1 27.9Q199.9 29.3 200 32.8Z"],["M230 0.1 230.1 1.5 210.4 10.6 204.5 5.5 207 0.1Z","M227.1 -2Q227.5 0.7 219.9 4Q212.3 7.4 209.8 5.6Q207.2 3.9 210.8 -2.3Q214.3 -8.4 217.1 -9.8Q219.9 -11.2 223.3 -7.9Q226.7 -4.7 227.1 -2Z"],["M191.4 0.2 192.1 6.1 205.2 5.6 207.8 0.2Z","M193.9 -1.5Q194 3.2 198.9 3.2Q203.9 3.2 206.7 -3.2Q209.5 -9.6 202.9 -12.2Q196.2 -14.7 195 -10.5Q193.8 -6.3 193.9 -1.5Z"],["M183.4 63.8 196.8 57.7 199.9 57.6 199.5 63.8Z","M186.6 77.2Q185.6 76.8 185.2 71.3Q184.9 65.8 190.2 63.3Q195.4 60.7 196.8 60.3Q198.2 60 197.4 68.7Q196.5 77.4 192.1 77.5Q187.6 77.6 186.6 77.2Z"],["M197.1 28.4 192 24.1 190.6 6.9 192.1 5.3 205.2 4.8 211.1 9.9 214.1 23.9Z","M204.5 23.4Q197.9 24.9 196.1 23.2Q194.3 21.5 193.5 15.1Q192.7 8.6 193.3 8Q193.9 7.4 198.8 7.7Q203.7 7.9 205.7 9.6Q207.8 11.4 209.4 16.6Q211 21.9 204.5 23.4Z"],["M238.7 41 242.1 23 230.7 17.4 217.2 25.7 221.3 41.5 226 43.7Z","M231.8 39.6Q236.6 39.1 237.9 32.1Q239.2 25.1 234.8 23.1Q230.3 21.1 225.1 24.1Q219.8 27.1 221.5 33.2Q223.1 39.4 225.1 39.8Q227 40.2 231.8 39.6Z"],["M242.5 63.8 228.1 62.7 225.6 42.9 238.3 40.2 246.5 45.1 249 56.8Z","M243.5 58Q241.4 60.6 235.9 60.4Q230.4 60.2 229.7 52.8Q229 45.3 233.7 44.4Q238.3 43.4 241.1 45.3Q243.9 47.2 244.8 51.3Q245.7 55.3 243.5 58Z"],["M217.5 26.4 231 18.1 230.2 1.3 229.9 0.9 210.2 10 213.2 24Z","M217.1 22.2Q218.5 23.3 223.3 20Q228.1 16.7 228.2 10.4Q228.3 4.1 228.3 3.9Q228.2 3.6 220.6 7.2Q213 10.8 214.3 15.9Q215.6 21.1 217.1 22.2Z"],["M260.7 29.2 272.4 17 271.7 7.6 255.9 3.1 251 7.6 247.7 20.7Z","M255.9 22.5Q260.6 26.1 264.8 21.2Q269 16.3 268.9 12.8Q268.7 9.2 262.9 7.7Q257 6.2 255.4 7.9Q253.8 9.7 252.5 14.3Q251.3 18.9 255.9 22.5Z"],["M229.1 0 229.2 1.5 229.4 1.9 251.7 8.2 256.6 3.7 255.9 0Z","M246.7 -6.8Q241.5 -8.4 236.5 -6.5Q231.4 -4.6 232.1 -1.9Q232.8 0.7 232.8 0.9Q232.7 1.1 241 3.6Q249.4 6 250.9 4.2Q252.5 2.4 252.2 -1.3Q252 -5.1 246.7 -6.8Z"],["M248.1 56.9 245.6 45.2 262 35.8 271.3 42.4 271 58.3 262.4 61.8Z","M256.4 56.6Q251.2 55.2 249.9 50.7Q248.7 46.3 255.1 42.9Q261.5 39.5 265.1 41.8Q268.8 44.2 268.7 50.4Q268.6 56.5 265.1 57.3Q261.7 58.1 256.4 56.6Z"],["M242.7 63.7 242.6 63 228.2 62 226.5 63.7Z","M241.3 71.5Q240.1 65.5 235 65.1Q230 64.7 226.5 67.8Q223.1 70.8 228.9 74.9Q234.7 78.9 238.6 78.3Q242.5 77.6 241.3 71.5Z"],["M261.5 36.6 260.3 28.5 271.9 16.4 282.4 24.4 275.7 40.9 270.9 43.2Z","M267.6 37.8Q264.3 35 263.9 32.3Q263.6 29.5 267.6 24.6Q271.6 19.7 275.4 23Q279.2 26.3 276.6 32.1Q274 37.8 272.4 39.2Q270.8 40.5 267.6 37.8Z"],["M255 0.1 255.7 3.8 271.5 8.2 276.1 4.2 276 0.1Z","M258 -6.5Q256.9 -5.1 257.7 -1.6Q258.5 1.9 264 3.5Q269.6 5.2 271.5 3.9Q273.4 2.6 273 -4.2Q272.7 -11 265.9 -9.4Q259.1 -7.9 258 -6.5Z"],["M246 45.9 262.4 36.5 261.1 28.4 248.2 20 241.3 23 237.9 41Z","M243.6 40.9Q246.9 42.6 252.8 39Q258.7 35.4 258.2 32.5Q257.7 29.6 253.1 26.4Q248.5 23.2 246.1 24.5Q243.6 25.7 242 32.5Q240.3 39.2 243.6 40.9Z"],["M242 63.1 242.1 63.8 262.1 63.8 262.7 61 248.5 56.1Z","M246.9 62.5Q244.7 65.2 245.7 71Q246.8 76.8 248.6 78.4Q250.4 79.9 253.5 77.9Q256.6 75.9 258.1 69.7Q259.6 63.5 254.4 61.6Q249.2 59.8 246.9 62.5Z"],["M241.7 23.7 230.2 18.1 229.5 1.3 251.8 7.6 248.5 20.7Z","M243.5 19.8Q241.3 20.9 237.4 18.9Q233.5 16.8 232.9 10.8Q232.3 4.7 240.4 7.1Q248.4 9.6 247.1 14.1Q245.8 18.6 243.5 19.8Z"],["M275.1 0.3 295.2 0.3 294.3 3.7 290.5 5.1 275.2 4.3Z","M278 -5.2Q277.9 -12 278.6 -13.3Q279.3 -14.7 287.4 -13.4Q295.5 -12.1 295.5 -11.5Q295.6 -11 294.1 -4.8Q292.7 1.5 291.1 1.9Q289.6 2.3 283.8 2Q278.1 1.7 278 -5.2Z"],["M261.3 63.7 262 60.9 270.6 57.5 277.6 62 277.4 63.7Z","M262.4 70Q264.3 63.8 267.3 62.3Q270.4 60.7 272.8 62.6Q275.2 64.5 274.7 71.8Q274.1 79.1 273.3 79.3Q272.5 79.5 266.5 77.9Q260.5 76.3 262.4 70Z"],["M270.2 58.3 277.2 62.8 287.5 62.3 294.3 43.2 275.3 40.1 270.6 42.4Z","M273.1 50.7Q273 56.2 275.4 57.8Q277.8 59.4 281.6 59.6Q285.5 59.7 288.3 52.3Q291 45 283.7 44Q276.3 43.1 274.8 44.1Q273.2 45.1 273.1 50.7Z"],["M290.1 63.7 276.6 63.7 276.8 62 287.1 61.4Z","M292.3 68.2Q297.2 71.4 297.3 72.7Q297.5 73.9 293.5 77.3Q289.5 80.7 283.3 80.3Q277.1 79.8 278.2 72.1Q279.4 64.3 283.4 64.7Q287.5 65 292.3 68.2Z"],["M293.5 43 286.7 62.1 289.7 64.4 300 64.4 300 43.3 296.4 41.3Z","M296 45.2Q295.1 46.3 292.6 53.3Q290.1 60.2 294.9 64.4Q299.7 68.5 303.4 65.2Q307 61.8 306.8 56Q306.6 50.3 301.8 47.2Q297 44.1 296 45.2Z"],["M293.9 43.9 275 40.8 281.7 24.3 287 23.9 297.9 28.7 296.8 42.1Z","M293.3 40.2Q292.3 40.8 285.5 39.9Q278.6 39 281.1 32.9Q283.6 26.9 285.6 27.1Q287.6 27.3 291.5 28.7Q295.4 30.1 294.8 34.8Q294.2 39.5 293.3 40.2Z"],["M299.8 8.3 299.8 -0.1 294.5 -0.1 293.6 3.4Z","M300.8 6Q305.2 9.2 307.5 7.9Q309.9 6.6 311.5 1.6Q313.1 -3.5 306.2 -6.6Q299.3 -9.7 297.9 -3.4Q296.5 2.9 300.8 6Z"],["M287.4 24.7 290.8 4.3 275.5 3.5 270.9 7.6 271.6 17.1 282.1 25.1Z","M283.3 21.9Q285.2 21.6 286.9 13.9Q288.6 6.2 282.6 6.4Q276.7 6.6 275.1 8Q273.5 9.4 274 12.6Q274.4 15.9 277.9 19.1Q281.5 22.2 283.3 21.9Z"],["M297.5 29.4 300.1 27.3 300.1 7.7 294 2.8 290.2 4.2 286.7 24.6Z","M293.2 24.4Q297.3 26.3 299.6 24.1Q301.9 21.9 302.3 17.5Q302.8 13.2 298.7 9.7Q294.6 6.3 293.1 6.7Q291.7 7.1 290.4 14.8Q289.1 22.5 293.2 24.4Z"],["M296 42 299.7 44 299.7 26.6 297.1 28.6Z","M299.5 35.2Q299.5 40.2 304.2 43.3Q308.8 46.5 313.5 43.6Q318.1 40.7 316.6 35.7Q315.2 30.7 309.8 28.4Q304.5 26.1 302.1 28.2Q299.6 30.3 299.5 35.2Z"]];
+function gCover(){const n=GSPOTS.length;return '<svg class="gbk" id="pxc" viewBox="0 0 300 64" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'+GSPOTS.map((g,i)=>'<g class="gs" style="--d:'+Math.round(i*560/n)+'ms"><path class="gc" d="'+g[0]+'"/><path class="gp" d="'+g[1]+'"/></g>').join('')+'</svg>';}
+function drawPx(){const c=document.getElementById('pxc');if(!c||!c.getContext)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle=getComputedStyle(document.body).color;x.font='700 5px IN, system-ui, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(c.dataset.t,c.width/2,c.height/2+.5);}
 let view=new Date();view=new Date(view.getFullYear(),view.getMonth(),1);
 const LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -9 248 99" role="img" aria-label="Twimali"><path fill="currentColor" d="M45.72 32.0 46.22 42.85H44.09Q43.90 39.59 42.93 37.79Q41.97 35.99 40.22 35.28Q38.47 34.56 35.80 34.56Q33.29 34.56 32.00 34.68Q30.72 34.81 30.32 35.15Q29.93 35.50 29.93 36.09V61.95Q29.93 64.07 30.37 65.38Q30.82 66.69 32.25 67.31Q33.68 67.92 36.59 68.02V70.0H15.91V68.02Q18.88 67.92 20.31 67.31Q21.74 66.69 22.21 65.38Q22.68 64.07 22.68 61.95V36.09Q22.68 35.50 22.33 35.15Q21.98 34.81 20.90 34.68Q19.81 34.56 17.59 34.56Q15.82 34.56 14.19 34.76Q12.56 34.96 11.32 35.72Q10.09 36.49 9.35 38.16Q8.61 39.84 8.51 42.85H6.59L7.08 32.0Z"/><path fill="currentColor" d="M60.75 70.49 53.99 50.21Q53.50 48.63 52.86 47.69Q52.22 46.75 51.38 46.31Q50.54 45.86 49.40 45.81V43.84H63.52V45.81Q61.74 45.86 61.05 46.33Q60.36 46.80 60.36 47.94Q60.36 48.43 60.53 49.1Q60.70 49.76 60.90 50.60L64.01 62.15H64.21L71.12 43.84H75.16L80.35 62.15H80.59L84.54 51.93Q84.89 51.09 85.06 50.43Q85.23 49.76 85.33 49.19Q85.43 48.63 85.43 48.18Q85.43 46.90 84.59 46.36Q83.75 45.81 82.32 45.81V43.84H92.93V45.81Q92.04 45.81 91.45 46.01Q90.86 46.21 90.29 46.95Q89.72 47.69 89.01 49.22Q88.29 50.75 87.25 53.41L80.44 70.49H76.55L71.31 52.97H71.12L64.45 70.49Z"/><path fill="currentColor" d="M107.86 43.35V61.90Q107.86 64.52 108.13 65.80Q108.41 67.08 109.34 67.50Q110.28 67.92 112.16 68.02V70.0H96.61V68.02Q98.49 67.92 99.42 67.45Q100.36 66.98 100.68 65.78Q101.00 64.57 101.00 62.25V56.18Q101.00 53.31 100.90 51.44Q100.81 49.56 100.66 48.92Q100.41 47.69 99.55 47.29Q98.68 46.90 96.41 46.90V45.22Z"/><g transform="translate(104.09,40.95) scale(1.27)"><path d="M-1.15,-13.8 L-1.8,-17.2 M1.15,-13.8 L1.8,-17.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" fill="none"/><circle cx="-1.85" cy="-17.7" r="1.0" fill="currentColor"/><circle cx="1.85" cy="-17.7" r="1.0" fill="currentColor"/><path d="M-2.7,-11.8 C-4.6,-13.4 -7.2,-14.4 -9.5,-14 C-8.5,-11.5 -5.6,-10 -2.8,-10 Z" fill="currentColor"/><path d="M2.7,-11.8 C4.6,-13.4 7.2,-14.4 9.5,-14 C8.5,-11.5 5.6,-10 2.8,-10 Z" fill="currentColor"/><path d="M3.7,-11.3 C5.6,-12.3 7.5,-13 8.6,-13.3 M-3.7,-11.3 C-5.6,-12.3 -7.5,-13 -8.6,-13.3" stroke="var(--bgc,#fff)" stroke-width=".55" stroke-linecap="round" fill="none"/><path d="M-1.5,-1.2 C-1.5,-.3 -.8,0 0,0 C.8,0 1.5,-.3 1.5,-1.2 C1.6,-3.5 1.9,-5.5 2.4,-7.5 C2.9,-9.5 3.1,-11 2.9,-12.2 C2.7,-13.5 1.6,-14.2 0,-14.2 C-1.6,-14.2 -2.7,-13.5 -2.9,-12.2 C-3.1,-11 -2.9,-9.5 -2.4,-7.5 C-1.9,-5.5 -1.6,-3.5 -1.5,-1.2 Z" fill="currentColor"/><ellipse cx="-1.9" cy="-10.3" rx=".6" ry=".42" fill="var(--bgc,#fff)" transform="rotate(-12 -1.9 -10.3)"/><ellipse cx="1.9" cy="-10.3" rx=".6" ry=".42" fill="var(--bgc,#fff)" transform="rotate(12 1.9 -10.3)"/><ellipse cx="-.62" cy="-1.5" rx=".26" ry=".42" fill="var(--bgc,#fff)"/><ellipse cx=".62" cy="-1.5" rx=".26" ry=".42" fill="var(--bgc,#fff)"/><ellipse cx="0" cy="-12.4" rx="0.55" ry="0.38" fill="var(--bgc,#fff)" transform="rotate(25 0 -12.4)"/><ellipse cx="-0.9" cy="-8.2" rx="0.62" ry="0.45" fill="var(--bgc,#fff)" transform="rotate(25 -0.9 -8.2)"/><ellipse cx="1.05" cy="-7.2" rx="0.55" ry="0.42" fill="var(--bgc,#fff)" transform="rotate(25 1.05 -7.2)"/><ellipse cx="-0.1" cy="-4.6" rx="0.5" ry="0.62" fill="var(--bgc,#fff)" transform="rotate(25 -0.1 -4.6)"/></g><path fill="currentColor" d="M127.93 55.34V61.85Q127.93 64.57 128.17 65.85Q128.42 67.13 129.31 67.50Q130.20 67.87 132.17 68.02V70.0H116.58V68.02Q118.55 67.87 119.49 67.48Q120.43 67.08 120.72 65.90Q121.02 64.71 121.02 62.25V56.13Q121.02 53.31 120.94 51.41Q120.87 49.51 120.67 48.87Q120.38 47.59 119.61 47.24Q118.85 46.90 116.48 46.90V45.22L126.00 43.35L126.60 47.64H126.89Q128.96 45.32 131.09 44.33Q133.21 43.35 135.92 43.35Q139.18 43.35 141.30 44.48Q143.42 45.62 144.51 47.74H144.71Q146.48 45.67 148.98 44.51Q151.47 43.35 154.23 43.35Q157.14 43.35 159.36 44.09Q161.58 44.83 162.82 46.21Q163.81 47.29 164.27 49.17Q164.74 51.04 164.74 54.25V61.85Q164.74 64.57 165.01 65.82Q165.29 67.08 166.20 67.48Q167.11 67.87 169.04 68.02V70.0H153.44V68.02Q155.42 67.92 156.35 67.53Q157.29 67.13 157.56 65.92Q157.83 64.71 157.83 62.25V55.78Q157.83 50.65 156.60 48.60Q155.37 46.55 152.31 46.55Q150.58 46.55 149.47 47.39Q148.36 48.23 147.62 49.56Q147.22 50.30 146.93 51.24Q146.63 52.18 146.48 53.19Q146.34 54.20 146.34 55.34V61.85Q146.34 64.57 146.58 65.82Q146.83 67.08 147.74 67.48Q148.65 67.87 150.68 68.02V70.0H135.03V68.02Q137.01 67.87 137.95 67.48Q138.88 67.08 139.15 65.90Q139.43 64.71 139.43 62.25V55.78Q139.43 52.33 138.88 50.30Q138.34 48.28 137.11 47.42Q135.87 46.55 133.70 46.55Q132.07 46.55 131.01 47.34Q129.95 48.13 129.26 49.47Q128.87 50.25 128.54 51.19Q128.22 52.13 128.08 53.19Q127.93 54.25 127.93 55.34Z"/><path fill="currentColor" d="M194.33 70.49Q192.06 70.49 190.85 69.13Q189.64 67.77 189.64 65.21H189.40Q188.07 67.68 185.75 69.06Q183.43 70.44 180.66 70.44Q178.39 70.44 176.81 69.58Q175.23 68.71 174.44 67.33Q173.65 65.95 173.65 64.37Q173.65 61.95 175.65 60.05Q177.65 58.15 182.04 56.28L188.95 53.31V51.24Q188.95 48.43 187.94 47.10Q186.93 45.76 184.86 45.76Q183.43 45.76 182.69 46.48Q181.95 47.2 181.25 49.07Q180.86 50.21 180.02 50.95Q179.18 51.69 177.80 51.69Q176.42 51.69 175.65 50.87Q174.89 50.06 174.89 48.68Q174.89 46.16 177.50 44.75Q180.12 43.35 185.20 43.35Q190.83 43.35 193.20 45.32Q195.57 47.29 195.57 52.03V62.84Q195.57 65.01 195.99 66.02Q196.41 67.03 197.34 67.03Q197.74 67.03 198.16 66.89Q198.58 66.74 198.97 66.39L199.71 67.82Q199.07 69.01 197.59 69.75Q196.11 70.49 194.33 70.49ZM183.72 65.85Q185.10 65.85 186.29 65.16Q187.47 64.47 188.21 63.26Q188.95 62.05 188.95 60.62V55.93Q185.84 57.41 184.02 58.55Q182.19 59.68 181.40 60.72Q180.61 61.75 180.61 62.94Q180.61 64.27 181.45 65.06Q182.29 65.85 183.72 65.85Z"/><path fill="currentColor" d="M214.69 29.03V61.90Q214.69 64.52 214.97 65.80Q215.24 67.08 216.17 67.50Q217.11 67.92 218.99 68.02V70.0H203.44V68.02Q205.32 67.92 206.25 67.45Q207.19 66.98 207.51 65.78Q207.83 64.57 207.83 62.25V41.87Q207.83 39.00 207.74 37.13Q207.64 35.25 207.49 34.61Q207.24 33.38 206.38 32.98Q205.51 32.59 203.24 32.59V30.91Z"/><path fill="currentColor" d="M234.91 43.35V61.90Q234.91 64.52 235.18 65.80Q235.45 67.08 236.39 67.50Q237.32 67.92 239.20 68.02V70.0H223.65V68.02Q225.53 67.92 226.47 67.45Q227.41 66.98 227.73 65.78Q228.05 64.57 228.05 62.25V56.18Q228.05 53.31 227.95 51.44Q227.85 49.56 227.70 48.92Q227.45 47.69 226.59 47.29Q225.73 46.90 223.46 46.90V45.22ZM227.65 32.83Q227.65 31.25 228.76 30.14Q229.87 29.03 231.50 29.03Q233.08 29.03 234.19 30.14Q235.30 31.25 235.30 32.83Q235.30 34.46 234.19 35.57Q233.08 36.68 231.50 36.68Q229.87 36.68 228.76 35.57Q227.65 34.46 227.65 32.83Z"/></svg>';
 const LOGO_SRC='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LOGO.replace('<svg ','<svg width="248" height="99" ').replace(/currentColor/g,'#0F6E56'));
@@ -1237,7 +1265,7 @@ function render(){
   $('#mlabel').textContent=view.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
   const list=monthList();
   if(page==='home')renderHome(list);else if(page==='shared')renderShared();else if(page==='loans')renderLoans();else if(page==='settings')renderSettings();else if(page==='breakdown')renderBreakdown(list);else renderBrain();
-  renderAside(list);bkStrip();renderDue();
+  renderAside(list);bkStrip();renderDueCards();
 }
 function renderHome(list){
   const hero=$('#hero'),ls=$('#list');
@@ -1246,8 +1274,8 @@ function renderHome(list){
   const not=Math.round((out-yours)*100)/100;
   const amtTxt=fmt(out),pw=Math.round(amtTxt.length*3.3)+4;
   hero.innerHTML='<div class="hero">'+(veil
-      ?'<button type="button" class="pxb" data-act="reveal" aria-label="Total is hidden. Tap to show it"><canvas id="pxc" width="'+pw+'" height="7" data-t="'+esc(amtTxt)+'" style="width:'+(pw*6)+'px"></canvas></button>'
-      :'<button type="button" class="pxb" data-act="reveal" aria-label="Tap to hide the total"><span class="heroamt">'+esc(amtTxt)+'</span></button>')
+      ?'<button type="button" class="pxb" data-act="reveal" aria-label="Total is hidden. Tap to show it"><span class="gbw"><span class="heroamt" data-t="'+esc(amtTxt)+'" style="visibility:hidden" aria-hidden="true">'+esc(amtTxt.replace(/[0-9]/g,'0'))+'</span>'+gCover()+'</span></button>'
+      :'<button type="button" class="pxb" data-act="reveal" aria-label="Tap to hide the total"><span class="gbw open"><span class="heroamt">'+esc(amtTxt)+'</span>'+gCover().replace(' id="pxc"','')+'</span></button>')
     +'<div class="herosub">Money out · '+list.length+(list.length===1?' entry':' entries')+'</div>'
     +'</div>';
   if(veil){drawPx();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawPx);}
@@ -1861,6 +1889,7 @@ function showPage(n){
   page=n;if(n==='shared'){curSp=null;curStep=null;}$('#pg-home').hidden=n!=='home';$('#pg-budget').hidden=n!=='budget';$('#pg-brain').hidden=n!=='brain';$('#pg-shared').hidden=n!=='shared';$('#pg-loans').hidden=n!=='loans';$('#pg-settings').hidden=n!=='settings';$('#pg-breakdown').hidden=n!=='breakdown';$('#addBtn').hidden=n!=='home';
   $('#pageTitle').hidden=n!=='budget';$('#hdTitle').hidden=!(n==='brain'||n==='shared'||n==='loans'||n==='settings'||n==='breakdown');$('#hdTitle').textContent=n==='shared'?'Shared expense':(n==='loans'?'Owed':(n==='settings'?'Settings':(n==='breakdown'?'Breakdown':'Brainstorm')));$('#mrow').hidden=n==='brain'||n==='shared'||n==='loans'||n==='settings';sortedNow=new Set();showAllPlaces=false;bsub='';window.scrollTo(0,0);renderSide();render();
   if(n==='settings'&&payS.plan)planGet().catch(()=>{});
+  try{renderDueCards();}catch(e){}
 }
 /* ---------- back button: closes what is open, then goes back page by page, and only then leaves ---------- */
 function navStep(){
@@ -2156,7 +2185,12 @@ $('#list').addEventListener('click',e=>{
   const r=t.parentElement,on=r.classList.toggle('o');t.setAttribute('aria-expanded',String(on));
   if(on)openIds.add(r.dataset.id);else openIds.delete(r.dataset.id);
 });
-$('#hero').addEventListener('click',e=>{if(e.target.closest('[data-act="reveal"]')){veil=!veil;render();return;}if(e.target.closest('[data-act="brk"]')){openBreakdown();return;}if(e.target.closest('[data-act="learn"]')){openGuide('money',0);return;}if(e.target.closest('[data-act="yours"]'))openYours();});
+$('#hero').addEventListener('click',e=>{if(e.target.closest('[data-act="reveal"]')){const w=$('#hero .gbw');
+  if(!w||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){veil=!veil;render();return;}
+  if(w.dataset.b)return;w.dataset.b='1';
+  if(veil){const t=w.querySelector('.heroamt');t.textContent=t.dataset.t;t.style.visibility='';void w.offsetWidth;w.classList.add('open');}
+  else w.classList.remove('open');
+  setTimeout(()=>{veil=!veil;render();},880);return;}if(e.target.closest('[data-act="brk"]')){openBreakdown();return;}if(e.target.closest('[data-act="learn"]')){openGuide('money',0);return;}if(e.target.closest('[data-act="yours"]'))openYours();});
 $('#budgetBody').addEventListener('click',e=>{
   const sp=e.target.closest('[data-sp]');if(sp){setPlaceImp(sp.dataset.sp,sp.classList.contains('on')?'':sp.dataset.k);return;}
   const a=e.target.closest('[data-act]');if(!a)return;
@@ -2212,6 +2246,15 @@ const spShares=sp=>sp.type==='regular'&&Object.keys(sp.alloc||{}).length>0;
 const KINDS=['in','spend','back','give','paid','pay'];
 const monLab=k=>{const p=k.split('-');return new Date(+p[0],+p[1]-1,1).toLocaleDateString('en-GB',{month:'short',year:'numeric'});};
 const monAdd=(k,n)=>{const p=k.split('-');return ymKey(new Date(+p[0],+p[1]-1+n,1));};
+const dimOf=(y,m)=>new Date(y,m+1,0).getDate();
+const dueOn=(k,dd)=>{const p=k.split('-'),y=+p[0],m=+p[1]-1;return new Date(y,m,Math.min(dd||1,dimOf(y,m)));};
+const dKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dParse=k=>{const p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2]);};
+const dLab=d=>d.toLocaleDateString('en-GB',d.getFullYear()===new Date().getFullYear()?{day:'numeric',month:'short'}:{day:'numeric',month:'short',year:'numeric'});
+const dLabY=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const dayBefore=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);
+const ordN=n=>n+((n%100>=11&&n%100<=13)?'th':(['th','st','nd','rd'][n%10]||'th'));
+const ddLab=dd=>dd>=31?'the last day':'the '+ordN(dd||1);
 const monDiff=(a,b)=>{const x=a.split('-'),y=b.split('-');return (+y[0]-+x[0])*12+(+y[1]-+x[1]);};
 const TY=[
  {k:'money',t:'Money given to spend',d:'Someone sends money for something. See what it was for, what was spent, and what is owed back. Money you must pay back as a loan goes in Owed.'},
@@ -2229,14 +2272,14 @@ function normSpace(x){
   const old=x.type==='given'?'money':(x.type==='split'?'cost':x.type);
   const type=STYPES.includes(old)?old:'cost';
   const side=(x.side==='sent'||(x.type==='given'&&x.side!=='recv'))?'sent':'recv';
-  const ms=(Array.isArray(x.members)?x.members:[]).filter(m=>m&&m.id).slice(0,40).map(m=>({id:String(m.id),name:String(m.name||'').trim().slice(0,30)||'Person',...(/^\d{4}-\d{2}$/.test(m.st)?{st:m.st}:{}),...(/^\d{4}-\d{2}$/.test(m.en)?{en:m.en}:{})}));
+  const ms=(Array.isArray(x.members)?x.members:[]).filter(m=>m&&m.id).slice(0,40).map(m=>({id:String(m.id),name:String(m.name||'').trim().slice(0,30)||'Person',...(/^\d{4}-\d{2}$/.test(m.st)?{st:m.st}:{}),...(/^\d{4}-\d{2}$/.test(m.en)?{en:m.en}:{}),...(Number(m.dd)>=1&&Number(m.dd)<=31?{dd:Math.round(Number(m.dd))}:{}),...(/^\d{4}-\d{2}-\d{2}$/.test(m.pu)?{pu:m.pu}:{}),...(Number(m.pa)>0?{pa:Number(m.pa)}:{})}));
   if(!ms.some(m=>m.id==='me'))ms.unshift({id:'me',name:'You'});
   const has=id=>ms.some(m=>m.id===id);
   const items=(Array.isArray(x.items)?x.items:[]).filter(i=>i&&i.id&&Number(i.amount)>0).slice(0,5000).map(i=>({id:String(i.id),kind:KINDS.includes(i.kind)?i.kind:'spend',mid:has(i.mid)?i.mid:'me',to:has(i.to)?i.to:null,wth:Array.isArray(i.wth)?i.wth.filter(has):null,amount:r2(Number(i.amount)),what:String(i.what||'').slice(0,120),ts:Number(i.ts)||Date.now(),...(i.pf?{pf:true}:{}),...(i.msg?{msg:String(i.msg).slice(0,600)}:{}),...(i.stp?{stp:String(i.stp).slice(0,40)}:{}),...(i.cf&&['p','c','x'].includes(i.cf.s)?{cf:{s:i.cf.s,by:String(i.cf.by||'').slice(0,30),ts:Number(i.cf.ts)||0}}:{}),...(i.nm?{nm:String(i.nm).slice(0,30)}:{}),...(i.hd==='h'||i.hd==='s'?{hd:i.hd}:{}),...(i.an?{an:1}:{})}));
   const alloc={};if(x.alloc&&typeof x.alloc==='object')ms.forEach(m=>{const v=Number(x.alloc[m.id]);if(v>0)alloc[m.id]=r2(v);});
   const t0=Number(x.ts)||Date.now();
   const steps=(Array.isArray(x.steps)?x.steps:[]).slice(0,30).filter(t=>t&&t.id).map(t=>({id:String(t.id).slice(0,40),name:String(t.name||'Step').trim().slice(0,40)||'Step',goal:r2(Math.max(0,Number(t.goal)||0)),rid:has(t.rid)?t.rid:null,cl:!!t.cl,...(Number(t.cin)?{cin:r2(Number(t.cin))}:{}),...(t.wt?{wt:true}:{})}));
-  return {id:String(x.id),name:String(x.name||'Untitled').trim().slice(0,60)||'Untitled',type,side,who:['all','me','one'].includes(x.who)?x.who:'all',adder:has(x.adder)?x.adder:null,members:ms,items,alloc,...(type==='fund'&&Array.isArray(x.helpers)&&x.helpers.some(h=>has(h)&&h!=='me')?{helpers:x.helpers.filter(h=>has(h)&&h!=='me').slice(0,40)}:{}),...(type==='journey'?{steps}:{}),goal:Number(x.goal)>0?r2(Number(x.goal)):0,each:Number(x.each)>0?r2(Number(x.each)):0,bill:Number(x.bill)>0?r2(Number(x.bill)):0,start:/^\d{4}-\d{2}$/.test(x.start)?x.start:ymKey(new Date(t0)),ts:t0,...(x.on&&typeof x.on==='object'?{on:cleanOn(x.on)}:{})};
+  return {id:String(x.id),name:String(x.name||'Untitled').trim().slice(0,60)||'Untitled',type,side,who:['all','me','one'].includes(x.who)?x.who:'all',adder:has(x.adder)?x.adder:null,members:ms,items,alloc,...(type==='fund'&&Array.isArray(x.helpers)&&x.helpers.some(h=>has(h)&&h!=='me')?{helpers:x.helpers.filter(h=>has(h)&&h!=='me').slice(0,40)}:{}),...(type==='journey'?{steps}:{}),goal:Number(x.goal)>0?r2(Number(x.goal)):0,each:Number(x.each)>0?r2(Number(x.each)):0,bill:Number(x.bill)>0?r2(Number(x.bill)):0,start:/^\d{4}-\d{2}$/.test(x.start)?x.start:ymKey(new Date(t0)),...(Number(x.dd)>=1&&Number(x.dd)<=31?{dd:Math.round(Number(x.dd))}:{}),ts:t0,...(x.on&&typeof x.on==='object'?{on:cleanOn(x.on)}:{})};
 }
 try{const a=JSON.parse(localStorage.getItem(SKEY)||'[]');if(Array.isArray(a))spaces=a.map(normSpace).filter(Boolean);}catch(e){spaces=[];}
 function persistSpaces(noQ){let ok=true;try{localStorage.setItem(SKEY,JSON.stringify(spaces));}catch(e){toast('Couldn’t save your spaces.');ok=false;}syncShared();if(!noQ&&spaces.some(x=>x.on))spQueue();return ok;}
@@ -2293,12 +2336,18 @@ function spCalc(sp){
     if(spIsJoiner(sp))r.me=sp.on.net;
   }
   if(sp.type==='regular'){
-    const nowK=ymKey(new Date()),months=Math.max(0,monDiff(sp.start,nowK)+1);r.months=months;r.own=sp.members.some(m=>m.st||m.en);
+    const now=new Date(),nowK=ymKey(now),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),pdd=sp.dd||1;
+    r.months=Math.max(0,monDiff(sp.start,nowK)+1);r.own=sp.members.some(m=>m.dd&&m.dd!==pdd);r.dd=pdd;
     r.rows=sp.members.filter(m=>m.id!==spOrg(sp)).map(m=>{
-      const st=m.st||sp.start,en=m.en&&m.en<nowK?m.en:nowK,months=Math.max(0,monDiff(st,en)+1);
-      const paid=r2(sp.items.filter(i=>i.kind==='pay'&&i.mid===m.id&&cfOf(i)==='c').reduce((a,i)=>a+i.amount,0)),pend=r2(sp.items.filter(i=>i.kind==='pay'&&i.mid===m.id&&cfOf(i)==='p').reduce((a,i)=>a+i.amount,0)),mo=(sp.alloc&&sp.alloc[m.id]>0)?sp.alloc[m.id]:sp.each,due=r2(mo*months),arrears=r2(due-paid);
-      const idx=mo>0?Math.floor((paid+0.004)/mo):0;
-      return {id:m.id,name:m.name,mo,paid,pend,due,arrears,months,st,en:m.en||'',idx,to:idx>0?monAdd(st,Math.min(idx,Math.max(months,1))-1):'',behind:arrears>0.004&&mo>0?Math.ceil((arrears-0.004)/mo):0,since:arrears>0.004?monLab(monAdd(st,idx)):''};});
+      const dd=m.dd||pdd;let fk;
+      if(m.pu){const pu=dParse(m.pu);fk=ymKey(pu);if(!(dueOn(fk,dd)>pu))fk=monAdd(fk,1);}else fk=m.st||sp.start;
+      let kk=nowK;if(dueOn(kk,dd)>today)kk=monAdd(kk,-1);if(m.en&&m.en<kk)kk=m.en;
+      const months=Math.max(0,monDiff(fk,kk)+1),pa=m.pa||0;
+      const mine=i=>i.kind==='pay'&&i.mid===m.id&&(i.ts||0)>=pa;
+      const paid=r2(sp.items.filter(i=>mine(i)&&cfOf(i)==='c').reduce((a,i)=>a+i.amount,0)),pend=r2(sp.items.filter(i=>mine(i)&&cfOf(i)==='p').reduce((a,i)=>a+i.amount,0)),mo=(sp.alloc&&sp.alloc[m.id]>0)?sp.alloc[m.id]:sp.each,due=r2(mo*months),arrears=r2(due-paid);
+      const idx=mo>0?Math.floor((paid+0.004)/mo):0,next=dueOn(monAdd(fk,idx),dd),until=dayBefore(next);
+      const behind=arrears>0.004&&mo>0?Math.ceil((arrears-0.004)/mo):0;
+      return {id:m.id,name:m.name,mo,paid,pend,due,arrears,months,st:fk,en:m.en||'',dd,own:!!(m.dd&&m.dd!==pdd),idx,next,until,hasBase:!!m.pu||idx>0,to:idx>0?monAdd(fk,idx-1):'',behind,today:behind===1&&dKey(next)===dKey(today),since:arrears>0.004?dLab(next):''};});
     r.owed=r2(r.rows.reduce((a,x)=>a+Math.max(0,x.arrears),0));r.toConf=sp.items.filter(i=>i.kind==='pay'&&cfOf(i)==='p').length;
   }
   return r;
@@ -2311,46 +2360,92 @@ function moneyHead(sp,c){
 }
 const payLine=p=>p.fromId==='me'?'<b>You</b> owe <b>'+esc(p.to)+'</b> '+CUR+' '+money(p.amt):(p.toId==='me'?'<b>'+esc(p.from)+'</b> owes <b>you</b> '+CUR+' '+money(p.amt):'<b>'+esc(p.from)+'</b> owes <b>'+esc(p.to)+'</b> '+CUR+' '+money(p.amt));
 const typeLabel=sp=>sp.type==='money'?(sp.side==='recv'?'Money received':'Money sent'):({pool:'Money shared out',fund:'Fundraising',cost:'Splitting a cost',regular:'Regular contributions',journey:'Journey in steps'})[sp.type];
+const ddOpts=(sel,same)=>(same?'<option value="">Same as the plan ('+esc(ddLab(same))+')</option>':'')+Array.from({length:28},(_,i)=>i+1).map(n=>'<option value="'+n+'"'+(n===sel?' selected':'')+'>'+esc(ddLab(n))+'</option>').join('')+'<option value="31"'+(sel===31?' selected':'')+'>the last day</option>';
+function untilOpts(dd,selKey){
+  const nowK=ymKey(new Date()),o=[];
+  for(let k=monAdd(nowK,13);k>=monAdd(nowK,-36);k=monAdd(k,-1)){const d=dayBefore(dueOn(k,dd)),v=dKey(d);o.push('<option value="'+v+'"'+(v===selKey?' selected':'')+'>'+esc(dLabY(d))+'</option>');}
+  return o.join('');
+}
 function openPerson(sp,id){
   const m=sp.members.find(x=>x.id===id);if(!m)return;
   const c=spCalc(sp),row=c.rows.find(x=>x.id===id);if(!row)return;
-  const nowK=ymKey(new Date());let from=monAdd(nowK,-36);if(sp.start<from)from=sp.start;if(row.st<from)from=row.st;
-  const ms=[];for(let k=nowK;k>=from;k=monAdd(k,-1))ms.push(k);
-  const opt=(v,sel)=>'<option value="'+v+'"'+(v===sel?' selected':'')+'>'+esc(monLab(v))+'</option>';
-  const paidM=row.mo>0?Math.floor((row.paid+0.004)/row.mo):0;
+  const nowK=ymKey(new Date());const ms=[];for(let k=nowK;k>=monAdd(nowK,-36);k=monAdd(k,-1))ms.push(k);
+  const pdd=sp.dd||1,u0=dKey(row.until);
   const s=openSheet('<h2>'+esc(m.name)+'</h2><div class="muted">Their own settings in '+esc(sp.name)+'. Nobody else changes.</div>'
    +'<label for="pp-a">Amount each month ('+CUR+')</label><input id="pp-a" inputmode="decimal" autocomplete="off" value="'+esc(String(row.mo||''))+'">'
-   +'<label for="pp-s">Paying since</label><select id="pp-s" class="ppsel">'+ms.map(k=>opt(k,row.st)).join('')+'</select>'
-   +'<label for="pp-e">Stopped paying (optional)</label><select id="pp-e" class="ppsel"><option value="">Still in the plan</option>'+ms.map(k=>opt(k,row.en)).join('')+'</select>'
-   +'<div class="pst"><div><small>Months due</small><b>'+row.months+'</b></div><div><small>Paid</small><b>'+(paidM===1?'1 month':paidM+' months')+'</b></div><div><small>Paid up to</small><b>'+(row.to?esc(monLab(row.to)):'Nothing yet')+'</b></div><div><small>'+(row.arrears<-0.004?'Ahead':'Behind')+'</small><b'+(row.arrears>0.004?' class="neg"':'')+'>'+(Math.abs(row.arrears)<0.005?'Nothing':CUR+' '+money(Math.abs(row.arrears)))+'</b></div></div>'
+   +'<label for="pp-d">Their payment is due on</label><select id="pp-d" class="ppsel">'+ddOpts(m.dd||0,pdd)+'</select>'
+   +'<label for="pp-u">Paid until</label><select id="pp-u" class="ppsel">'+untilOpts(row.dd,u0)+'</select>'
+   +'<div class="gok" style="margin-top:6px">The last day their money covers, as of today. Payments you record from now on move it forward a month at a time.</div>'
+   +'<label for="pp-e">Stopped paying (optional)</label><select id="pp-e" class="ppsel"><option value="">Still in the plan</option>'+ms.map(k=>'<option value="'+k+'"'+(k===row.en?' selected':'')+'>'+esc(monLab(k))+'</option>').join('')+'</select>'
+   +'<div class="pst"><div><small>Next due</small><b>'+esc(dLabY(row.next))+'</b></div><div><small>'+(row.arrears<-0.004?'Ahead':'Behind')+'</small><b'+(row.arrears>0.004?' class="neg"':'')+'>'+(Math.abs(row.arrears)<0.005?'Nothing':CUR+' '+money(Math.abs(row.arrears)))+'</b>'+(row.behind?'<small>'+(row.behind===1?'1 month':row.behind+' months')+'</small>':'')+'</div></div>'
    +'<div class="ferr" id="pp-r" hidden></div><button class="btn pri" id="pp-ok">Save</button><button class="btn" id="pp-pay">Payment received from '+esc(m.name)+'</button><button class="btn" id="pp-x">Cancel</button>');
   const q=x=>s.querySelector(x),er=t=>{const e=q('#pp-r');e.textContent=t;e.hidden=!t;};
+  let uTouched=false;
+  q('#pp-u').onchange=()=>{uTouched=true;};
+  q('#pp-d').onchange=()=>{const dd=Number(q('#pp-d').value)||pdd,cur=dParse(q('#pp-u').value);const k=ymKey(new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+1));q('#pp-u').innerHTML=untilOpts(dd,dKey(dayBefore(dueOn(k,dd))));uTouched=true;};
   q('#pp-x').onclick=closeSheet;
   q('#pp-pay').onclick=()=>{closeSheet();openItemForm(sp,null,'pay',id);};
   q('#pp-ok').onclick=()=>{
     const a=evalExpr(q('#pp-a').value);if(!(a>0))return er('Enter the amount they pay each month.');
-    const st=q('#pp-s').value,en=q('#pp-e').value;if(en&&en<st)return er('They can’t stop before they started.');
+    const en=q('#pp-e').value,uv=q('#pp-u').value;
+    if(en&&en<ymKey(dParse(uv))&&uTouched)return er('They can’t stop before the month they are paid until.');
+    if(en&&!uTouched&&en<row.st)return er('They can’t stop before they started.');
     if(Math.abs(a-row.mo)>0.004){if(!spShares(sp)){sp.alloc={};sp.members.forEach(x=>{if(sp.each>0)sp.alloc[x.id]=sp.each;});}sp.alloc[id]=r2(a);
       const tot=sp.members.reduce((t,x)=>t+(sp.alloc[x.id]||0),0);sp.bill=r2(tot);sp.each=r2(tot/Math.max(1,sp.members.length));}
-    if(st===sp.start)delete m.st;else m.st=st;if(en)m.en=en;else delete m.en;
+    const dv=Number(q('#pp-d').value)||0;if(dv&&dv!==pdd)m.dd=dv;else delete m.dd;
+    if(uTouched){m.pu=uv;m.pa=Date.now();delete m.st;}
+    if(en)m.en=en;else delete m.en;
     persistSpaces();closeSheet();renderShared();toast('Saved');
   };
 }
-function dueItems(){
+function openWhere(sp){
+  const c=spCalc(sp),pdd=sp.dd||1,rows=c.rows;
+  const def=dKey(dayBefore(dueOn(ymKey(new Date()),pdd)));
+  const s=openSheet('<h2>Where is everyone now?</h2><div class="muted">From your own records. Twimali counts on from here.</div>'
+   +'<div style="margin-top:12px"><div class="plr" style="border-top:0;padding-bottom:0"><small></small><small class="muted" style="width:170px">Paid until</small></div>'
+   +rows.map(x=>'<div class="plr"><span><b>'+esc(x.name)+'</b><small class="muted" style="display:block">'+money(x.mo)+' · due '+esc(ddLab(x.dd))+'</small></span><select class="ppsel" style="width:170px;margin:0" data-wu="'+esc(x.id)+'" aria-label="'+esc(x.name)+' paid until">'+untilOpts(x.dd,def)+'</select></div>').join('')
+   +'</div><div class="gok">Paid until is the last day their money covers. Owes from before: an earlier date. Paid ahead: a later one. You can change anyone later by tapping their name.</div>'
+   +'<button class="btn pri" id="wh-ok">Save</button><button class="btn" id="wh-x">Skip</button>');
+  s.querySelector('#wh-x').onclick=closeSheet;
+  s.querySelector('#wh-ok').onclick=()=>{const t=Date.now();s.querySelectorAll('[data-wu]').forEach(el=>{const m=sp.members.find(x=>x.id===el.dataset.wu);if(m){m.pu=el.value;m.pa=t;delete m.st;}});persistSpaces();closeSheet();renderShared();toast('Saved. Twimali counts on from here');};
+}
+function dueCards(where){
   const out=[];
-  for(const sp of spaces){if(sp.type!=='regular')continue;const c=spCalc(sp);if(!c.rows)continue;
-    if(spIsJoiner(sp)){const my=c.rows.find(x=>x.id==='me');if(my&&my.arrears>0.004)out.push({sp,t:sp.name+' · '+CUR+' '+money(my.arrears),d:'Your payment to '+nmOf(sp,'o')+'. This stays here until it is covered.',b:'Add my payment',k:'pay'});}
-    else{const bh=c.rows.filter(x=>x.arrears>0.004);if(bh.length)out.push({sp,t:sp.name,d:(bh.length===1?esc(bh[0].name)+' is behind':bh.length+' people behind')+' · '+CUR+' '+money(c.owed)+' owed to you',b:'Open',k:'open'});}
+  if(where!=='loans')for(const sp of spaces){if(sp.type!=='regular')continue;const c=spCalc(sp);if(!c.rows)continue;
+    if(spIsJoiner(sp)){const my=c.rows.find(x=>x.id==='me');if(my&&my.arrears>0.004)out.push({sp,t:sp.name+' · '+CUR+' '+money(my.arrears),d:'Your payment to '+nmOf(sp,'o')+'. This stays here until it is covered.',b:'Add my payment',k:'pay',pin:my.today?'Due today':'Due since '+dLab(my.next)});}
+    else{const bh=c.rows.filter(x=>x.arrears>0.004);if(bh.length)out.push({sp,t:sp.name,d:(bh.length===1?bh[0].name+' is behind':bh.length+' people behind')+' · '+CUR+' '+money(c.owed)+' owed to you',b:'Open',k:'open',pin:'Due'});}
   }
+  if(where!=='shared'){const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    for(const l of loans){if(!l.due)continue;const c=lnCalc(l);if(c.done)continue;const d=dParse(l.due),days=Math.round((d-today)/86400000);
+      const late=days<0,amt=CUR+' '+money(c.remaining);
+      if(l.side==='borrowed'&&days<=3)out.push({l,t:'You owe '+l.who+' · '+amt,d:l.why||'Borrowed',b:'Open',k:'loan',late,pin:late?'Overdue since '+dLab(d):(days===0?'Due today':'Due '+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))});
+      if(l.side==='lent'&&days<=0)out.push({l,t:l.who+' owes you · '+amt,d:late?'Pay-back date passed':'Pay-back date is today',b:'Open',k:'loan',late,pin:late?'Overdue since '+dLab(d):'Due today'});
+    }}
   return out;
 }
-function renderDue(){
+function renderDueCards(){
   const el=$('#dueBox');if(!el)return;
-  const show=page==='home'||(page==='shared'&&!curSp);
-  const it=show?dueItems():[];
-  el.innerHTML=it.slice(0,4).map(x=>'<div class="duec"><div class="dt"><div class="dpin">Due</div><b>'+esc(x.t)+'</b><span>'+(x.k==='open'?x.d:esc(x.d))+'</span></div><button type="button" class="btn pri" data-dsp="'+esc(x.sp.id)+'" data-dk="'+x.k+'">'+x.b+'</button></div>').join('');
-  el.onclick=e=>{const b=e.target.closest('[data-dsp]');if(!b)return;const sp=spaces.find(x=>x.id===b.dataset.dsp);if(!sp)return;
-    showPage('shared');curSp=sp.id;curStep=null;renderShared();window.scrollTo(0,0);if(b.dataset.dk==='pay')openItemForm(sp,null,'pay');};
+  const where=page==='home'?'home':(page==='shared'&&!curSp?'shared':(page==='loans'?'loans':''));
+  const it=where?dueCards(where):[];
+  el.innerHTML=it.slice(0,5).map((x,n)=>'<div class="duec'+(x.late?' late':'')+'"><div class="dt"><div class="dpin">'+esc(x.pin)+'</div><b>'+esc(x.t)+'</b><span>'+esc(x.d)+'</span></div><button type="button" class="btn pri" data-dn="'+n+'">'+x.b+'</button></div>').join('');
+  el.onclick=e=>{const b=e.target.closest('[data-dn]');if(!b)return;const x=it[+b.dataset.dn];if(!x)return;
+    if(x.k==='loan'){if(page!=='loans')showPage('loans');openLoan(x.l.id);return;}
+    const sp=spaces.find(y=>y.id===x.sp.id);if(!sp)return;
+    showPage('shared');curSp=sp.id;curStep=null;renderShared();window.scrollTo(0,0);if(x.k==='pay')openItemForm(sp,null,'pay');};
+}
+function openFromBefore(sp){
+  const ppl=sp.members.filter(m=>m.id!=='me');
+  const s=openSheet('<h2>Where things stand</h2><div class="muted">Already sharing costs with these people? Start from today’s balances, from your own records.</div>'
+   +'<div style="margin-top:12px"><div class="plr" style="border-top:0;padding-bottom:0"><small></small><small class="muted" style="width:210px">From before ('+CUR+')</small></div>'
+   +ppl.map(m=>'<div class="plr"><span><b>'+esc(m.name)+'</b></span><span style="display:flex;gap:6px;width:210px"><select class="ppsel" style="width:122px;margin:0" data-fk="'+esc(m.id)+'" aria-label="'+esc(m.name)+'"><option value="e">even</option><option value="o">owes me</option><option value="i">I owe</option></select><input style="width:82px;margin:0" inputmode="decimal" data-fa="'+esc(m.id)+'" placeholder="0" aria-label="Amount for '+esc(m.name)+'"></span></div>').join('')
+   +'</div><div class="gok">Each becomes a From before line, so balances carry on from where you are.</div><div class="ferr" id="fb-r" hidden></div><button class="btn pri" id="fb-ok">Save</button><button class="btn" id="fb-x">Skip, start fresh</button>');
+  s.querySelector('#fb-x').onclick=closeSheet;
+  s.querySelector('#fb-ok').onclick=()=>{
+    const t=Date.now();let n=0;
+    ppl.forEach(m=>{const k=s.querySelector('[data-fk="'+m.id+'"]').value,a=numOf(s.querySelector('[data-fa="'+m.id+'"]').value);if(k==='e'||!(a>0))return;
+      sp.items.push({id:sid(),kind:'pay',mid:k==='o'?'me':m.id,to:k==='o'?m.id:'me',amount:r2(a),what:'From before',ts:t});n++;});
+    persistSpaces();closeSheet();renderShared();toast(n?'Saved. Balances carry on from here':'Starting fresh');
+  };
 }
 function openRisks(){
   const s=openSheet('<h2>Your data and risks</h2><div class="rk">'
@@ -2369,7 +2464,7 @@ function renderShared(){
   const el=$('#sharedBody'),sp=spaces.find(x=>x.id===curSp);
   el.className=sp?'inspace':'splist';
   if(!sp){curSp=null;renderSpaceList(el);}else renderSpace(el,sp);
-  renderDue();
+  renderDueCards();
   el.onclick=shClick;
 }
 function spSummary(sp,c){
@@ -2408,6 +2503,7 @@ function rowOf(sp,i,withDate){
       else cfx='<div class="cfs cf-h">'+esc(jr?'Held by you':'Held by '+nmOf(sp,i.mid))+'</div>';}}
   else if(i.kind==='paid'){const n=(i.wth&&i.wth.length)||sp.members.length;t=i.what||'Cost';s='Paid by '+who+' · split '+n+' · '+dt;}
   else if(sp.type==='regular'){t=who;s='Payment'+(i.what?' · '+i.what:'')+' · '+dt;a='+'+a;cls=' in';if(i.cf){const q=i.cf.s;cfx='<div class="cfs cf-'+q+'">'+esc(q==='c'?'Confirmed by '+(i.cf.by||nmOf(sp,'o')):(q==='p'?(spIsJoiner(sp)?'Waiting for '+nmOf(sp,'o')+' to confirm':'Waiting for you to confirm'):'Not received'))+'</div>';}}
+  else if(sp.type==='cost'&&i.what==='From before'){const tw=i.to||'me';t='From before';s=(tw==='me'?'You':nmOf(sp,tw))+' owed '+(i.mid==='me'?'you':nmOf(sp,i.mid))+' · '+dt;}
   else{t='Paid back';s=who+' → '+nmOf(sp,i.to||'me')+(i.what?' · '+i.what:'')+' · '+dt;}
   return '<button type="button" class="srow" data-it="'+esc(i.id)+'"><span><div class="p">'+esc(t)+'</div><div class="s">'+esc(s+(pfHas(i)?' · Proof':''))+'</div>'+cfx+'</span><span class="a'+cls+'">'+esc(a)+'</span></button>';
 }
@@ -2547,10 +2643,10 @@ function renderSpace(el,sp){
     h+='<div class="shbtns">'+addBtn('paid','Add a cost',1)+addBtn('pay','Paid back')+'</div>'+dayBlocks(sp,['paid','pay']);
   }else{
     const jr=spIsJoiner(sp),myr=c.rows.find(x=>x.id==='me'),mya=myr?Math.max(0,myr.arrears):0;
-    h+='<div class="shhero"><div class="shl">'+(jr?'You owe':'Owed to you')+'</div><div class="shbig'+((jr?mya:c.owed)>0.004?' neg':'')+'">'+esc(fmt(jr?mya:c.owed))+'</div><div class="shs">'+(jr?'You pay '+money(myr?myr.mo:sp.each)+' a month':(spShares(sp)?'Shares set by you · '+money(sp.bill)+' a month':'Each pays '+money(sp.each)+' a month'))+(c.own&&!jr?' · each person has their own dates':' · since '+esc(monLab(jr&&myr?myr.st:sp.start))+((jr&&myr?myr.months:c.months)?' · '+(jr&&myr?myr.months:c.months)+((jr&&myr?myr.months:c.months)===1?' month':' months'):''))+'</div>'+(jr&&myr&&myr.pend>0.004?'<div class="shs cf-p">'+CUR+' '+money(myr.pend)+' waiting for '+esc(nmOf(sp,'o'))+' to confirm</div>':'')+'</div>';
+    h+='<div class="shhero"><div class="shl">'+(jr?'You owe':'Owed to you')+'</div><div class="shbig'+((jr?mya:c.owed)>0.004?' neg':'')+'">'+esc(fmt(jr?mya:c.owed))+'</div><div class="shs">'+(jr?'You pay '+money(myr?myr.mo:sp.each)+' a month':(spShares(sp)?'Shares set by you · '+money(sp.bill)+' a month':'Each pays '+money(sp.each)+' a month'))+' · due on '+esc(ddLab(jr&&myr?myr.dd:c.dd))+(c.own&&!jr?' · some on their own dates':'')+'</div>'+(jr&&myr&&myr.pend>0.004?'<div class="shs cf-p">'+CUR+' '+money(myr.pend)+' waiting for '+esc(nmOf(sp,'o'))+' to confirm</div>':'')+'</div>';
     if(!jr){const q=sp.items.filter(i=>i.kind==='pay'&&cfOf(i)!=='c').sort((x,y)=>x.ts-y.ts);
       if(q.length)h+='<div class="tcf"><div class="tcft">To confirm ('+q.length+')</div>'+q.map(i=>'<div class="tcr"><div class="tcl" data-it="'+esc(i.id)+'"><b>'+esc(nmOf(sp,i.mid))+'</b> · '+CUR+' '+money(i.amount)+'<div class="s">'+esc((i.what?i.what+' · ':'')+stDay(i.ts)+(pfHas(i)?' · Proof':'')+(cfOf(i)==='x'?' · Not received':''))+'</div></div><div class="tcb"><button type="button" class="btn pri" data-cf="c" data-id="'+esc(i.id)+'">Confirm</button>'+(cfOf(i)==='p'?'<button type="button" class="btn" data-cf="x" data-id="'+esc(i.id)+'">Not received</button>':'')+'</div></div>').join('')+'</div>';}
-    if(!jr)h+='<div class="shbal">'+c.rows.map(x=>'<button type="button" class="ppr" data-pp="'+esc(x.id)+'"><span><b>'+esc(x.name)+'</b><small>'+money(x.mo)+' a month · since '+esc(monLab(x.st))+(x.en?' · stopped '+esc(monLab(x.en)):'')+'</small></span><span class="r">'+(x.arrears>0.004?'<span class="neg">'+(x.behind===1?'1 month behind':x.behind+' months behind')+'</span><small>'+CUR+' '+money(x.arrears)+(x.to?' · paid to '+esc(monLab(x.to)):' · nothing paid yet')+'</small>':(x.arrears<-0.004?'<span class="ok">Ahead by '+money(-x.arrears)+'</span>':'<span class="ok">'+(x.en?'Settled':'Paid to '+esc(monLab(x.to||ymKey(new Date()))))+'</span>'))+'</span></button>').join('')+'</div><div class="pph">Tap a person to set their own amount, start month, or when they stopped.</div>';
+    if(!jr)h+='<div class="shbal">'+c.rows.map(x=>'<button type="button" class="ppr" data-pp="'+esc(x.id)+'"><span><b>'+esc(x.name)+'</b><small>'+money(x.mo)+' a month · due '+esc(ddLab(x.dd))+(x.en?' · stopped '+esc(monLab(x.en)):'')+'</small></span><span class="r">'+(x.arrears>0.004?(x.today?'<span class="ok">Due today</span><small>'+CUR+' '+money(x.arrears)+' · '+esc(dLab(x.next))+'</small>':'<span class="neg">'+(x.behind===1?'1 month behind':x.behind+' months behind')+'</span><small>'+CUR+' '+money(x.arrears)+' · due since '+esc(dLab(x.next))+'</small>'):(x.en?'<span class="ok">Settled</span>':'<span class="ok">Paid until '+esc(dLab(x.until))+'</span><small>next due '+esc(dLab(x.next))+(x.arrears<-0.004?' · ahead by '+money(-x.arrears):'')+'</small>'))+'</span></button>').join('')+'</div><div class="pph">Tap a person to set their own amount, due date, paid until, or when they stopped.</div>';
     h+='<div class="shbtns">'+addBtn('pay',spIsJoiner(sp)?'Add my payment':'Payment received',1)+'</div>'+dayBlocks(sp,['pay']);
   }
   if(sp.type!=='money'&&sp.type!=='journey'&&!sp.items.length)h+='<div class="empty"><b>Nothing recorded yet</b>Use the button above to add the first entry.</div>';
@@ -2705,13 +2801,17 @@ function openNewSpace(pre){
     h+='<label for="ns-n">'+lab[0]+'</label><input id="ns-n" maxlength="60" autocomplete="off" placeholder="'+lab[1]+'">';
     if(type==='money')h+='<label for="ns-a">Amount ('+CUR+')</label><input id="ns-a" inputmode="decimal" autocomplete="off" placeholder="40,000"><div class="muted">You can add more later with Money in.</div>';
     if(type==='pool')h+='<label for="ns-a">Total amount ('+CUR+')</label><input id="ns-a" inputmode="decimal" autocomplete="off" placeholder="20,000"><div class="muted">Shared equally to start. You can change each amount in Settings.</div>';
+    const runQ=(t1,t2,d1,d2)=>'<label>Is this '+(type==='fund'?'fundraiser':'space')+' new, or already going?</label><div class="chips" id="ns-run"><button type="button" class="chip on" data-run="0">'+t1+'</button><button type="button" class="chip" data-run="1">'+t2+'</button></div>';
     if(type==='fund'||type==='journey')h+='<label for="ns-g">'+(type==='journey'?'How much to raise ('+CUR+')':'Goal ('+CUR+')')+'</label><input id="ns-g" inputmode="decimal" autocomplete="off" placeholder="5,000">';
+    if(type==='fund')h+=runQ('New','Already going')+'<div id="ns-fw" hidden><label for="ns-pre">Raised before Twimali ('+CUR+')</label><input id="ns-pre" inputmode="decimal" autocomplete="off" placeholder="18,500"><label for="ns-pn">Given by (optional)</label><input id="ns-pn" maxlength="40" autocomplete="off" placeholder="12 people"><div class="muted">Shown as one line, Raised before Twimali, so the total and what is still needed are right from day one.</div></div>';
+    if(type==='cost')h+=runQ('New','Already sharing')+'<div class="muted" id="ns-rh" hidden>Next, you give each person’s balance from before.</div>';
     if(type==='cost')h+='<label for="ns-a">What you paid ('+CUR+', optional)</label><input id="ns-a" inputmode="decimal" autocomplete="off" placeholder="8,000"><div class="muted">It is split equally between everyone below.</div>';
-    if(type==='regular')h+='<label for="ns-b">Monthly bill ('+CUR+')</label><input id="ns-b" inputmode="decimal" autocomplete="off" placeholder="18,000"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip on" data-rm="eq">Equally</button><button type="button" class="chip" data-rm="adj">Adjust shares</button></div><div id="rg-e"><label for="ns-e">Each person pays a month ('+CUR+')</label><input id="ns-e" inputmode="decimal" autocomplete="off" placeholder="6,000"><div class="muted">Leave this blank to share the bill equally.</div></div><div id="rg-s"></div><label for="ns-m">Counting from</label>'+pkField('ns-m','month',ymKey(new Date()))+'';
+    if(type==='regular')h+='<label for="ns-b">Monthly bill ('+CUR+')</label><input id="ns-b" inputmode="decimal" autocomplete="off" placeholder="18,000"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip on" data-rm="eq">Equally</button><button type="button" class="chip" data-rm="adj">Adjust shares</button></div><div id="rg-e"><label for="ns-e">Each person pays a month ('+CUR+')</label><input id="ns-e" inputmode="decimal" autocomplete="off" placeholder="6,000"><div class="muted">Leave this blank to share the bill equally.</div></div><div id="rg-s"></div><label for="ns-dd">Payment due on</label><select id="ns-dd" class="ppsel">'+ddOpts(new Date().getDate()>28?31:new Date().getDate(),0)+'</select><div class="muted">Months run from this day to the day before it, like the plan’s own billing date.</div><label>Is this plan new, or one you already run?</label><div class="chips" id="ns-run"><button type="button" class="chip on" data-run="0">New plan</button><button type="button" class="chip" data-run="1">Already running</button></div><div id="ns-mw"><label for="ns-m">First payment due in</label>'+pkField('ns-m','month',ymKey(new Date()))+'</div><div class="muted" id="ns-rh" hidden>Next, you say how far each person has paid, from your own records.</div>';
     if(type!=='money'&&type!=='fund'&&type!=='journey')h+='<label>People (you are the first)</label><div id="pe-box"></div>';
     h+='<div class="ferr" id="ns-e2" hidden></div><button class="btn pri" id="ns-s">Create space</button><button class="btn" id="ns-b2">Back</button>';
     s.innerHTML=h;pkWire(s);
     if(type==='money')s.querySelector('#ns-sd').onclick=e=>{const b=e.target.closest('[data-sd]');if(!b)return;side=b.dataset.sd;s.querySelectorAll('#ns-sd .chip').forEach(x=>x.classList.toggle('on',x===b));s.querySelector('#ns-pl').textContent=side==='recv'?'Who is it from':'Who is it going to';};
+    {const rn=s.querySelector('#ns-run');if(rn)rn.onclick=e=>{const b=e.target.closest('[data-run]');if(!b)return;rn.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));s._run=b.dataset.run==='1';const tg=(id,v)=>{const x=s.querySelector(id);if(x)x.hidden=v;};tg('#ns-mw',s._run);tg('#ns-rh',!s._run);tg('#ns-fw',!s._run);};}
     if(type==='regular'){const st={adj:false,amt:{},T:0};s._rg=st;s._se=shareEd(s,draft,st,()=>numOf(s.querySelector('#ns-b').value));s.querySelector('#ns-b').oninput=()=>s._se.onT();}
     if(type!=='money'&&type!=='fund'&&type!=='journey')peopleEditor(s,draft,null,()=>{if(s._se)s._se.sync();});
     s.querySelector('#ns-b2').onclick=chooser;
@@ -2727,6 +2827,7 @@ function openNewSpace(pre){
         if(A>0)base.items.push({id:sid(),kind:'in',mid:'me',amount:A,what:nameV,ts:now});
       }else if(type==='fund'||type==='journey'){
         const g=numOf(s.querySelector('#ns-g').value);if(!(g>0))return er('Enter the goal amount');base.goal=g;if(type==='journey')base.steps=[];
+        if(type==='fund'&&s._run){const pv=numOf(s.querySelector('#ns-pre').value),pn=s.querySelector('#ns-pn').value.trim().slice(0,40);if(!(pv>0))return er('Enter what was raised before Twimali, or choose New');base.items.push({id:sid(),kind:'give',mid:'me',nm:'Raised before Twimali',amount:pv,what:pn?'Given by '+pn:'From before Twimali',ts:now});}
       }else{
         if(draft.length<2)return er('Add at least one other person');
         base.members=cleanNames(draft);
@@ -2743,10 +2844,12 @@ function openNewSpace(pre){
             if(!(e>0))return er('Enter what each person pays a month');
             base.bill=b;base.each=e;
           }
-          base.start=s.querySelector('#ns-m').value||ymKey(new Date());
+          base.start=s.querySelector('#ns-m').value||ymKey(new Date());base.dd=Number(s.querySelector('#ns-dd').value)||1;if(s._run)base.start=ymKey(new Date());
         }
       }
       const sp=normSpace(base);spaces.unshift(sp);persistSpaces();curSp=sp.id;closeSheet();renderShared();window.scrollTo(0,0);
+      if(s._run&&type==='regular')setTimeout(()=>openWhere(sp),250);
+      if(s._run&&type==='cost')setTimeout(()=>openFromBefore(sp),250);
     };
   };
   if(pre&&pre.type){form(pre.type);const q=x=>s.querySelector(x),nm=q('#ns-n');if(nm)nm.value=pre.name||'';const f=q('#ns-g')||q('#ns-a')||q('#ns-b');if(f){f.value=String(pre.amount||'');if(f.id==='ns-b'&&f.oninput)f.oninput();}}else chooser();
@@ -2759,7 +2862,7 @@ function openSpaceSettings(sp){
   let h='<h2>Space settings</h2><label for="st-n">Name</label><input id="st-n" maxlength="60" value="'+esc(sp.name)+'">';
   if(sp.type==='money')h+='<label for="st-o">'+(sp.side==='recv'?'Money is from':'Money went to')+'</label><input id="st-o" maxlength="30" value="'+esc(nmOf(sp,otherId(sp)))+'">';
   if(sp.type==='fund'||sp.type==='journey')h+='<label for="st-g">Goal ('+CUR+')</label><input id="st-g" inputmode="decimal" value="'+esc(String(sp.goal))+'">';
-  if(sp.type==='regular'){const adj=spShares(sp);h+='<label for="st-b">Monthly bill ('+CUR+''+(adj?'':', optional')+')</label><input id="st-b" inputmode="decimal" value="'+(sp.bill?esc(String(sp.bill)):'')+'"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip'+(adj?'':' on')+'" data-rm="eq">Equally</button><button type="button" class="chip'+(adj?' on':'')+'" data-rm="adj">Adjust shares</button></div><div id="rg-e"'+(adj?' hidden':'')+'><label for="st-ea">Each person pays a month ('+CUR+')</label><input id="st-ea" inputmode="decimal" value="'+esc(String(sp.each))+'"></div><div id="rg-s"></div><label for="st-m">Counting from</label>'+pkField('st-m','month',sp.start)+'<div class="muted">Changing the amount changes every month, including past ones.</div>';}
+  if(sp.type==='regular'){const adj=spShares(sp);h+='<label for="st-b">Monthly bill ('+CUR+''+(adj?'':', optional')+')</label><input id="st-b" inputmode="decimal" value="'+(sp.bill?esc(String(sp.bill)):'')+'"><label>How is it shared?</label><div class="chips" id="rg-m"><button type="button" class="chip'+(adj?'':' on')+'" data-rm="eq">Equally</button><button type="button" class="chip'+(adj?' on':'')+'" data-rm="adj">Adjust shares</button></div><div id="rg-e"'+(adj?' hidden':'')+'><label for="st-ea">Each person pays a month ('+CUR+')</label><input id="st-ea" inputmode="decimal" value="'+esc(String(sp.each))+'"></div><div id="rg-s"></div><label for="st-dd">Payment due on</label><select id="st-dd" class="ppsel">'+ddOpts(sp.dd||1,0)+'</select><label for="st-m">First payment due in</label>'+pkField('st-m','month',sp.start)+'<div class="muted">Changing the amount changes every month, including past ones. People with their own Paid until date are counted from that date.</div>';}
   h+='<label>Who can add</label><div id="st-wb"></div><div class="muted">Saved now, and it takes effect once people use their own phones.</div>';
   if(sp.type!=='money'&&sp.type!=='fund'&&sp.type!=='journey')h+='<label>People</label><div id="pe-box"></div>';
   if(sp.type==='pool')h+='<label>What each person was given</label><div id="al-box"></div>';
@@ -2782,6 +2885,7 @@ function openSpaceSettings(sp){
     if(sp.type==='fund'||sp.type==='journey'){const g=numOf(s.querySelector('#st-g').value);if(!(g>0))return er('Enter the goal amount');sp.goal=g;}
     if(sp.type==='regular'){
       const b=numOf(s.querySelector('#st-b').value),st=s._rg;
+      {const dv=Number(s.querySelector('#st-dd').value)||1;if(dv>1)sp.dd=dv;else delete sp.dd;}
       if(st.adj){
         if(!(b>0))return er('Enter the monthly bill to adjust shares');
         const dr=cleanNames(draft),tot=r2(dr.reduce((a,m)=>a+(st.amt[m.id]||0),0));if(Math.abs(b-tot)>=0.005)return er('The shares must add up to the bill');
@@ -2792,7 +2896,7 @@ function openSpaceSettings(sp){
       }
       sp.start=s.querySelector('#st-m').value||sp.start;
     }
-    sp.name=nv;sp.members=cleanNames(draft);
+    sp.name=nv;{const old={};sp.members.forEach(m=>{old[m.id]=m;});sp.members=cleanNames(draft).map(m=>{const o=old[m.id];if(!o)return m;const x=Object.assign({},m);['st','en','dd','pu','pa'].forEach(k=>{if(o[k]!==undefined)x[k]=o[k];});return x;});}
     if(sp.type==='pool'){sp.alloc={};sp.members.forEach(m=>{if(al[m.id]>0)sp.alloc[m.id]=r2(al[m.id]);});}
     if(who.startsWith('one:')&&sp.members.some(m=>m.id===who.slice(4))){sp.who='one';sp.adder=who.slice(4);}else{sp.who=who==='me'?'me':'all';sp.adder=null;}
     persistSpaces();closeSheet();renderShared();toast('Saved');
@@ -2872,13 +2976,13 @@ function spCanonItem(sp,i){
 function spCanonMeta(sp){
   const al={};Object.keys(sp.alloc||{}).forEach(k=>{al[spCid(sp,k)]=sp.alloc[k];});
   const w=sp.who==='me'?{who:'one',adder:'o'}:(sp.who==='one'&&sp.adder?{who:'one',adder:spCid(sp,sp.adder)}:{who:'all',adder:null});
-  return {name:sp.name,type:sp.type,side:sp.side,who:w.who,adder:w.adder,members:sp.members.map(m=>({id:spCid(sp,m.id),name:m.id==='me'?spOwnerName():m.name,...(m.st?{st:m.st}:{}),...(m.en?{en:m.en}:{})})),alloc:al,goal:sp.goal||0,each:sp.each||0,bill:sp.bill||0,start:sp.start,...(sp.type==='fund'&&sp.helpers&&sp.helpers.length?{helpers:sp.helpers.map(id=>spCid(sp,id))}:{}),...(sp.type==='journey'?{steps:(sp.steps||[]).map(t=>({id:t.id,name:t.name,goal:t.goal,rid:t.rid?spCid(sp,t.rid):null,cl:!!t.cl}))}:{})};
+  return {name:sp.name,type:sp.type,side:sp.side,who:w.who,adder:w.adder,members:sp.members.map(m=>({id:spCid(sp,m.id),name:m.id==='me'?spOwnerName():m.name,...(m.st?{st:m.st}:{}),...(m.en?{en:m.en}:{}),...(m.dd?{dd:m.dd}:{}),...(m.pu?{pu:m.pu}:{}),...(m.pa?{pa:m.pa}:{})})),alloc:al,goal:sp.goal||0,each:sp.each||0,bill:sp.bill||0,start:sp.start,...(sp.dd?{dd:sp.dd}:{}),...(sp.type==='fund'&&sp.helpers&&sp.helpers.length?{helpers:sp.helpers.map(id=>spCid(sp,id))}:{}),...(sp.type==='journey'?{steps:(sp.steps||[]).map(t=>({id:t.id,name:t.name,goal:t.goal,rid:t.rid?spCid(sp,t.rid):null,cl:!!t.cl}))}:{})};
 }
 function spBuild(base,st){
   const owner=!!st.owner,cid=st.member_id;
   const L=id=>owner?(id==='o'?'me':id):(id===cid?'me':id);
   const m=st.meta||{};
-  const members=(Array.isArray(m.members)?m.members:[]).map(x=>({id:L(String(x.id)),name:L(String(x.id))==='me'?'You':String(x.name||'Person'),...(x.st?{st:String(x.st)}:{}),...(x.en?{en:String(x.en)}:{})}));
+  const members=(Array.isArray(m.members)?m.members:[]).map(x=>({id:L(String(x.id)),name:L(String(x.id))==='me'?'You':String(x.name||'Person'),...(x.st?{st:String(x.st)}:{}),...(x.en?{en:String(x.en)}:{}),...(x.dd?{dd:Number(x.dd)}:{}),...(x.pu?{pu:String(x.pu)}:{}),...(x.pa?{pa:Number(x.pa)}:{})}));
   const al={};Object.keys(m.alloc||{}).forEach(k=>{al[L(k)]=m.alloc[k];});
   let who='all',adder=null;
   if(m.who==='one'){const a=L(String(m.adder||''));if(a==='me')who='me';else{who='one';adder=a;}}
@@ -2886,7 +2990,7 @@ function spBuild(base,st){
   const selfm=(Array.isArray(m.members)?m.members:[]).find(x=>L(String(x.id))==='me');
   const on={owner,canh:!owner&&!!m.canh,cid,mn:owner?'':String(selfm&&selfm.name||'').slice(0,30),code:'',tot:Number(st.tot&&st.tot.give)||0,net:Number(st.net)||0,people:(st.people||[]).map(p=>({id:L(String(p.member_id)),owner:!!p.owner})),mine:(st.items||[]).filter(x=>x.mine).map(x=>x.d.id),b:{},mh:'',err:'',last:Date.now()};
   const side=(m.type==='money'&&!owner)?(m.side==='recv'?'sent':'recv'):m.side;
-  const sp=normSpace({id:base.id,ts:base.ts||Date.now(),name:m.name,type:m.type,side,who,adder,members,alloc:al,helpers:owner&&Array.isArray(m.helpers)?m.helpers.map(x=>L(String(x))):[],steps:(Array.isArray(m.steps)?m.steps:[]).map(t=>({id:t.id,name:t.name,goal:t.goal,rid:t.rid?L(String(t.rid)):null,cl:t.cl,cin:t.cin,wt:t.wt})),goal:m.goal,each:m.each,bill:m.bill,start:m.start,items,on});
+  const sp=normSpace({id:base.id,ts:base.ts||Date.now(),name:m.name,type:m.type,side,who,adder,members,alloc:al,helpers:owner&&Array.isArray(m.helpers)?m.helpers.map(x=>L(String(x))):[],steps:(Array.isArray(m.steps)?m.steps:[]).map(t=>({id:t.id,name:t.name,goal:t.goal,rid:t.rid?L(String(t.rid)):null,cl:t.cl,cin:t.cin,wt:t.wt})),goal:m.goal,each:m.each,bill:m.bill,start:m.start,dd:m.dd,items,on});
   if(!sp)return null;
   const old=new Map((base.items||[]).map(i=>[i.id,i]));
   sp.items.forEach(i=>{const o=old.get(i.id);if(o&&o.pf)i.pf=true;sp.on.b[i.id]=spHash(spCanonItem(sp,i));});
@@ -3929,6 +4033,7 @@ function openLoanForm(l,sideIn){
    +'<label>How it was sent</label><div class="chips" id="ln-med">'+mediaList(med).map(m=>chip(m===med,m,m)).join('')+'</div>'
    +'<label for="ln-d">Date</label>'+pkField('ln-d','date',ymd(l?l.ts:Date.now()))
    +'<label for="ln-due">Pay back by (optional)</label>'+pkField('ln-due','date',l?l.due:'')+'<button type="button" class="link" id="ln-nodue">No pay-back date</button>'
+   +(l?'':'<label for="ln-pb">Paid back already ('+CUR+', optional)</label><input id="ln-pb" inputmode="decimal" autocomplete="off" placeholder="0"><div class="muted">For a loan that started before Twimali. Twimali counts the rest.</div>')
    +'<label>Is there interest?</label><div class="chips" id="ln-int">'+chip(!useInt,'no','No interest')+chip(useInt,'yes','Yes')+'</div>'
    +'<div id="ln-ib"'+(useInt?'':' hidden')+'><label for="ln-r">Percentage</label><input id="ln-r" inputmode="decimal" autocomplete="off" placeholder="10" value="'+(l&&l.rate>0?esc(String(l.rate)):'')+'"><label>Charged</label><div class="chips" id="ln-md">'+chip(mode==='once','once','Once')+chip(mode==='month','month','Every month')+chip(mode==='year','year','Every year')+'</div><div class="muted" id="ln-ip" style="margin-top:8px"></div></div>'
    +'<div id="ln-pf"></div><div class="ferr" id="ln-e" hidden></div><button type="button" class="btn pri" id="ln-s">Save</button>'+(l?'<button type="button" class="btn" id="ln-x" style="color:var(--danger)">Delete loan</button>':'')+'<button type="button" class="btn" id="ln-c">Cancel</button>');
@@ -3952,8 +4057,9 @@ function openLoanForm(l,sideIn){
     if(!who)return er(side==='borrowed'?'Say who you borrowed from.':'Say who you lent to.');
     if(!(a>0))return er('Enter the amount.');
     if(useInt&&!(r>0))return er('Enter the interest percentage, or choose No interest.');
+    const pb=q('#ln-pb')?numOf(q('#ln-pb').value):0;if(pb<0)return er('Paid back already can’t be less than zero.');
     const sb=q('#ln-s');if(sb.dataset.b)return;sb.dataset.b='1';const pf=await pfCommit(pfKey(lid),box);
-    const o=normLoan({id:lid,pf:pf.pf,msg:pf.msg,side,who,amount:a,why:q('#ln-why').value.trim(),where:q('#ln-wh').value.trim(),medium:med,ts:(pts&&ymd(pts)===q('#ln-d').value)?pts:lnTs(q('#ln-d').value||ymd(Date.now()),l&&l.ts),due:q('#ln-due').value||'',rate:useInt?r:0,mode,pays:l?l.pays:[],...(l&&l.fee?{fee:l.fee}:{})});
+    const o=normLoan({id:lid,pf:pf.pf,msg:pf.msg,side,who,amount:a,why:q('#ln-why').value.trim(),where:q('#ln-wh').value.trim(),medium:med,ts:(pts&&ymd(pts)===q('#ln-d').value)?pts:lnTs(q('#ln-d').value||ymd(Date.now()),l&&l.ts),due:q('#ln-due').value||'',rate:useInt?r:0,mode,pays:l?l.pays:(pb>0?[{id:sid(),amount:pb,ts:Date.now(),note:'Paid back before Twimali'}]:[]),...(l&&l.fee?{fee:l.fee}:{})});
     if(l)loans=loans.map(x=>x.id===o.id?o:x);else loans.push(o);
     persistLoans();closeSheet();lnTab=o.side==='borrowed'?'owe':'me';if(page!=='loans')showPage('loans');else renderLoans();openLoan(o.id);
   };
@@ -4114,7 +4220,7 @@ async function prepImage(file){
 }
 let rcQ=null;
 function rcPick(cam){closeSheet();noLockOnce();const el=$(cam?'#camIn':'#photoIn');el.value='';el.click();}
-function rcFiles(e){const fs=[...(e.target.files||[])].filter(f=>/^image\//.test(f.type||'image/')).slice(0,10);if(!fs.length)return;rcQ={files:fs,i:0};rcShow();}
+function rcFiles(e){const fs=[...(e.target.files||[])].filter(f=>/^image\//.test(f.type||'image/')).slice(0,10);if(!fs.length)return;rcQ={files:fs,i:0,box:null};rcShow();}
 $('#photoIn').addEventListener('change',rcFiles);$('#camIn').addEventListener('change',rcFiles);
 function openPhotoPick(){
   const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4.2h7.6l1.3 2.3h2.9A2.9 2.9 0 0 1 22.9 9.4v9.2a2.9 2.9 0 0 1-2.9 2.9H4A2.9 2.9 0 0 1 1.1 18.6V9.4A2.9 2.9 0 0 1 4 6.5h2.9z" fill="currentColor"/><circle cx="12" cy="13.8" r="4.9" fill="var(--icbg)"/><circle cx="12" cy="13.8" r="2.7" fill="currentColor"/></svg>';
@@ -4138,18 +4244,58 @@ function rcShow(){
   const s=openSheet('<h2>'+(multi?'Receipt '+(i+1)+' of '+n:'Your receipt')+'</h2>'
    +(multi?'<div class="gq">'+rcQ.files.map((f,k)=>'<img'+(k===i?' class="on"':'')+' src="'+U(f)+'" alt="">').join('')+'<span>'+n+' chosen</span></div>':'')
    +'<div class="gph"><img id="rc-im" src="'+U(rcQ.files[i])+'" alt="Receipt photo"></div>'
-   +'<div class="gtl"><button type="button" class="btn" id="rc-r">↻ Rotate</button></div>'
+   +'<div class="bgw" id="rc-bg" hidden>Lots of background in this photo. Crop it so only the receipt shows, for a better read.</div>'
+   +'<div class="gtl"><button type="button" class="btn" id="rc-r">↻ Rotate</button><button type="button" class="btn" id="rc-c">✂ Crop</button></div>'
    +'<div class="gok">Fill the frame with the receipt and make sure the total is sharp. Blurry or folded receipts read badly.</div>'
    +'<button class="btn pri" id="rc-go">'+(multi&&i<n-1?'Read this one, then the next':'Read this receipt')+'</button>'
    +(multi?'<button class="btn" id="rc-s">Skip this one</button>':'<button class="btn" id="rc-o">Choose another photo</button>')
    +'<button class="btn" id="rc-x">Cancel</button>');
-  s.querySelector('#rc-r').onclick=async()=>{const b=s.querySelector('#rc-r');if(b.dataset.b)return;b.dataset.b='1';try{const nb=await rcRotate(rcQ.files[i]);if(nb){rcQ.files[i]=nb;s.querySelector('#rc-im').src=U(nb);const t=s.querySelectorAll('.gq img')[i];if(t)t.src=U(nb);}}catch(e){toast('Couldn’t turn that photo.');}delete b.dataset.b;};
+  s.querySelector('#rc-r').onclick=async()=>{const b=s.querySelector('#rc-r');if(b.dataset.b)return;b.dataset.b='1';try{const nb=await rcRotate(rcQ.files[i]);if(nb){rcQ.files[i]=nb;rcQ.box=null;s.querySelector('#rc-im').src=U(nb);const t=s.querySelectorAll('.gq img')[i];if(t)t.src=U(nb);}}catch(e){toast('Couldn’t turn that photo.');}delete b.dataset.b;};
   s.querySelector('#rc-go').onclick=()=>{const f=rcQ.files[i];closeSheet();readReceipt(f,multi);};
+  s.querySelector('#rc-c').onclick=()=>rcCrop(i);
+  rcPaper(rcQ.files[i]).then(b=>{rcQ.box=b;const w=s.querySelector('#rc-bg');if(w&&b&&b.frac<0.8){w.hidden=false;s.querySelector('#rc-c').classList.add('hl');}}).catch(()=>{});
   const sk=s.querySelector('#rc-s');if(sk)sk.onclick=()=>{rcQ.i++;rcQ.i<n?rcShow():(closeSheet(),rcQ=null);};
   const ot=s.querySelector('#rc-o');if(ot)ot.onclick=()=>{rcQ=null;rcPick(false);};
   s.querySelector('#rc-x').onclick=()=>{rcQ=null;closeSheet();};
+  if(sk)sk.addEventListener('click',()=>{if(rcQ)rcQ.box=null;},true);
 }
-function rcAfter(){if(!rcQ)return;rcQ.i++;if(rcQ.i<rcQ.files.length)setTimeout(rcShow,350);else rcQ=null;}
+async function rcPaper(f){
+  let bmp;try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'});}catch(e){bmp=await createImageBitmap(f);}
+  const W=160,H=Math.max(1,Math.round(bmp.height*W/bmp.width)),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data,col=new Float32Array(W),row=new Float32Array(H);
+  for(let y=0;y<H;y++)for(let k=0;k<W;k++){const j=(y*W+k)*4,r=d[j],g=d[j+1],b=d[j+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<38&&mx>120){col[k]++;row[y]++;}}
+  const span=(a,n,lim)=>{let lo=0,hi=n-1;while(lo<n&&a[lo]<lim)lo++;while(hi>lo&&a[hi]<lim)hi--;return [lo,hi];};
+  const [x0,x1]=span(col,W,H*0.18),[y0,y1]=span(row,H,W*0.18);
+  if(x1-x0<W*0.15||y1-y0<H*0.15)return null;
+  const p=0.03,b={x:Math.max(0,x0/W-p),y:Math.max(0,y0/H-p),w:0,h:0};b.w=Math.min(1,(x1+1)/W+p)-b.x;b.h=Math.min(1,(y1+1)/H+p)-b.y;b.frac=b.w*b.h;
+  return b;
+}
+function rcCrop(i){
+  const f=rcQ.files[i],u=URL.createObjectURL(f);urls.push(u);
+  let bx=rcQ.box&&rcQ.box.frac<0.98?{x:rcQ.box.x,y:rcQ.box.y,w:rcQ.box.w,h:rcQ.box.h}:{x:.05,y:.05,w:.9,h:.9};
+  const ov=document.createElement('div');ov.className='crw';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Crop the receipt');
+  ov.innerHTML='<div class="crh"><b>Crop the receipt</b><span>Drag the corners so only the receipt shows. No cloth, table or other background.</span></div><div class="crs"><div class="in"><img alt="Receipt photo" src="'+u+'"><div class="crb"><i data-h="0"></i><i data-h="1"></i><i data-h="2"></i><i data-h="3"></i></div></div></div><div class="crf"><button type="button" class="btn" id="cr-x">Cancel</button><button type="button" class="btn" id="cr-r">Reset</button><button type="button" class="btn pri" id="cr-ok">Done</button></div>';
+  document.body.appendChild(ov);
+  const img=ov.querySelector('img'),box=ov.querySelector('.crb');
+  const draw=()=>{box.style.left=(bx.x*100)+'%';box.style.top=(bx.y*100)+'%';box.style.width=(bx.w*100)+'%';box.style.height=(bx.h*100)+'%';};draw();
+  let drag=null;
+  box.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-h]');drag={h:h?+h.dataset.h:-1,sx:e.clientX,sy:e.clientY,b:Object.assign({},bx)};box.setPointerCapture(e.pointerId);e.preventDefault();});
+  box.addEventListener('pointermove',e=>{if(!drag)return;const r=img.getBoundingClientRect(),dx=(e.clientX-drag.sx)/r.width,dy=(e.clientY-drag.sy)/r.height,o=drag.b,M=0.08;let {x,y,w,h}=o;
+    if(drag.h<0){x=Math.min(1-w,Math.max(0,o.x+dx));y=Math.min(1-h,Math.max(0,o.y+dy));}
+    else{let L=o.x,T=o.y,R=o.x+o.w,B=o.y+o.h;if(drag.h===0||drag.h===2)L=Math.min(R-M,Math.max(0,L+dx));else R=Math.max(L+M,Math.min(1,R+dx));if(drag.h<2)T=Math.min(B-M,Math.max(0,T+dy));else B=Math.max(T+M,Math.min(1,B+dy));x=L;y=T;w=R-L;h=B-T;}
+    bx={x,y,w,h};draw();});
+  const end=()=>{drag=null;};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+  const close=()=>ov.remove();
+  ov.querySelector('#cr-x').onclick=close;
+  ov.querySelector('#cr-r').onclick=()=>{bx={x:0,y:0,w:1,h:1};draw();};
+  ov.querySelector('#cr-ok').onclick=async()=>{
+    try{let bmp;try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'});}catch(e){bmp=await createImageBitmap(f);}
+      const sx=Math.round(bx.x*bmp.width),sy=Math.round(bx.y*bmp.height),sw=Math.max(1,Math.round(bx.w*bmp.width)),sh=Math.max(1,Math.round(bx.h*bmp.height));
+      const c=document.createElement('canvas');c.width=sw;c.height=sh;c.getContext('2d').drawImage(bmp,sx,sy,sw,sh,0,0,sw,sh);
+      const nb=await new Promise(r=>c.toBlob(r,'image/jpeg',0.92));if(nb){rcQ.files[i]=nb;rcQ.box=null;}}catch(e){toast('Couldn’t crop that photo.');}
+    close();rcShow();};
+}
+function rcAfter(){if(!rcQ)return;rcQ.i++;rcQ.box=null;if(rcQ.i<rcQ.files.length)setTimeout(rcShow,350);else rcQ=null;}
 async function readReceipt(f,multi){
   busy('Preparing photo…');
   let img;try{img=await prepImage(f);}catch(err){unbusy();toast('Couldn’t open that photo.');rcAfter();return;}
@@ -4175,6 +4321,7 @@ async function readReceipt(f,multi){
   const p=parseReceipt(text);
   if(!note&&p.amount===null)note='No total found on the photo. Type the amount.';
   if(!note&&p.guess)note='Couldn’t spot the word Total, so the biggest amount was used ('+CUR+' '+money(p.amount)+'). Check it.';
+  if(!note&&p.amount>0&&p.big>0&&p.amount<p.big-0.004)note='The total read ('+CUR+' '+money(p.amount)+') is smaller than a price on the receipt ('+CUR+' '+money(p.big)+'). Check it, or crop the photo and read it again.';
   const label=note?'':'Total read from the photo: '+CUR+' '+money(p.amount)+'. Check it against the receipt.';
   openForm({draft:{amount:p.amount===null?'':p.amount,fee:0,place:p.place,medium:'Cash',ts:p.ts,reason:'',code:'',source:'receipt'},blob:img.blob,label,note,promo:p.promo>0?{promo:p.promo,paid:p.paid,total:p.amount}:null,placeHint:p.place?'':'Shop name not clear. Type it',onSaved:rcAfter,onCancel:rcAfter});
 }
@@ -4619,6 +4766,7 @@ function openPayments(){
     h+='<button type="button" class="lhero" id="pk-info" data-dm="1"><span class="lq" aria-hidden="true">?</span><span><b>What does Twimali Long give?</b><small>In plain words, and why it costs anything</small></span><span class="pxc" aria-hidden="true">›</span></button>';
     if(!(j&&j.forever)){
       const tu=!!(j&&j.trial_used),iu=!!(j&&j.intro_used);
+      if(REG&&REG.r!=='KE')h+='<div class="kesn" data-dm="1">Prices are in Kenya shillings (KES). A card from another country is charged in KES, and your bank converts it.</div>';
       if(!iu){h+='<div class="sect" data-dm="1">Start here</div>';if(!tu)h+=planCardHtml(PLANS[0])+planCardHtml(PLANS[1],true);else h+=planCardHtml(PLANS[2],true);}
       h+='<div class="sect" data-dm="1">'+(iu?'To keep going':'After your three months')+'</div>'+planCardHtml(PLANS[3])+planCardHtml(PLANS[4]);
       h+='<button type="button" class="link" id="pk-more" data-dm="1" style="display:block;margin:12px auto 0">See more</button><div id="pl-more"></div>';
