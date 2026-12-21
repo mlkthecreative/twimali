@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-n/bEdUUuqKuVm5v5v0zZ4BrJLFcsnHhTrdGsJy080vc=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-E9Et5QfDutw3VDsASFWnmhl9bAOJyvFK3QYs+DWv07c=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -378,6 +378,9 @@ header>*{grid-row:1}
 
 /* v12 */
 :root{--day-line:#D9B3A3}
+:root{--hc0:#2bb38c;--hc1:#EBC75A;--hc2:#C9936A;--ho0:.85;--ho1:.9;--ho2:.85}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--hc0:#1f8f72;--hc1:#B8962F;--hc2:#9A6E4A;--ho0:.8;--ho1:.75;--ho2:.75}}
+:root[data-theme=dark]{--hc0:#1f8f72;--hc1:#B8962F;--hc2:#9A6E4A;--ho0:.8;--ho1:.75;--ho2:.75}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--day-line:#5E3E36}}:root[data-theme=dark]{--day-line:#5E3E36}
 .monthnav{justify-content:center;gap:2px;margin:2px 0 8px}
 .monthnav b{flex:none;min-width:150px;font-size:calc(18px*var(--fs,1))}
@@ -2060,7 +2063,7 @@ function renderSide(){
 }
 function planActive(){const j=planNow;if(!j||!j.active)return false;if(j.forever)return true;return !j.until||new Date(j.until)>Date.now();}
 function planShort(){const j=planNow;if(!planActive())return (j&&j.until)?'Ended':'';if(j.forever)return 'For ever';return 'Until '+new Date(j.until).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
-function logoBlock(){return '<div class="drh"><span class="lgw">'+LOGO+(planActive()?'<b class="lgb">LONG</b>':'')+'</span></div>';}
+function logoBlock(){return '<div class="drh"><span class="lgw">'+logoC()+(planActive()?'<b class="lgb">LONG</b>':'')+'</span></div>';}
 let moOpen=false;
 function subHtml(){
   return [['x','yours','Yours'],['p','breakdown','Breakdown'],['x','guide','Guide']].map(a=>'<button type="button" class="drb dsb'+(a[1]==='breakdown'&&page==='breakdown'?' on':'')+'" data-'+a[0]+'="'+a[1]+'"><span>'+a[2]+'</span></button>').join('');
@@ -2093,6 +2096,12 @@ function openDrawer(){
   document.body.appendChild(d);
 }
 const SPL_HEADRE=/<g transform="translate\(104\.09,40\.95\) scale\(1\.27\)">([\s\S]*?)<\/g>/;
+let HCN=0;
+/* the personal logo: the same name and head, with the head in the three splash colours (they follow light and dark) */
+function logoC(){const hm=LOGO.match(SPL_HEADRE);if(!hm)return LOGO;const id='hc'+(++HCN);
+  const bl=(cx,cy,r,sd)=>{let d='';for(let i=0;i<64;i++){const a=i/64*6.2832,k=1+.16*Math.sin(3*a+sd)+.09*Math.sin(5*a+sd*2)+.05*Math.sin(9*a+sd*3);d+=(i?'L':'M')+(cx+Math.cos(a)*r*k).toFixed(2)+' '+(cy+Math.sin(a)*r*k).toFixed(2);}return d+'Z';};
+  const PS=[[-3.8,-17.3,8.9,1],[1.3,-10.4,8.15,2.3],[-1,-2.8,7.4,4.1]];
+  return LOGO.replace(SPL_HEADRE,()=>'<g transform="translate(104.09,40.95) scale(1.27)"><defs><mask id="'+id+'" maskUnits="userSpaceOnUse" x="-10.5" y="-19.2" width="21" height="19.6"><g style="color:#fff;--bgc:#000">'+hm[1]+'</g></mask></defs><g mask="url(#'+id+')">'+PS.map((q,i)=>'<path d="'+bl(q[0],q[1],q[2],q[3])+'" style="fill:var(--hc'+i+');opacity:var(--ho'+i+')"/>').join('')+'</g></g>');}
 const OPK='wiw.opening.v1',SEENK='wiw.opened.v1';
 function openingGet(){let v='full';try{v=localStorage.getItem(OPK)||'full';}catch(e){}return v==='name'?v:'full';}
 function openingSet(v){try{localStorage.setItem(OPK,v);}catch(e){}}
@@ -2176,7 +2185,7 @@ function showWelcome(withSplash){
   const done=()=>{try{localStorage.setItem(WKEY,'1');}catch(e){}ov.remove();};
   const slides=steps.map(st=>'<section class="wslide"><h2><span class="wn">'+spotSvg(+st[0])+'<b>'+st[0]+'</b></span>'+esc(st[1])+'</h2><p>'+esc(st[2])+'</p></section>').join('')
     +'<section class="wslide"><h2><span class="wn">'+spotSvg(3)+'<b>3</b></span>How it works</h2><ol class="wsteps">'+how.map((t,i)=>'<li><i>'+spotSvg(i+4)+'<b>'+(i+1)+'</b></i><span>'+t+'</span></li>').join('')+'</ol></section>';
-  ov.innerHTML='<div class="wtop">'+LOGO+'<button type="button" class="link" id="ws">Skip</button></div>'
+  ov.innerHTML='<div class="wtop">'+logoC()+'<button type="button" class="link" id="ws">Skip</button></div>'
     +'<div class="wtrack" id="wt">'+slides+'</div>'
     +'<div class="wbot"><div class="wdots" id="wd">'+[0,1,2].map(i=>'<button type="button" data-i="'+i+'" aria-label="Page '+(i+1)+'"><i></i></button>').join('')+'</div>'
     +'<div class="whint" id="wh">Swipe to continue ›</div><button type="button" class="btn pri wgo" id="wgo" hidden>Anza</button><div class="anz" id="wanz" hidden><b>Anza</b> means <b>Begin</b> in Kiswahili</div></div>';
@@ -2207,7 +2216,7 @@ function regResult(st){
 function regionFlow(ov,done){
   const st=regState();let step=0;
   const draw=()=>{
-    ov.innerHTML='<div class="wtop">'+LOGO+'<button type="button" class="link" id="reg-skip">Skip</button></div>'
+    ov.innerHTML='<div class="wtop">'+logoC()+'<button type="button" class="link" id="reg-skip">Skip</button></div>'
      +'<div class="wtrack"><section class="wslide regs">'
      +(step===0?'<h2>Where are you?</h2><p>Twimali uses your region for your currency and for the ways money leaves your phone. You can change it in Settings.</p><div class="chips regc" id="reg-r">'+regRHtml(st)+'</div><div id="reg-c">'+regCHtml(st)+'</div>'
        :'<h2>How does money leave your phone?</h2><p>Tick the ones you use. They are the choices you will see when you add money out.</p><div class="chips regc" id="reg-m">'+regMHtml(st)+'</div><p class="regn">Spending in another currency? Use Convert money in the calculator.</p>')
@@ -3483,7 +3492,7 @@ function lnYesNoHtml(d,ex){
   return '<label>Is this connected to something?</label><div class="chips" id="f-ln"><button type="button" class="chip'+(!yes?' on':'')+'" data-y="0">No</button><button type="button" class="chip'+(yes?' on':'')+'" data-y="1">A loan</button>'+(cv?'<button type="button" class="chip" data-y="2">I lent it</button>':'')+'</div>'
    +'<div id="f-lnb"'+(yes?'':' hidden')+'>'
    +(pay.length?'<label>What is the money doing?</label><div class="chips" id="fl-act"><button type="button" class="chip on" data-v="spend">Spending from it</button><button type="button" class="chip" data-v="pay">Paying it back</button></div>'
-     +'<div id="fl-pay" hidden><label>Which loan are you paying?</label><div id="fl-paypick">'+pay.map(x=>'<button type="button" class="lo" data-pl="'+esc(x.id)+'"><b>'+esc(x.who)+' · '+esc((x.why||'No reason given').slice(0,28))+'</b><small>You owe '+CUR+' '+esc(money(lnCalc(x).remaining))+' · borrowed '+esc(money(x.amount))+'</small></button>').join('')+'</div><div class="muted" style="margin-top:4px">Saved as a payment on that loan. It shows in Money Out as Loan payment.</div><div id="fl-lsx" class="lsx" hidden></div><div id="fl-lsn" hidden><label for="fl-lo">What was the left over for?</label><input id="fl-lo" maxlength="80" autocomplete="off" placeholder="Same name as above"><div class="muted" style="margin-top:4px">Changes the name of the second entry only.</div></div></div>':'')
+     +'<div id="fl-pay" hidden><label>Which loan are you paying?</label><div id="fl-paypick">'+pay.map(x=>'<button type="button" class="lo" data-pl="'+esc(x.id)+'"><b>'+esc(x.who)+' · '+esc((x.why||'No reason given').slice(0,28))+'</b><small>You owe '+CUR+' '+esc(money(lnCalc(x).remaining))+' · borrowed '+esc(money(x.amount))+'</small></button>').join('')+'</div><div class="muted" style="margin-top:4px">Saved as a payment on that loan. It shows in Money Out as Loan payment.</div><div id="fl-lsx" class="lsx" hidden></div><div id="fl-lsn" hidden><label>What is the left over?</label><div class="chips" id="fl-lok"><button type="button" class="chip on" data-v="spend">Normal spending</button><button type="button" class="chip" data-v="owed" id="fl-lowb">They owe me</button></div><label for="fl-lo">What was the left over for?</label><input id="fl-lo" maxlength="80" autocomplete="off" placeholder="Same name as above"><div class="muted" style="margin-top:4px" id="fl-lohint">Changes the name of the second entry only.</div></div></div>':'')
    +'<div id="fl-spend">'
    +(usePick?'<label>Which loan?</label><div id="fl-pick">'+pk.map(x=>'<button type="button" class="lo'+(sel===x.id?' on':'')+'" data-lo="'+esc(x.id)+'"><b>'+esc(x.who)+' · '+esc((x.why||'No reason given').slice(0,28))+'</b><small>Borrowed '+esc(money(x.amount))+' · spent '+esc(money(lnSpent(x,xid)))+' · '+esc(money(lnLeft(x,xid)))+' not yet spent</small></button>').join('')+'<button type="button" class="lo" data-lo="new"><b>A new loan</b><small>Asks who lent it, why, and the total borrowed</small></button></div><div id="fl-lnote" class="note warn" hidden></div>':'')
    +'<div id="fl-new"'+(hideNew?' hidden':'')+'>'
@@ -3938,7 +3947,7 @@ function mHtml(m){
     else if(b.k==='tbl')h+='<h4>'+esc(b.title)+'</h4><table><tr>'+b.head.map((x,i)=>'<th'+(b.al[i]==='r'?' class="r"':'')+'>'+esc(x)+'</th>').join('')+'</tr>'+b.rows.map(r=>'<tr>'+r.map((x,i)=>'<td'+(b.al[i]==='r'?' class="r"':'')+'>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table>';
     else if(b.k==='key')h+=b.lines.map(x=>'<div class="ky">'+esc(x)+'</div>').join('');
   }
-  return h+'<div class="ft"><span class="ftl">'+LOGO+'</span></div>';
+  return h+'<div class="ft"><span class="ftl">'+logoC()+'</span></div>';
 }
 function mCv(m,pageH,L){
   const W=900,PX=48,SC=1.5,mc=document.createElement('canvas').getContext('2d');
@@ -4547,7 +4556,7 @@ async function openForm(o){
   const q=sel=>s.querySelector(sel);
   let fromLoan=d.fromLoan||'';
   const lnCur=fromLoan?loans.find(x=>x.id===fromLoan):null;
-  const lnOwn=!!(lnCur&&ex&&lnCur.src===ex.id),lnAny=lnPickable(ex&&ex.id);let lnKind=lnCur?'loan':'no',lnAct='spend',payPick=null;let lnYes=!!lnCur,lnInt=!!(lnCur&&lnCur.rate>0),lnMode=lnCur?lnCur.mode:'once',lnSel=lnOwn?'own':(lnCur?lnCur.id:(lnAny.length?null:'new'));
+  const lnOwn=!!(lnCur&&ex&&lnCur.src===ex.id),lnAny=lnPickable(ex&&ex.id);let lnKind=lnCur?'loan':'no',lnAct='spend',payPick=null,loKind='spend';let lnYes=!!lnCur,lnInt=!!(lnCur&&lnCur.rate>0),lnMode=lnCur?lnCur.mode:'once',lnSel=lnOwn?'own':(lnCur?lnCur.id:(lnAny.length?null:'new'));
   {const fl=q('#f-ln');if(fl){
     const tog=(c,fn)=>c.onclick=e=>{const b=e.target.closest('[data-v],[data-y]');if(!b)return;fn(b.dataset.v!==undefined?b.dataset.v:b.dataset.y);c.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));};
     const lnNote=()=>{const nt=q('#fl-lnote');if(!nt)return;const l=(lnYes&&lnSel&&lnSel!=='new'&&lnSel!=='own')?loans.find(x=>x.id===lnSel):null;if(!l){nt.hidden=true;return;}
@@ -4561,10 +4570,13 @@ async function openForm(o){
     const pkE=q('#fl-pick');if(pkE)pkE.onclick=e=>{const b=e.target.closest('[data-lo]');if(!b)return;lnSel=b.dataset.lo;pkE.querySelectorAll('.lo').forEach(x=>x.classList.toggle('on',x===b));q('#fl-new').hidden=lnSel!=='new';lnNote();};
     const lsx=()=>{const bx=q('#fl-lsx'),nm=q('#fl-lsn');if(!bx)return;const l=(lnKind==='loan'&&lnAct==='pay'&&payPick)?loans.find(x=>x.id===payPick):null,a=evalExpr(q('#f-amt').value.trim());
       if(!l||!(a>0)){bx.hidden=true;nm.hidden=true;return;}const rem=r2(lnCalc(l).remaining);
-      if(a>rem+0.004){bx.innerHTML='<b>This is more than the loan needs</b><div class="ll"><span>Pays off '+esc(l.who)+'’s loan</span><span>'+CUR+' '+esc(money(rem))+'</span></div><div class="ll"><span>Left over, saved as normal spending</span><span>'+CUR+' '+esc(money(r2(a-rem)))+'</span></div><div class="muted">Total spent stays '+CUR+' '+esc(money(a))+'. The loan is cleared.</div>';bx.hidden=false;nm.hidden=false;}
+      if(a>rem+0.004){const ow=loKind==='owed';{const wb=q('#fl-lowb');if(wb)wb.textContent=l.who.slice(0,24)+' owes me';}
+        bx.innerHTML='<b>This is more than the loan needs</b><div class="ll"><span>Pays off '+esc(l.who)+'’s loan</span><span>'+CUR+' '+esc(money(rem))+'</span></div><div class="ll"><span>'+(ow?'Left over, '+esc(l.who)+' owes you':'Left over, saved as normal spending')+'</span><span>'+CUR+' '+esc(money(r2(a-rem)))+'</span></div><div class="muted">Total spent stays '+CUR+' '+esc(money(a))+'. '+(ow?'It will show under Owed.':'The loan is cleared.')+'</div>';bx.hidden=false;nm.hidden=false;
+        const hn=q('#fl-lohint');if(hn)hn.textContent=ow?'Saved with the money owed to you.':'Changes the name of the second entry only.';}
       else if(a>=rem-0.004){bx.innerHTML='<b>This clears the loan</b><div class="ll"><span>Pays off '+esc(l.who)+'’s loan</span><span>'+CUR+' '+esc(money(rem))+'</span></div><div class="muted">Nothing left over.</div>';bx.hidden=false;nm.hidden=true;}
       else{bx.hidden=true;nm.hidden=true;}};
     q('#f-amt').addEventListener('input',()=>{lnNote();lsx();});lnNote();
+    {const lk=q('#fl-lok');if(lk)lk.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;loKind=b.dataset.v;lk.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));lsx();};}
     tog(q('#fl-int'),v=>{lnInt=v==='yes';q('#fl-ib').hidden=!lnInt;});
     tog(q('#fl-md'),v=>{lnMode=v;});
     q('#fl-nodue').onclick=()=>pkSet(q('#fl-due'),'');
@@ -4674,8 +4686,9 @@ async function openForm(o){
       if(ex)entries=entries.filter(x=>x.id!==ex.id);
       if(lnKind==='lent')loans.push(normLoan({id:nid,side:'lent',who:lw,amount,why:note,where:'',medium:md,ts,due:q('#fl-ldue').value||'',rate:0,mode:'once',pays:[],...(fee>0?{fee}:{}),...(pf?{pf:true}:{})}));
       else{const pn=pl.value.trim().slice(0,80);lo.pays=lo.pays.concat([{id:nid,amount:r2(payAmt),ts,note,mo:true,...(pf?{pf:true}:{}),...(pn?{pl:pn}:{}),...(d.code?{code:String(d.code).slice(0,40)}:{}),...(fee>0?{fee:r2(fee)}:{}),md}]);}
-      if(leftAmt>0.004){const ln=(q('#fl-lo').value.trim()||pl.value.trim()||'Left over').slice(0,80);entries.push({id:uid(),amount:leftAmt,fee:0,place:ln,person,freq,medium:md,imp,bear:'mine',people:0,myShare:0,who:'',feeMine:false,ts,reason:note,code:'',source:'manual',img:false});if(!persist())return;}
-      persistLoans();view=new Date(ts);view=new Date(view.getFullYear(),view.getMonth(),1);closeSheet();render();toast(leftAmt>0.004?'Saved. The loan is cleared.':'Saved');if(o.onSaved)o.onSaved();return;
+      if(leftAmt>0.004&&loKind==='owed'){loans.push(normLoan({id:uid(),side:'lent',who:lo.who,amount:leftAmt,why:(q('#fl-lo').value.trim()||note||'Left over').slice(0,120),where:'',medium:md,ts,due:'',rate:0,mode:'once',pays:[]}));}
+      else if(leftAmt>0.004){const ln=(q('#fl-lo').value.trim()||pl.value.trim()||'Left over').slice(0,80);entries.push({id:uid(),amount:leftAmt,fee:0,place:ln,person,freq,medium:md,imp,bear:'mine',people:0,myShare:0,who:'',feeMine:false,ts,reason:note,code:'',source:'manual',img:false});if(!persist())return;}
+      persistLoans();view=new Date(ts);view=new Date(view.getFullYear(),view.getMonth(),1);closeSheet();render();toast(leftAmt>0.004?(loKind==='owed'?'Saved. '+lo.who+' now owes you '+CUR+' '+money(leftAmt)+'.':'Saved. The loan is cleared.'):'Saved');if(o.onSaved)o.onSaved();return;
     }
     const sEl=q('#f-sent');let sentV=0;
     if(bear==='covered'&&sEl&&sEl.value.trim()!==''){sentV=evalExpr(sEl.value);if(!(sentV>0)){err('Check the amount sent, or leave it empty.');return;}}
@@ -5144,7 +5157,7 @@ function openGuide(key,i){
   const ab=s.querySelector('#gd-a');if(ab)ab.onclick=a.go;
 }
 
-const TW_BUILD=68;
+const TW_BUILD=70;
 function techInfo(){
   const ua=navigator.userAgent,br=(ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/)||[]),bn={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[br[1]]||'a browser';
   const os=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iPhone or iPad':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'another system';
