@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-E9Et5QfDutw3VDsASFWnmhl9bAOJyvFK3QYs+DWv07c=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-2Y2X4JK9eEjB/GgIqUeQ9gIHGfzD/CYrL+DwBJXqlHI=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -2063,7 +2063,7 @@ function renderSide(){
 }
 function planActive(){const j=planNow;if(!j||!j.active)return false;if(j.forever)return true;return !j.until||new Date(j.until)>Date.now();}
 function planShort(){const j=planNow;if(!planActive())return (j&&j.until)?'Ended':'';if(j.forever)return 'For ever';return 'Until '+new Date(j.until).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
-function logoBlock(){return '<div class="drh"><span class="lgw">'+logoC()+(planActive()?'<b class="lgb">LONG</b>':'')+'</span></div>';}
+function logoBlock(){return '<div class="drh"><span class="lgw">'+LOGO+(planActive()?'<b class="lgb">LONG</b>':'')+'</span></div>';}
 let moOpen=false;
 function subHtml(){
   return [['x','yours','Yours'],['p','breakdown','Breakdown'],['x','guide','Guide']].map(a=>'<button type="button" class="drb dsb'+(a[1]==='breakdown'&&page==='breakdown'?' on':'')+'" data-'+a[0]+'="'+a[1]+'"><span>'+a[2]+'</span></button>').join('');
@@ -2102,6 +2102,10 @@ function logoC(){const hm=LOGO.match(SPL_HEADRE);if(!hm)return LOGO;const id='hc
   const bl=(cx,cy,r,sd)=>{let d='';for(let i=0;i<64;i++){const a=i/64*6.2832,k=1+.16*Math.sin(3*a+sd)+.09*Math.sin(5*a+sd*2)+.05*Math.sin(9*a+sd*3);d+=(i?'L':'M')+(cx+Math.cos(a)*r*k).toFixed(2)+' '+(cy+Math.sin(a)*r*k).toFixed(2);}return d+'Z';};
   const PS=[[-3.8,-17.3,8.9,1],[1.3,-10.4,8.15,2.3],[-1,-2.8,7.4,4.1]];
   return LOGO.replace(SPL_HEADRE,()=>'<g transform="translate(104.09,40.95) scale(1.27)"><defs><mask id="'+id+'" maskUnits="userSpaceOnUse" x="-10.5" y="-19.2" width="21" height="19.6"><g style="color:#fff;--bgc:#000">'+hm[1]+'</g></mask></defs><g mask="url(#'+id+')">'+PS.map((q,i)=>'<path d="'+bl(q[0],q[1],q[2],q[3])+'" style="fill:var(--hc'+i+');opacity:var(--ho'+i+')"/>').join('')+'</g></g>');}
+function headPaint(){const g=document.querySelector('#ghBtn svg g');if(!g||g.dataset.pt)return;g.dataset.pt='1';const inner=g.innerHTML;
+  const bl=(cx,cy,r,sd)=>{let d='';for(let i=0;i<64;i++){const a=i/64*6.2832,k=1+.16*Math.sin(3*a+sd)+.09*Math.sin(5*a+sd*2)+.05*Math.sin(9*a+sd*3);d+=(i?'L':'M')+(cx+Math.cos(a)*r*k).toFixed(2)+' '+(cy+Math.sin(a)*r*k).toFixed(2);}return d+'Z';};
+  const PS=[[-3.8,-17.3,8.9,1],[1.3,-10.4,8.15,2.3],[-1,-2.8,7.4,4.1]];
+  g.innerHTML='<defs><mask id="hdm" maskUnits="userSpaceOnUse" x="-10.5" y="-19.2" width="21" height="19.6"><g style="color:#fff;--bgc:#000">'+inner+'</g></mask></defs><g mask="url(#hdm)">'+PS.map((q,i)=>'<path d="'+bl(q[0],q[1],q[2],q[3])+'" style="fill:var(--hc'+i+');opacity:var(--ho'+i+')"/>').join('')+'</g>';}
 const OPK='wiw.opening.v1',SEENK='wiw.opened.v1';
 function openingGet(){let v='full';try{v=localStorage.getItem(OPK)||'full';}catch(e){}return v==='name'?v:'full';}
 function openingSet(v){try{localStorage.setItem(OPK,v);}catch(e){}}
@@ -2185,7 +2189,7 @@ function showWelcome(withSplash){
   const done=()=>{try{localStorage.setItem(WKEY,'1');}catch(e){}ov.remove();};
   const slides=steps.map(st=>'<section class="wslide"><h2><span class="wn">'+spotSvg(+st[0])+'<b>'+st[0]+'</b></span>'+esc(st[1])+'</h2><p>'+esc(st[2])+'</p></section>').join('')
     +'<section class="wslide"><h2><span class="wn">'+spotSvg(3)+'<b>3</b></span>How it works</h2><ol class="wsteps">'+how.map((t,i)=>'<li><i>'+spotSvg(i+4)+'<b>'+(i+1)+'</b></i><span>'+t+'</span></li>').join('')+'</ol></section>';
-  ov.innerHTML='<div class="wtop">'+logoC()+'<button type="button" class="link" id="ws">Skip</button></div>'
+  ov.innerHTML='<div class="wtop">'+LOGO+'<button type="button" class="link" id="ws">Skip</button></div>'
     +'<div class="wtrack" id="wt">'+slides+'</div>'
     +'<div class="wbot"><div class="wdots" id="wd">'+[0,1,2].map(i=>'<button type="button" data-i="'+i+'" aria-label="Page '+(i+1)+'"><i></i></button>').join('')+'</div>'
     +'<div class="whint" id="wh">Swipe to continue ›</div><button type="button" class="btn pri wgo" id="wgo" hidden>Anza</button><div class="anz" id="wanz" hidden><b>Anza</b> means <b>Begin</b> in Kiswahili</div></div>';
@@ -2216,7 +2220,7 @@ function regResult(st){
 function regionFlow(ov,done){
   const st=regState();let step=0;
   const draw=()=>{
-    ov.innerHTML='<div class="wtop">'+logoC()+'<button type="button" class="link" id="reg-skip">Skip</button></div>'
+    ov.innerHTML='<div class="wtop">'+LOGO+'<button type="button" class="link" id="reg-skip">Skip</button></div>'
      +'<div class="wtrack"><section class="wslide regs">'
      +(step===0?'<h2>Where are you?</h2><p>Twimali uses your region for your currency and for the ways money leaves your phone. You can change it in Settings.</p><div class="chips regc" id="reg-r">'+regRHtml(st)+'</div><div id="reg-c">'+regCHtml(st)+'</div>'
        :'<h2>How does money leave your phone?</h2><p>Tick the ones you use. They are the choices you will see when you add money out.</p><div class="chips regc" id="reg-m">'+regMHtml(st)+'</div><p class="regn">Spending in another currency? Use Convert money in the calculator.</p>')
@@ -3552,6 +3556,7 @@ function drawSearch(o,qv){
   if(!h)h='<div class="empty"><b>Nothing found</b>Try fewer words, or part of a name.</div>';
   box.innerHTML=h;
 }
+try{headPaint();}catch(e){}
 $('#ghBtn').onclick=()=>{if(!isGuest())openSearch();};
 
 let calMode='days',calM=null,calY=0;
@@ -3947,7 +3952,7 @@ function mHtml(m){
     else if(b.k==='tbl')h+='<h4>'+esc(b.title)+'</h4><table><tr>'+b.head.map((x,i)=>'<th'+(b.al[i]==='r'?' class="r"':'')+'>'+esc(x)+'</th>').join('')+'</tr>'+b.rows.map(r=>'<tr>'+r.map((x,i)=>'<td'+(b.al[i]==='r'?' class="r"':'')+'>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table>';
     else if(b.k==='key')h+=b.lines.map(x=>'<div class="ky">'+esc(x)+'</div>').join('');
   }
-  return h+'<div class="ft"><span class="ftl">'+logoC()+'</span></div>';
+  return h+'<div class="ft"><span class="ftl">'+LOGO+'</span></div>';
 }
 function mCv(m,pageH,L){
   const W=900,PX=48,SC=1.5,mc=document.createElement('canvas').getContext('2d');
@@ -4073,17 +4078,25 @@ function renderLoans(){
   const all=loans.filter(l=>l.side===side).map(l=>({l,c:lnCalc(l)}));
   const act=all.filter(x=>!x.c.done).sort((a,b)=>(a.l.due||'9')<(b.l.due||'9')?-1:((a.l.due||'9')>(b.l.due||'9')?1:b.l.ts-a.l.ts)),done=all.filter(x=>x.c.done).sort((a,b)=>b.l.ts-a.l.ts);
   const tot=act.reduce((a,x)=>a+x.c.remaining,0);
+  /* money from regular shared plans: people behind on a plan you run (Owed to me), or you behind on a plan you joined (I owe) */
+  const shr=[];for(const sp of spaces){if(sp.type!=='regular')continue;let c;try{c=spCalc(sp);}catch(e){continue;}if(!c||!c.rows)continue;const jr=spIsJoiner(sp);
+    if(side==='lent'&&!jr)c.rows.forEach(x=>{if(x.arrears>0.004)shr.push({sp,x,amt:x.arrears,who:x.name});});
+    if(side==='borrowed'&&jr){const my=c.rows.find(x=>x.id==='me');if(my&&my.arrears>0.004)shr.push({sp,x:my,amt:my.arrears,who:nmOf(sp,'o')});}}
+  const shTot=r2(shr.reduce((a,x)=>a+x.amt,0));
   const card=x=>{const l=x.l,c=x.c,pct=c.total>0?Math.max(0,Math.min(100,c.paid/c.total*100)):0;
     return '<button type="button" class="spc'+(c.done?' dn':'')+'" data-open="'+esc(l.id)+'"><div class="t" style="display:flex;justify-content:space-between;gap:10px"><span>'+esc(l.who)+'</span><span'+(c.done?'':' class="ow"')+'>'+(c.done?'paid off':esc(money(c.remaining))+' left')+'</span></div><div class="s">'+esc((l.why||'No reason given')+' · '+(side==='lent'?'lent ':'borrowed ')+money(l.amount)+(c.interest>0?' + interest '+money(c.interest):'')+' · paid '+money(c.paid)+(l.due&&!c.done?' · due '+lnDueLab(l.due):''))+'</div>'+(c.late?'<div class="n neg">Overdue</div>':'')+'<div class="shbar"><i style="width:'+pct+'%"></i></div></button>';};
   let h='<div class="lseg"><button type="button" data-lt="owe" class="'+(lnTab==='owe'?'on':'')+'">I owe</button><button type="button" data-lt="me" class="'+(lnTab==='me'?'on':'')+'">Owed to me</button></div>';
-  h+='<div class="shhero"><div class="shl">'+(side==='borrowed'?'I owe in total':'Owed to me in total')+'</div><div class="shbig'+(tot>0.004?' neg':'')+'">'+esc(fmt(tot))+'</div><div class="shs">'+(act.length?act.length+(act.length===1?' loan is':' loans are')+' still open':'Nothing outstanding')+'</div></div>';
-  if(!all.length)h+='<div class="empty"><b>'+(side==='borrowed'?'Nobody to repay':'Nobody owes you')+'</b>'+(side==='borrowed'?'Record money you borrowed: who, why and where it went. The app works out what is left after every payment.':'Record money you lent. It counts in Money Out, and the app works out what is left to come back.')+'</div>';
+  h+='<div class="shhero"><div class="shl">'+(side==='borrowed'?'I owe in total':'Owed to me in total')+'</div><div class="shbig'+((tot+shTot)>0.004?' neg':'')+'">'+esc(fmt(r2(tot+shTot)))+'</div><div class="shs">'+(shTot>0.004?'Loans '+esc(fmt(tot))+' · Shared plans '+esc(fmt(shTot)):(act.length?act.length+(act.length===1?' loan is':' loans are')+' still open':'Nothing outstanding'))+'</div></div>';
+  if(!all.length&&!shr.length)h+='<div class="empty"><b>'+(side==='borrowed'?'Nobody to repay':'Nobody owes you')+'</b>'+(side==='borrowed'?'Record money you borrowed: who, why and where it went. The app works out what is left after every payment.':'Record money you lent. It counts in Money Out, and the app works out what is left to come back.')+'</div>';
   h+=act.map(card).join('')+(done.length?'<div class="shnote" style="margin:6px 2px 8px">Paid off</div>'+done.map(card).join(''):'');
+  if(shr.length)h+='<div class="shnote" style="margin:14px 2px 8px"><b>From shared expenses</b><br><span class="muted">'+(side==='lent'?'Worked out from the plan. Tap one to open it and record a payment.':'Worked out from the plan. Tap one to open it and add your payment.')+'</span></div>'
+    +shr.map(z=>'<button type="button" class="spc" data-osp="'+esc(z.sp.id)+'"><div class="t" style="display:flex;justify-content:space-between;gap:10px"><span>'+esc(z.who)+'</span><span class="ow">'+esc(money(z.amt))+' left</span></div><div class="s">'+esc(z.sp.name)+' · '+z.x.behind+(z.x.behind===1?' month':' months')+' behind · '+esc(money(z.x.mo))+' a month, due '+esc(ddLab(z.x.dd))+'</div></button>').join('');
   h+='<button type="button" class="btn pri" data-ln="new">New loan</button>';
   el.innerHTML=h;
   el.onclick=e=>{
-    const t=e.target.closest('[data-lt],[data-open],[data-ln]');if(!t)return;
+    const t=e.target.closest('[data-lt],[data-open],[data-ln],[data-osp]');if(!t)return;
     if(t.dataset.lt){lnTab=t.dataset.lt;renderLoans();return;}
+    if(t.dataset.osp){showPage('shared');curSp=t.dataset.osp;curStep=null;renderShared();window.scrollTo(0,0);return;}
     if(t.dataset.open)return openLoan(t.dataset.open);
     openLoanForm(null,lnTab==='owe'?'borrowed':'lent');
   };
@@ -5157,7 +5170,7 @@ function openGuide(key,i){
   const ab=s.querySelector('#gd-a');if(ab)ab.onclick=a.go;
 }
 
-const TW_BUILD=70;
+const TW_BUILD=71;
 function techInfo(){
   const ua=navigator.userAgent,br=(ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/)||[]),bn={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[br[1]]||'a browser';
   const os=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iPhone or iPad':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'another system';
