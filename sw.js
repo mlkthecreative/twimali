@@ -1,4 +1,4 @@
-const CACHE = 'wiw-shell-v88';
+const CACHE = 'wiw-shell-v90';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

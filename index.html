@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-6AbXxHHEGzf09uVnQkSkjnCtogWteMU3s13V5VhcFAA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-6pCT8uAEWcCtpN2a+oG1ix4wStqhzt07DKWBpSnaIpY=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -129,8 +129,8 @@ h1{font-size:calc(14px*var(--fs,1));font-weight:600;letter-spacing:.18em;text-al
 .row .a small{display:block;font-weight:400;color:var(--muted);font-size:calc(12px*var(--fs,1));text-align:right}
 .day{margin:18px 2px 2px}
 .sect{font-size:calc(12px*var(--fs,1));font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:22px 0 8px}
-.dr{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.45)}
-.drp{width:78%;max-width:300px;height:100%;background:var(--bg);padding:22px 12px}
+.dr{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.45);overscroll-behavior:contain}
+.drp{width:78%;max-width:300px;height:100%;background:var(--bg);padding:22px 12px calc(48px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}
 .drh{font-size:calc(13px*var(--fs,1));font-weight:600;letter-spacing:.18em;margin:0 8px 18px}
 .drb{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:0;background:none;padding:14px 12px;border-radius:10px;font-size:calc(16px*var(--fs,1))}
 .drb.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
@@ -988,6 +988,7 @@ mark.hl-g{background:var(--hl-g)}mark.hl-p{background:var(--hl-p)}mark.hl-b{back
 .gq img.on{border-color:var(--accent);opacity:1}.gq span{color:var(--muted);font-size:calc(13px*var(--fs,1));margin-left:auto}
 .gok{color:var(--muted);font-size:calc(13px*var(--fs,1));line-height:1.4;margin-top:10px}
 .rk h3{margin:18px 0 6px;font-size:calc(16px*var(--fs,1))}.rk ol{margin:0;padding-left:20px}.rk li{margin:4px 0;line-height:1.45}.rk p{margin:0;color:var(--muted);line-height:1.45}
+.drln,.drsep,#side>*{flex-shrink:0}.rkamb{padding:14px 16px;border-radius:14px;background:#3a2a0a;border:2px solid #e0a020;color:#fff3d6;line-height:1.5;margin:0 0 14px}.rkamb b{color:#ffd470;display:block;margin-bottom:4px;letter-spacing:.02em}:root[data-theme=light] .rkamb,.light .rkamb{background:#fff1cf;color:#4a3300;border-color:#d08a00}:root[data-theme=light] .rkamb b,.light .rkamb b{color:#8a5a00}.rkfirst{margin:0 0 16px;padding:18px;border-radius:16px;border:3px solid var(--accent,#2bb38c);background:var(--tint,#F3ECE2)}.rkfirst .k{font-size:.74em;font-weight:800;letter-spacing:.12em;color:var(--accent,#2bb38c);margin-bottom:6px}.rkfirst .h{font-weight:800;font-size:1.3em;line-height:1.25;margin-bottom:10px}.rkfirst p{margin:0 0 10px;line-height:1.55}.recn{margin:0 0 14px;padding:14px 16px;border-radius:14px;border:2px solid var(--accent,#2bb38c);background:var(--tint,#F3ECE2);line-height:1.5}.recn b{display:block;margin-bottom:4px}.recn .btn{margin:10px 0 0}
 .rkw{padding:12px 14px;border-radius:14px;background:var(--tint,#F3ECE2);border:1px solid var(--tint-line,#E2D6C6);line-height:1.45}
 
 .gbw{position:relative;display:inline-block;padding:2px 14px;min-width:200px;vertical-align:middle}
@@ -2128,7 +2129,9 @@ function openDrawer(){
   const d=document.createElement('div');d.className='dr';
   d.innerHTML='<div class="drp">'+logoBlock()+navHtml()+'</div>';
   d.onclick=e=>{const t=e.target.closest('[data-tog]');if(t){navTog(t);return;}const b=e.target.closest('[data-p],[data-x]');if(b||e.target===d)d.remove();if(b)navGo(b);};
-  document.body.appendChild(d);
+  d.addEventListener('touchmove',e=>{if(e.target===d)e.preventDefault();},{passive:false});
+  const rm=d.remove.bind(d);d.remove=()=>{document.body.classList.remove('lock');rm();};
+  document.body.classList.add('lock');document.body.appendChild(d);
 }
 const SPL_HEADRE=/<g transform="translate\(104\.09,40\.95\) scale\(1\.27\)">([\s\S]*?)<\/g>/;
 let HCN=0;
@@ -2728,13 +2731,13 @@ function openFromBefore(sp){
 }
 function openRisks(){
   const s=openSheet('<h2>Your data and risks</h2><div class="rk">'
+   +'<div class="rkamb"><b>BACKING UP IS YOUR RESPONSIBILITY.</b>If it is not backed up, it cannot be brought back. Twimali warns you and gives you the tools, but cannot recover records that were not backed up. Twimali is a tool, and the records you key in are yours to look after. By using Twimali you accept this.</div>'
    +'<div class="rkw">Twimali keeps your records on this device, in this browser. There is no copy anywhere else unless you make a backup. If they are lost, Twimali cannot bring them back.</div>'
    +'<h3>What can wipe your records</h3><ol><li>Clearing browser data, history, cookies or cache for this site</li><li>Uninstalling the app or the browser, or resetting the phone</li><li>Phone cleaner or storage-saver apps</li><li>Losing, breaking or changing your phone</li><li>Private or incognito tabs, which forget everything when closed</li><li>Opening Twimali in a different browser, which starts empty</li></ol>'
-   +'<h3>How to back up</h3><ol><li>Open the menu, then Settings</li><li>Tap Back up now</li><li>Keep the file somewhere safe: Google Drive, email it to yourself, or a computer</li><li>Do this every week, and before changing or resetting your phone</li></ol>'
-   +'<h3>How to restore</h3><ol><li>Open Twimali on the new or cleared device</li><li>Open Settings, then Restore from a backup</li><li>Choose your backup file</li></ol>'
+   +'<h3>How to back up</h3><ol><li>Tap the three dots, top right</li><li>Tap Back up entries and photos (or Back up entries only, for a small file)</li><li>Keep the file somewhere safe: Google Drive, email it to yourself, or a computer</li><li>Do this every week, and before changing or resetting your phone</li></ol><p class="muted">You can also open the menu, then Settings, then Back up now.</p>'
+   +'<h3>How to restore</h3><ol><li>Open Twimali on the new or cleared device</li><li>Tap the three dots, top right, then Restore from a backup</li><li>Choose your backup file</li></ol><p class="muted">You can also open the menu, then Settings, then Restore from a backup.</p>'
    +'<h3>Receipt photos</h3><p>Photos are kept inside Twimali on this device. Backups can include them, so keep your backup files private.</p>'
-   +'<h3>Shared spaces online</h3><p>Spaces you put online are also kept on the Twimali server so the people in them can see them. Your own Money Out, Owed and notes are not.</p>'
-   +'<h3>Who is responsible</h3><p>Backing up is your responsibility. Twimali warns you and gives you the tools, but cannot recover records that were not backed up. By using Twimali you accept this.</p>'
+   +'<h3>Shared spaces online</h3><p>Spaces you put online are also kept on the Twimali server so the people in them can see them. Your own ‘Money Out’, ‘Owed’ and notes are not.</p>'
    +'</div><button class="btn pri" id="rk-b">Back up now</button><button class="btn" id="rk-x">Close</button>');
   s.querySelector('#rk-x').onclick=closeSheet;
   s.querySelector('#rk-b').onclick=()=>{closeSheet();showPage('settings');};
@@ -2761,6 +2764,8 @@ function spSummary(sp,c){
 }
 function renderSpaceList(el){
   let h='';
+  let rnSeen=0;try{rnSeen=localStorage.getItem('wiw.recnote.v1')?1:0;}catch(e){}
+  if(!rnSeen)h+='<div class="recn" id="recn"><b>Twimali keeps the record. It does not move money.</b>When someone pays you, they pay you themselves, in whatever way you both use. Then you add the payment here.<button type="button" class="btn" id="recn-x">Got it</button></div>';
   if(!spaces.length)h+=isGuest()?'<div class="empty"><b>Nothing here yet</b>Open the private link that was sent to you.</div>':'<div class="empty"><b>Start your first space</b>Use a space when money is given to someone to spend, shared out, raised, split, or paid in every month.</div>';
   for(const sp of spaces){
     const c=spCalc(sp),sm=spSummary(sp,c);
@@ -2773,6 +2778,7 @@ function renderSpaceList(el){
      +'<div class="nt">'+(spaces.length>1?'Your trips stay':'Your trip stays')+' right here either way.</div></div>';}
   if(!isGuest())h+='<button type="button" class="btn pri" data-sh="new">New space</button><div class="shnote">Spaces live on this phone. Open a space and tap Invite to share it online. Each person gets their own private link.</div>';
   el.innerHTML=h;
+  const rx=el.querySelector('#recn-x');if(rx)rx.onclick=()=>{try{localStorage.setItem('wiw.recnote.v1','1');}catch(e){}const n=el.querySelector('#recn');if(n)n.remove();};
   el.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>b.dataset.gi==='inst'?installApp():leaveGuest());
 }
 function rowOf(sp,i,withDate){
@@ -5070,21 +5076,25 @@ function payAddEntry(ref,amount){
   payS.done=ref;payS.ref='';paySave();render();
 }
 function openAbout(){
+  const first='<div class="rkfirst"><div class="k">PLEASE READ THIS FIRST</div><div class="h">Twimali does not move money. It keeps the record.</div><p>Twimali is not a bank, a wallet or a payment app. It never sends or receives your money.</p><p>When someone pays you, they pay you themselves, in whatever way the two of you use: M-PESA, a bank, cash or another money app. Then you write it down here.</p><p>The only payment inside Twimali is for a Twimali Long plan. Paystack handles that.</p></div>';
   const ab=(t,ps)=>'<div class="card" style="margin:0 0 14px;padding:18px 18px 16px"><div style="font-weight:800;font-size:1.12em;margin-bottom:10px">'+t+'</div>'+ps.map(x=>'<p style="margin:0 0 12px;line-height:1.55">'+x+'</p>').join('')+'</div>';
   const kv=(a,b,c)=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--edge)"><span>'+a+'<br><small class="muted">'+c+'</small></span><b style="white-space:nowrap">'+b+'</b></div>';
   const s=openSheet('<h2>About Twimali</h2><div class="muted" style="margin-bottom:16px">What it is, why it exists, and what each part is for. Nothing hidden.</div>'
+   +first
    +ab('Why Twimali exists',['Twimali comes from <b>twiga</b> (giraffe) and <b>mali</b> (wealth): long wealth, the kind that lasts.','Twimali was built to grow financial responsibility, especially in young people. You do not have to be young to use it. Anyone can learn exactly where their money goes and how, because money tends to leave faster, and in larger amounts, than it came in. It helps to have an answer when you ask, “Where did it all go?”','When you can see where your money goes, you begin to budget. When you budget, you begin to find small ways to make a little more.'])
    +ab('Money Out',['Where your own money goes: receipts, M-Pesa and bank messages, with the item, the time and the reason.'])
-   +ab('Shared expense',['Plans, trips and bills you share with other people, with who has paid and who is behind.'])
+   +ab('Shared expense',['Plans, trips and bills you share with other people, with who has paid and who is behind.','Twimali keeps the record only. People pay each other themselves, in whatever way they use, and then it is written down here.'])
    +ab('Owed',['Money you owe and money owed to you: loans, and shared plans where someone is behind.'])
-   +ab('Asantes (Thank Yous)',['Managing a shared plan takes time and energy. Every payment has to be recorded, tracked and followed up. An <b>asante</b> is a small amount, on top of a fair share, that says thank you for that service.','It is not about greed. It teaches us to appreciate others for what they do, and to let ourselves be appreciated. Small amounts that are tracked add up: 100 shillings is a matatu ride to and from town for some.','Twimali keeps asantes apart from the plan’s bill, under <b>Money in</b>. The person who pays can see how much of what they pay is an asante, if the manager chooses to show it.'])
+   +ab('Asantes (Thank Yous)',['Managing a shared plan takes time and energy. Every payment has to be recorded, tracked and followed up. An <b>asante</b> is a small amount, on top of a fair share, that says thank you for that service.','It is not about greed. It teaches us to appreciate others for what they do, and to let ourselves be appreciated. Small amounts that are tracked add up: 100 shillings is a matatu ride to and from town for some.','Twimali keeps asantes apart from the plan’s bill, under <b>‘Money in’</b>. The person who pays can see how much of what they pay is an asante, if the manager chooses to show it.'])
+   +ab('Why Twimali is a web app',['Twimali is a web app, so there is nothing heavy to download. You open it in your browser, and you can add it to your home screen so it opens like any other app.','<b>It is for everyone.</b> Countless people have phones that are full or nearly full. A lack of storage should never stop someone from learning to manage their money better. A web app lets anyone use Twimali, with no limits. It works on Android, iPhone and iPad, so nobody is locked out.','<b>It keeps you responsible.</b> You are the one who has to learn the tool and use it well. That builds discipline and responsibility.'])
+   +ab('The three dots, top right',['The three dots are on every page. They hold:','<b>Calculator</b>, for quick sums.<br><b>PIN lock</b>, to keep Twimali private.<br><b>Export as spreadsheet (CSV)</b>, to open your entries in Excel or Sheets.<br><b>Back up entries and photos</b>, the full backup.<br><b>Back up entries only (small file)</b>, without photos.<br><b>Restore from a backup</b>, to bring your records back.'])
    +ab('Brainstorm',['A place to think things through before they become plans.'])
-   +ab('Twimali Long',['<b>Free, for everyone:</b> Money Out, Breakdown, Owed and Brainstorm. Receipts and statements. Shared spaces that stay on your phone. Joining a space someone invited you to. The personal tools will stay free.','<b>With a plan:</b> putting a space online, with a private link for each person. Only the person who puts a space online pays. People invited never pay to join or use it.','<b>Why online spaces cost something:</b> for the same reason Twimali exists, to grow the habit of accounting for your money. If you can be accountable to yourself, you can be accountable to others. It comes down to integrity. The charge also helps pay for keeping the online part running.'])
+   +ab('Twimali Long',['<b>Free, for everyone:</b> ‘Money Out’, ‘Breakdown’, ‘Owed’ and ‘Brainstorm’. Receipts and statements. Shared spaces that stay on your phone. Joining a space someone invited you to. The personal tools will stay free.','<b>With a plan:</b> putting a space online, with a private link for each person. Only the person who puts a space online pays. People invited never pay to join or use it.','<b>Why online spaces cost something:</b> for the same reason Twimali exists, to grow the habit of accounting for your money. If you can be accountable to yourself, you can be accountable to others. It comes down to integrity. The charge also helps pay for keeping the online part running.'])
    +'<div class="card" style="margin:0 0 14px;padding:18px 18px 10px"><div style="font-weight:800;font-size:1.12em;margin-bottom:6px">The plans</div>'
    +kv('Try-out','KES 10','One month. See how it works')+kv('Three months','KES 30','Once. Long enough to know if it is worth it')+kv('Two more months','KES 20','After a try-out: that month counts')+kv('Monthly','KES 1,260','Use it only when you need it')+kv('Yearly','KES 12,000','Saves KES 3,120 against twelve months')+kv('For ever','KES 30,000','One payment. No renewals')
-   +'<p style="margin:12px 0 8px;line-height:1.55" class="muted">Paying is by M-PESA through Paystack. Twimali never sees your PIN. Keep your receipt: its reference and email let you restore your plan on another phone.</p></div>'
+   +'<p style="margin:12px 0 8px;line-height:1.55" class="muted">You pay through Paystack, by M-PESA or by card (Visa, Mastercard, Apple Pay, Google Pay or bank). Twimali never sees your PIN or your card details. Keep your receipt: its reference and email let you restore your plan on another phone.</p></div>'
    +ab('If a plan ends',['Your spaces stay readable. New spaces online are locked until you renew.'])
-   +ab('Sharing the cost of the plan',['Twimali Long can itself be split between people, to learn how sharing a burden works. A year is KES 12,000. Between five people that is KES 2,400 each if split equally, or shares set by what each person can afford without hurting themselves.','It is optional, and Twimali only keeps the record. The manager still pays Paystack. Everyone else pays the manager by M-PESA, outside Twimali. Everyone who chips in still needs their own plan to put their own spaces online.'])
+   +ab('Sharing the cost of the plan',['Twimali Long can itself be split between people, to learn how sharing a burden works. A year is KES 12,000. Between five people that is KES 2,400 each if split equally, or shares set by what each person can afford without hurting themselves.','It is optional, and Twimali only keeps the record. The manager still pays Paystack. Everyone else pays the manager by M-PESA or another way you agree, outside Twimali. Everyone who chips in still needs their own plan to put their own spaces online.'])
    +'<button type="button" class="btn" id="ab-x">Close</button>');
   s.querySelector('#ab-x').onclick=closeSheet;
 }
@@ -5096,7 +5106,7 @@ function openLongInfo(){
    +'<div class="note"><b>Who pays?</b> Only the person who puts a space online. People invited never pay to join or to use it.</div>'
    +'<div class="sect">Good to know</div><div class="card">'
    +'<div class="lgk"><span>Where your plan lives</span><b>This browser</b></div><div class="lgk"><span>If a plan ends</span><b>Spaces stay readable</b></div><div class="lgk"><span>New spaces online</span><b>Locked until you renew</b></div></div>'
-   +'<div class="muted">Paying is by M-PESA through Paystack. Twimali never sees your PIN. Keep your receipt: its reference and email let you restore your plan on another phone.</div>'
+   +'<div class="muted">You pay through Paystack, by M-PESA or by card (Visa, Mastercard, Apple Pay, Google Pay or bank). Twimali never sees your PIN or your card details. Keep your receipt: its reference and email let you restore your plan on another phone.</div>'
    +'<div class="sect">Next</div><div class="card llst"><button type="button" id="li-sh"><span>Share the cost of the plan, optional</span><span class="pxc" aria-hidden="true">›</span></button><button type="button" id="li-p"><span>See the plans</span><span class="pxc" aria-hidden="true">›</span></button></div><button type="button" class="btn" id="li-x">Close</button>');
   s.querySelector('#li-x').onclick=closeSheet;s.querySelector('#li-p').onclick=openPayments;s.querySelector('#li-sh').onclick=withUp(openLongInfo,openPlanShare);
 }
@@ -5113,7 +5123,7 @@ function openPlanShare(){
    +P('Why the plan can be shared','Twimali Long can itself be split between people, to learn how sharing a burden works. A year is '+K('year12000')+'. Between five people that is KES 2,400 each if split equally, or shares set by what each person can afford without hurting themselves. It is optional, and Twimali only keeps the record. Everyone who chips in still needs their own plan to put their own spaces online.');
   const fit=(t,u,sn)=>'<div class="pxf"><b>'+t+'</b><div class="u">'+u+'</div><div class="sn">'+sn+'</div></div>';
   const how=P('If you pay alone','You are the manager. Pay Paystack yourself and your plan covers every space you put online. There is nothing else to set up, and the people you invite still join for free.')
-   +P('If you share the cost','The manager still pays Paystack. Everyone else pays the manager by M-PESA, outside Twimali, and Twimali keeps the record. Each person adds what they paid, and you, as manager, confirm it. Each person sees only their own part.')
+   +P('If you share the cost','The manager still pays Paystack. Everyone else pays the manager by M-PESA or another way you agree, outside Twimali, and Twimali keeps the record. Each person adds what they paid, and you, as manager, confirm it. Each person sees only their own part.')
    +'<h4>Which kind of space fits</h4><div class="card pxfit">'
    +fit('Fundraising','People give what they can, in any amounts, towards '+K('year12000')+'.','You see who gave and what is still needed.')
    +fit('Splitting a cost','You pay the plan first and everyone shares it equally.','You see who owes whom.')
@@ -5129,7 +5139,7 @@ function openPlanShare(){
    +'<div class="sect">An example: one year, '+K('year12000')+', five people</div><div class="card pxl" data-dm="1"><div class="lgk"><span>Equal split</span><b>5 × 2,400</b></div><div class="lgk"><span>By what each can afford, in %</span><b style="white-space:nowrap">40 · 25 · 15 · 10 · 10</b></div><div class="lgk"><span>Monthly instead</span><b>5 × 252</b></div></div>'
    +'<div class="muted">Same total, different shares. Fair does not have to mean equal.</div>'
    +'<div class="sect">Questions to think through</div><div class="muted" style="line-height:1.7">• What can I give without missing rent or food?<br>• Is this a need, or a stretch?<br>• Would monthly be easier than a year at once?</div>'
-   +'<div class="card pxl pxn" data-dm="1">The manager pays Paystack. The others pay the manager themselves, by M-PESA, and the manager confirms in Twimali. Each person sees only their own share.</div>'
+   +'<div class="card pxl pxn" data-dm="1">The manager pays Paystack. The others pay the manager themselves, by M-PESA or another way you agree, and the manager confirms in Twimali. Each person sees only their own share.</div>'
    +'<div class="sect">Set up a space for it</div>'
    +'<button type="button" class="btn pri" data-pre="fund">Everyone gives what they can, toward '+K('year12000')+'</button>'
    +'<button type="button" class="btn" data-pre="cost">Split '+K('year12000')+' equally</button>'
@@ -5410,7 +5420,7 @@ function openGuide(key,i){
   const ab=s.querySelector('#gd-a');if(ab)ab.onclick=a.go;
 }
 
-const TW_BUILD=74;
+const TW_BUILD=76;
 function techInfo(){
   const ua=navigator.userAgent,br=(ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/)||[]),bn={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[br[1]]||'a browser';
   const os=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iPhone or iPad':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'another system';
@@ -5467,15 +5477,18 @@ function openReport(){
 }
 function openPrivacy(){
   const sec=(h,ps)=>'<h3>'+h+'</h3>'+ps.map(p=>'<p>'+p+'</p>').join('');
-  const s=openSheet('<h2>Privacy and terms</h2><div class="pv"><div class="muted">Last updated 15 December 2026. Written in plain English on purpose.</div>'
-   +sec('Who runs Twimali',['Twimali is a small tool made and run by MK, an independent creator in Kenya.'+(CONTACT?' You can reach me at '+esc(CONTACT)+'.':'')])
-   +sec('What stays on your phone',['Your Money Out entries, your reasons and notes, Owed and loans, receipt photos, backups and your PIN are kept only on this phone, in this browser. I cannot see them. If you clear your browser data they are gone, unless you made a backup.','Reading a receipt photo happens on your phone. The reading tool is downloaded from a public content network (jsDelivr) the first time you use it, so that network sees a normal web request from you. Your photo is not uploaded.'])
+  const s=openSheet('<h2>Privacy and terms</h2><div class="pv"><div class="muted">Last updated 22 December 2026.</div>'
+   +sec('Who runs Twimali',['Twimali is a small tool made and run by MK, an independent developer from Kenya.'+(CONTACT?' You can reach me at '+esc(CONTACT)+'.':'')])
+   +sec('What Twimali is',['Twimali is a tool to make financial literacy practical and easier. It keeps a record of your money. It does not move money.'])
+   +sec('Your records are your responsibility',['The records you key in are yours to look after. Twimali cannot be held responsible for the loss of data you keyed in. That is solely on the person using the app, so back up often.'])
+   +sec('What stays on your phone',['Your ‘Money Out’ entries, your reasons and notes, ‘Owed’ and loans, receipt photos, backups and your PIN are kept only on this phone, in this browser. I cannot see them. If you clear your browser data they are gone, unless you made a backup.','Reading a receipt photo happens on your phone. The reading tool is downloaded from a public content network (jsDelivr) the first time you use it, so that network sees a normal web request from you. Your photo is not uploaded.'])
    +'<button type="button" class="btn" id="pv-rk">Your data and risks: what can wipe your records, and how to back up</button>'
+   +sec('What ‘online’ means',['In Twimali, ‘online’ does not mean public. It means a shared space is kept on a secure database (Supabase) so the people you invite can see the same numbers. Nobody else can browse or find it. Only people with their own private link can open it, so share links only with people you trust.'])
    +sec('What goes online, only if you use it',['If you put a shared space online, its name, the people in it (the names you typed), and its entries (who paid or gave, amounts, notes and times) are stored with Supabase, our database host, so everyone with the link sees the same numbers. Receipt photos are not uploaded.','There are no accounts. Your phone gets an anonymous sign-in with no email and no password. Anyone who has a space\u2019s private link can open it, so share links only with people you trust. You can leave or delete a space in the app.'])
-   +sec('Payments',['Paid plans are taken by Paystack, through M-PESA, card or other ways Paystack offers. Paystack handles your phone number, your email and the payment itself, and sends your receipt. I never see your M-PESA PIN.','On my side I keep the payment reference, the amount, the plan, the last 3 digits of your phone number, and a scrambled fingerprint (a hash) of your email, so that Restore my plan can check you. The email itself is not stored in readable form.'])
+   +sec('Payments',['Paid plans are taken by Paystack, through M-PESA, card or other ways Paystack offers. Paystack handles your phone number, your email and the payment itself, and sends your receipt. I never see your M-PESA PIN or your card details.','On my side I keep the payment reference, the amount, the plan, the last 3 digits of your phone number, and a scrambled fingerprint (a hash) of your email, so that ‘Restore my plan’ can check you. The email itself is not stored in readable form.'])
    +sec('What I do not do',['No adverts. I do not sell or share your data. There is no tracking by advertisers or analytics tools in Twimali.'])
    +sec('Your rights',['Under the Kenya Data Protection Act, 2019, you can ask what is held about you, ask for it to be corrected, and ask for it to be deleted.','Most of your data is on your phone and you control it: delete entries, clear the browser data, or remove a space. For anything held online, or a payment record, contact me with your payment reference or the space name.'])
-   +sec('Children',['Twimali is not made for children.'])
+   +sec('Children',['Twimali is made for adults. A young person can learn with a parent or guardian beside them, and that parent or guardian is responsible for their use, including backups and any shared space.'])
    +sec('Using Twimali',['Twimali is a notebook and a calculator. It is not financial, tax or legal advice. Check the numbers, and keep your own receipts. Shared totals are only as correct as what people enter.','Twimali Long pays for online sharing. Prices are shown before you pay. Online features depend on Supabase and Paystack and can be briefly unavailable. If a payment goes wrong, contact me with your payment reference.'])
    +sec('Changes',['If this page changes, the date at the top changes too.'])
    +'</div><button class="btn pri" id="pv-x">Close</button>');
