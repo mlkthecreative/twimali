@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-6pCT8uAEWcCtpN2a+oG1ix4wStqhzt07DKWBpSnaIpY=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-QO96aTiNZQUrPEXaKRj3pfxrWtUSHZCRBSiRqmY5mdg=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -988,7 +988,7 @@ mark.hl-g{background:var(--hl-g)}mark.hl-p{background:var(--hl-p)}mark.hl-b{back
 .gq img.on{border-color:var(--accent);opacity:1}.gq span{color:var(--muted);font-size:calc(13px*var(--fs,1));margin-left:auto}
 .gok{color:var(--muted);font-size:calc(13px*var(--fs,1));line-height:1.4;margin-top:10px}
 .rk h3{margin:18px 0 6px;font-size:calc(16px*var(--fs,1))}.rk ol{margin:0;padding-left:20px}.rk li{margin:4px 0;line-height:1.45}.rk p{margin:0;color:var(--muted);line-height:1.45}
-.drln,.drsep,#side>*{flex-shrink:0}.rkamb{padding:14px 16px;border-radius:14px;background:#3a2a0a;border:2px solid #e0a020;color:#fff3d6;line-height:1.5;margin:0 0 14px}.rkamb b{color:#ffd470;display:block;margin-bottom:4px;letter-spacing:.02em}:root[data-theme=light] .rkamb,.light .rkamb{background:#fff1cf;color:#4a3300;border-color:#d08a00}:root[data-theme=light] .rkamb b,.light .rkamb b{color:#8a5a00}.rkfirst{margin:0 0 16px;padding:18px;border-radius:16px;border:3px solid var(--accent,#2bb38c);background:var(--tint,#F3ECE2)}.rkfirst .k{font-size:.74em;font-weight:800;letter-spacing:.12em;color:var(--accent,#2bb38c);margin-bottom:6px}.rkfirst .h{font-weight:800;font-size:1.3em;line-height:1.25;margin-bottom:10px}.rkfirst p{margin:0 0 10px;line-height:1.55}.recn{margin:0 0 14px;padding:14px 16px;border-radius:14px;border:2px solid var(--accent,#2bb38c);background:var(--tint,#F3ECE2);line-height:1.5}.recn b{display:block;margin-bottom:4px}.recn .btn{margin:10px 0 0}
+.drln,.drsep,#side>*{flex-shrink:0}.rkamb{padding:14px 16px;border-radius:14px;background:#3a2a0a;border:2px solid #e0a020;color:#fff3d6;line-height:1.5;margin:0 0 14px}.rkamb b{color:#ffd470;display:block;margin-bottom:4px;letter-spacing:.02em}:root[data-theme=light] .rkamb,.light .rkamb{background:#fff1cf;color:#4a3300;border-color:#d08a00}:root[data-theme=light] .rkamb b,.light .rkamb b{color:#8a5a00}.rkfirst{margin:0 0 16px;padding:18px;border-radius:16px;border:3px solid var(--accent,#2bb38c);background:var(--tint,#F3ECE2)}.rkfirst .k{font-size:.74em;font-weight:800;letter-spacing:.12em;color:var(--accent,#2bb38c);margin-bottom:6px}.rkfirst .h{font-weight:800;font-size:1.3em;line-height:1.25;margin-bottom:10px}.rkfirst p{margin:0 0 10px;line-height:1.55}.recn{margin:0 0 14px;padding:14px 16px;border-radius:14px;border:2px solid var(--accent,#2bb38c);background:var(--tint,#F3ECE2);line-height:1.5}.recn b{display:block;margin-bottom:4px}.recn .btn{margin:10px 0 0}.plrem{position:relative;padding-right:40px}.plrem .plx{position:absolute;right:8px;top:6px;width:32px;height:32px;border:0;background:none;color:inherit;opacity:.7;font-size:1.1em;cursor:pointer}
 .rkw{padding:12px 14px;border-radius:14px;background:var(--tint,#F3ECE2);border:1px solid var(--tint-line,#E2D6C6);line-height:1.45}
 
 .gbw{position:relative;display:inline-block;padding:2px 14px;min-width:200px;vertical-align:middle}
@@ -2938,11 +2938,14 @@ function renderSpace(el,sp){
     if(!jr){const q=sp.items.filter(i=>i.kind==='pay'&&cfOf(i)!=='c').sort((x,y)=>x.ts-y.ts);
       if(q.length)h+='<div class="tcf"><div class="tcft">To confirm ('+q.length+')</div>'+q.map(i=>'<div class="tcr"><div class="tcl" data-it="'+esc(i.id)+'"><b>'+esc(nmOf(sp,i.mid))+'</b> · '+CUR+' '+money(i.amount)+'<div class="s">'+esc((i.what?i.what+' · ':'')+stDay(i.ts)+(pfHas(i)?' · Proof':'')+(cfOf(i)==='x'?' · Not received':''))+'</div></div><div class="tcb"><button type="button" class="btn pri" data-cf="c" data-id="'+esc(i.id)+'">Confirm</button>'+(cfOf(i)==='p'?'<button type="button" class="btn" data-cf="x" data-id="'+esc(i.id)+'">Not received</button>':'')+'</div></div>').join('')+'</div>';}
     if(!jr)h+='<div class="shbal">'+c.rows.map(x=>'<button type="button" class="ppr" data-pp="'+esc(x.id)+'"><span><b>'+esc(x.name)+'</b><small>'+money(x.mo)+' a month<br>due '+esc(ddLab(x.dd))+(x.en?' · stopped '+esc(monLab(x.en)):'')+'</small></span><span class="r">'+(x.arrears>0.004?(x.today?'<span class="ok">Due today</span><small>'+CUR+' '+money(x.arrears)+' · '+esc(dLab(x.next))+'</small>':'<span class="neg">'+(x.behind===1?'1 month behind':x.behind+' months behind')+'</span><small>'+CUR+' '+money(x.arrears)+' · due since '+esc(dLab(x.next))+'</small>'):(x.en?'<span class="ok">Settled</span>':'<span class="ok">Paid until '+esc(dLab(x.until))+'</span><small>next due '+esc(dLab(x.next))+(x.arrears<-0.004?' · ahead by '+money(-x.arrears):'')+'</small>'))+'</span></button>').join('')+'</div><div class="pph">Tap a person to set their own amount, due date, paid until, or when they stopped.</div>';
+    let prSeen=0;try{prSeen=localStorage.getItem('wiw.planrem.v1')?1:0;}catch(e){}
+    if(!prSeen&&spCanAdd(sp)&&!sp.items.some(i=>i.kind==='pay'))h+='<div class="recn plrem" id="plrem"><button type="button" class="plx" id="plrem-x" aria-label="Close">✕</button><b>Twimali keeps the record.</b>'+(jr?'Pay '+esc(nmOf(sp,'o'))+' yourself, by M-PESA, a bank, cash or whatever you both use. Then tap Add my payment to record it.':'People pay you themselves, by M-PESA, a bank, cash or whatever you both use. Then tap Payment received to record it.')+'</div>';
     h+='<div class="shbtns">'+addBtn('pay',spIsJoiner(sp)?'Add my payment':'Payment received',1)+'</div>'+(jr?'':planTools(sp))+dayBlocks(sp,['pay']);
   }
   if(sp.type!=='money'&&sp.type!=='journey'&&!sp.items.length)h+='<div class="empty"><b>Nothing recorded yet</b>Use the button above to add the first entry.</div>';
   if(!spCanAdd(sp)){h=h.replace(/<div class="shbtns">[\s\S]*?<\/div>/,'<div class="shnote" style="margin-top:6px">'+esc(spWhoNote(sp))+'</div>').replace('Use the button above to add the first entry.','');}
   el.innerHTML=h;
+  const prx=el.querySelector('#plrem-x');if(prx)prx.onclick=()=>{try{localStorage.setItem('wiw.planrem.v1','1');}catch(e){}const n=el.querySelector('#plrem');if(n)n.remove();};
 }
 function shClick(e){
   const b=e.target.closest('[data-sh],[data-open],[data-it],[data-add],[data-cf],[data-cfb],[data-st],[data-sa],[data-sc],[data-se],[data-pp],[data-chm],[data-chx]');if(!b)return;
@@ -5095,6 +5098,7 @@ function openAbout(){
    +'<p style="margin:12px 0 8px;line-height:1.55" class="muted">You pay through Paystack, by M-PESA or by card (Visa, Mastercard, Apple Pay, Google Pay or bank). Twimali never sees your PIN or your card details. Keep your receipt: its reference and email let you restore your plan on another phone.</p></div>'
    +ab('If a plan ends',['Your spaces stay readable. New spaces online are locked until you renew.'])
    +ab('Sharing the cost of the plan',['Twimali Long can itself be split between people, to learn how sharing a burden works. A year is KES 12,000. Between five people that is KES 2,400 each if split equally, or shares set by what each person can afford without hurting themselves.','It is optional, and Twimali only keeps the record. The manager still pays Paystack. Everyone else pays the manager by M-PESA or another way you agree, outside Twimali. Everyone who chips in still needs their own plan to put their own spaces online.'])
+   +ab('Twimali Enterprise, for business owners <span style="float:right;font-size:.64em;font-weight:800;letter-spacing:.08em;color:var(--accent);border:1.5px solid var(--accent);border-radius:99px;padding:3px 9px;margin-left:8px">COMING</span>',['A neat way for business owners to keep the books of their business, businesses or companies.','<b>It is for record keeping, not transacting.</b> Twimali Enterprise does not move money, take payments or pay anyone. It keeps the record of what came in, what went out, and what it was for.','It is a separate app, made for business. Twimali stays for your own money.'])
    +'<button type="button" class="btn" id="ab-x">Close</button>');
   s.querySelector('#ab-x').onclick=closeSheet;
 }
@@ -5420,7 +5424,7 @@ function openGuide(key,i){
   const ab=s.querySelector('#gd-a');if(ab)ab.onclick=a.go;
 }
 
-const TW_BUILD=76;
+const TW_BUILD=77;
 function techInfo(){
   const ua=navigator.userAgent,br=(ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/)||[]),bn={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[br[1]]||'a browser';
   const os=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iPhone or iPad':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'another system';
