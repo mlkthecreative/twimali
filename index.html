@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-QO96aTiNZQUrPEXaKRj3pfxrWtUSHZCRBSiRqmY5mdg=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-MbHorVIIpFAmimdR5rMXQ/JY9499eFIYzcTUcY68NwQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -1125,9 +1125,40 @@ function firstAmount(text){
   return null;
 }
 
+const FXCODES='KES|KSHS?|KSH|USD|EUR|GBP|UGX|TZS|RWF|ETB|ZAR|NGN|GHS|ZMW|MWK|BWP|MUR|XOF|XAF|EGP|MAD|AED|SAR|QAR|KWD|OMR|BHD|ILS|TRY|INR|PKR|BDT|LKR|CNY|JPY|KRW|HKD|SGD|MYR|THB|IDR|PHP|AUD|NZD|CAD|CHF|SEK|NOK|DKK|PLN|CZK|HUF|RON|BRL|MXN';
+const FXSYM={'$':'USD','£':'GBP','€':'EUR'};
+function fxCode(c){c=String(c).toUpperCase();return /^KSHS?$/.test(c)?'KES':c;}
+// Every money amount in a message, in the order they appear, with its currency.
+function amountsIn(text){
+  const out=[];const seen=new Set();
+  const add=(idx,cur,raw)=>{
+    if(seen.has(idx))return;
+    const before=text.slice(Math.max(0,idx-22),idx);
+    if(/bal(?:ance)?[^.]{0,14}$/i.test(before))return;
+    if(/(?:cost|charges?|fee)[:,\s]*$/i.test(before))return;
+    const v=num(raw);if(!(v>0))return;
+    seen.add(idx);out.push({idx,cur,v});
+  };
+  let m;
+  const r1=new RegExp('(?<![A-Za-z])('+FXCODES+')\\.?\\s*([\\d,]+(?:\\.\\d{1,2})?)','gi');
+  while((m=r1.exec(text)))add(m.index,fxCode(m[1]),m[2]);
+  const r2=new RegExp('(?<![\\d.,])([\\d,]+(?:\\.\\d{1,2})?)\\s*('+FXCODES+')(?![A-Za-z])','gi');
+  while((m=r2.exec(text)))add(m.index,fxCode(m[2]),m[1]);
+  const r3=/([$£€])\s*([\d,]+(?:\.\d{1,2})?)/g;
+  while((m=r3.exec(text)))add(m.index,FXSYM[m[1]],m[2]);
+  return out.sort((a,b)=>a.idx-b.idx);
+}
+// The amount in your own money if there is one; otherwise the first amount in another currency.
+function readAmount(text){
+  const all=amountsIn(text),home=all.find(a=>a.cur===CUR);
+  if(home)return {amount:home.v,fx:null};
+  const f=all[0];
+  return f?{amount:null,fx:{cur:f.cur,amt:f.v}}:{amount:null,fx:null};
+}
+
 function parseMessage(raw){
   const text=String(raw||'').replace(/\s+/g,' ').trim();
-  const out={kind:'unknown',medium:'Bank',amount:null,fee:0,place:'',code:'',person:false,ts:Date.now()};
+  const out={kind:'unknown',medium:'Bank',amount:null,fx:null,fee:0,place:'',code:'',person:false,ts:Date.now()};
   if(!text)return out;
   const isMpesa=/m-?pesa/i.test(text)||/^[A-Z0-9]{10}\s+Confirmed/.test(text);
   const spendVerb=/\b(?:sent|paid|transferred)\s+to\b|debited|withdr[ae]w|purchase|\bspent\b|\bbought\b|payment (?:of|to)/i.test(text);
@@ -1139,23 +1170,23 @@ function parseMessage(raw){
   let c=text.match(/\b([A-Z0-9]{10})\s+Confirmed/);
   if(!c)c=text.match(/\b(?:ref(?:erence)?|txn|trx)(?:\s*(?:no|number))?[:.\s#]*([A-Z0-9]{6,})\b/i);
   if(c)out.code=c[1].toUpperCase();
-  out.amount=firstAmount(text);
+  const ra=readAmount(text);out.amount=ra.amount;out.fx=ra.fx;
   let m,place='';
   if(isMpesa){
     if(/airtime/i.test(text))place='Airtime';
     else if(/withdr[ae]w/i.test(text))place='Cash withdrawal';
     else if((m=text.match(/\b(?:sent|paid|transferred)\s+to\s+(.+?)(?=(?:\.\s*|\s+)on\s+\d|\s+for account|\.?\s*New M-PESA|$)/i)))place=m[1];
   }else{
-    m=text.match(/(?:\bat\b|@)\s+([A-Za-z0-9][A-Za-z0-9&'.\-\/ ]{1,40}?)(?=\s+(?:on|using|via|ref|from|avail|bal|balance|card|acc|a\/c|date)\b|\s+\d{1,2}[\/-]\d|[.,;]\s|[.,;]?$)/i)
+    m=text.match(/(?:\bat\b|@)\s+([A-Za-z0-9][A-Za-z0-9&'.\-\/ *]{1,40}?)(?=\s+(?:on|using|via|ref|from|avail|bal|balance|card|acc|a\/c|date)\b|\s+\d{1,2}[\/-]\d|[.,;]\s|[.,;]?$)/i)
      ||text.match(/\b(?:to|merchant[:\s]|payee[:\s])\s+([A-Za-z][A-Za-z0-9&'.\-\/ ]{1,40}?)(?=\s+(?:on|using|via|ref|from|avail|bal|balance|acc|a\/c|date)\b|\s+\d{1,2}[\/-]\d|[.,;]\s|[.,;]?$)/i);
     if(m)place=m[1];
   }
   const hadPhone=/(?:\+?254|0)[17]\d{8}\b/.test(place);
-  place=place.replace(/\s*(?:\+?254|0)[17]\d{8}\b/g,'').replace(/[.\s]+$/,'').trim();
+  place=place.replace(/\s*(?:\+?254|0)[17]\d{8}\b/g,'').replace(/\s*\*.*$/,'').replace(/[.\s]+$/,'').trim();
   out.person=!!(isMpesa&&hadPhone&&/\bsent\s+to\b/i.test(text)&&/[A-Za-z]{2}/.test(place));
   if(!place)place=out.medium==='Card'?'Card purchase':(isMpesa?'M-Pesa payment':'Bank payment');
   out.place=titleCase(place);
-  out.kind=income?'income':(out.amount!==null?'spend':'unknown');
+  out.kind=income?'income':((out.amount!==null||out.fx)?'spend':'unknown');
   return out;
 }
 
@@ -4598,7 +4629,35 @@ function handleMessage(text,kind){
   if(!String(text||'').trim()){openPaste(kind,'', 'Paste a message first.');return;}
   if(p.kind==='income'){openPaste(kind,text,'This looks like money received. Only spending is recorded here, so it hasn’t been saved.');return;}
   if(p.kind==='unknown'){openPaste(kind,text,'Couldn’t find an amount in that message. Check the text, or type the entry in yourself.');return;}
+  if(p.amount===null&&p.fx){fxStart(p);return;}
   openForm({draft:{amount:p.amount,fee:p.fee,place:p.place,person:p.person,medium:p.medium,ts:p.ts,reason:'',code:p.code,source:p.medium==='M-Pesa'?'mpesa':'bank'},label:'Read from '+(p.medium==='M-Pesa'?'M-Pesa':'bank')+' message'});
+}
+// A message in another currency: work it out at a rate you typed once, and keep the original amount.
+function fxOpen(p,rate){
+  const f=p.fx,amt=Math.round(f.amt*rate*100)/100,src=p.medium==='M-Pesa'?'M-Pesa':'bank';
+  openForm({draft:{amount:amt,fee:0,place:p.place,person:p.person,medium:p.medium,ts:p.ts,reason:f.cur+' '+money(f.amt)+' at '+rate,code:p.code,source:p.medium==='M-Pesa'?'mpesa':'bank'},
+    label:'Read from '+src+' message: '+f.cur+' '+money(f.amt),
+    note:'Worked out at 1 '+f.cur+' = '+CUR+' '+rate+'. This is an estimate. Your bank may charge a little more or less, so check its statement and change the amount if needed.'});
+}
+function fxStart(p){
+  const f=p.fx,x=rateGet()[f.cur],has=!!(x&&x.r>0),stale=has&&Date.now()-x.t>7*864e5;
+  if(has&&!stale){fxOpen(p,x.r);return;}
+  const s=openSheet('<h2>This message is in '+esc(f.cur)+'</h2>'
+    +'<div class="muted">'+esc(f.cur+' '+money(f.amt))+(p.place?' at '+esc(p.place):'')+'. Your money here is in '+esc(CUR)+', so Twimali needs a rate. Type how many '+esc(CUR)+' one '+esc(f.cur)+' is worth today. You only type it once, and Twimali remembers it.</div>'
+    +(stale?'<div class="note warn">Saved a while ago. Check today’s rate.</div>':'')
+    +'<label for="fx-r">1 '+esc(f.cur)+' = '+esc(CUR)+'</label><input id="fx-r" inputmode="decimal" autocomplete="off" placeholder="Today’s rate" value="'+(has?esc(String(x.r)):'')+'">'
+    +'<div class="err" id="fx-e"></div>'
+    +'<button class="btn pri" id="fx-go">Continue</button><button class="btn" id="fx-cx">Cancel</button>');
+  const inp=s.querySelector('#fx-r');
+  inp.oninput=()=>{const v=inp.value.replace(/[^0-9.,]/g,'');if(v!==inp.value)inp.value=v;};
+  s.querySelector('#fx-cx').onclick=closeSheet;
+  const go=()=>{
+    const r=Number(String(inp.value).replace(/,/g,''));
+    if(!(isFinite(r)&&r>0&&r<10000000)){s.querySelector('#fx-e').textContent='Type the rate as a number, such as 129.5';return;}
+    rateSet(f.cur,r);fxOpen(p,r);
+  };
+  s.querySelector('#fx-go').onclick=go;
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};
 }
 
 function loadTess(){
@@ -5424,7 +5483,7 @@ function openGuide(key,i){
   const ab=s.querySelector('#gd-a');if(ab)ab.onclick=a.go;
 }
 
-const TW_BUILD=77;
+const TW_BUILD=78;
 function techInfo(){
   const ua=navigator.userAgent,br=(ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/)||[]),bn={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[br[1]]||'a browser';
   const os=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iPhone or iPad':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'another system';
@@ -5441,8 +5500,8 @@ function techInfo(){
   return L;
 }
 
-const APP_URL='https://mlkthecreative.github.io/twimali/';
-const QR_SVG='<svg viewBox="-4 -4 45 45" class="qrs" role="img" aria-label="QR code that opens Twimali"><rect x="-4" y="-4" width="45" height="45" fill="#fff"/><path d="M0 0h7v1h-7zM13 0h1v1h-1zM15 0h1v1h-1zM19 0h1v1h-1zM21 0h5v1h-5zM27 0h2v1h-2zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h5v1h-5zM14 1h2v1h-2zM18 1h1v1h-1zM20 1h5v1h-5zM26 1h1v1h-1zM28 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM19 2h3v1h-3zM24 2h1v1h-1zM27 2h2v1h-2zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM11 3h2v1h-2zM14 3h3v1h-3zM20 3h1v1h-1zM22 3h4v1h-4zM27 3h2v1h-2zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h5v1h-5zM17 4h2v1h-2zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h2v1h-2zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h5v1h-5zM17 5h2v1h-2zM22 5h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM8 7h2v1h-2zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM22 7h2v1h-2zM26 7h1v1h-1zM4 8h4v1h-4zM10 8h1v1h-1zM12 8h1v1h-1zM17 8h2v1h-2zM21 8h1v1h-1zM25 8h3v1h-3zM30 8h2v1h-2zM35 8h1v1h-1zM0 9h2v1h-2zM3 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM17 9h1v1h-1zM20 9h2v1h-2zM23 9h2v1h-2zM26 9h2v1h-2zM32 9h2v1h-2zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM16 10h2v1h-2zM21 10h1v1h-1zM24 10h4v1h-4zM29 10h1v1h-1zM31 10h1v1h-1zM33 10h3v1h-3zM0 11h1v1h-1zM3 11h1v1h-1zM9 11h1v1h-1zM11 11h4v1h-4zM17 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM26 11h4v1h-4zM31 11h2v1h-2zM34 11h1v1h-1zM0 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM11 12h1v1h-1zM13 12h3v1h-3zM18 12h1v1h-1zM21 12h2v1h-2zM27 12h1v1h-1zM29 12h2v1h-2zM33 12h4v1h-4zM1 13h2v1h-2zM7 13h2v1h-2zM10 13h3v1h-3zM18 13h1v1h-1zM20 13h3v1h-3zM25 13h5v1h-5zM32 13h1v1h-1zM34 13h2v1h-2zM0 14h2v1h-2zM3 14h1v1h-1zM6 14h3v1h-3zM10 14h4v1h-4zM15 14h1v1h-1zM19 14h2v1h-2zM22 14h3v1h-3zM26 14h2v1h-2zM29 14h1v1h-1zM31 14h1v1h-1zM33 14h2v1h-2zM0 15h2v1h-2zM4 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h2v1h-2zM21 15h1v1h-1zM23 15h2v1h-2zM27 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM34 15h1v1h-1zM36 15h1v1h-1zM0 16h2v1h-2zM3 16h1v1h-1zM5 16h3v1h-3zM11 16h3v1h-3zM20 16h3v1h-3zM29 16h3v1h-3zM33 16h2v1h-2zM1 17h1v1h-1zM3 17h2v1h-2zM8 17h1v1h-1zM11 17h2v1h-2zM14 17h5v1h-5zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM26 17h4v1h-4zM32 17h2v1h-2zM0 18h1v1h-1zM6 18h1v1h-1zM8 18h2v1h-2zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h2v1h-2zM21 18h1v1h-1zM25 18h3v1h-3zM31 18h1v1h-1zM33 18h2v1h-2zM0 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h6v1h-6zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM34 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h3v1h-3zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h4v1h-4zM21 20h1v1h-1zM23 20h1v1h-1zM29 20h2v1h-2zM34 20h1v1h-1zM0 21h4v1h-4zM7 21h3v1h-3zM11 21h3v1h-3zM15 21h2v1h-2zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h2v1h-2zM26 21h2v1h-2zM32 21h4v1h-4zM0 22h1v1h-1zM2 22h6v1h-6zM10 22h1v1h-1zM15 22h2v1h-2zM18 22h3v1h-3zM23 22h7v1h-7zM33 22h1v1h-1zM0 23h2v1h-2zM3 23h1v1h-1zM5 23h1v1h-1zM8 23h2v1h-2zM11 23h5v1h-5zM21 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM2 24h1v1h-1zM4 24h6v1h-6zM14 24h4v1h-4zM19 24h7v1h-7zM27 24h1v1h-1zM29 24h3v1h-3zM34 24h2v1h-2zM0 25h6v1h-6zM9 25h4v1h-4zM14 25h1v1h-1zM16 25h1v1h-1zM21 25h1v1h-1zM26 25h3v1h-3zM32 25h2v1h-2zM3 26h1v1h-1zM5 26h4v1h-4zM13 26h1v1h-1zM15 26h2v1h-2zM20 26h1v1h-1zM22 26h1v1h-1zM26 26h4v1h-4zM31 26h1v1h-1zM2 27h3v1h-3zM7 27h1v1h-1zM9 27h4v1h-4zM14 27h1v1h-1zM16 27h3v1h-3zM20 27h1v1h-1zM24 27h1v1h-1zM26 27h2v1h-2zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h3v1h-3zM0 28h2v1h-2zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h3v1h-3zM12 28h1v1h-1zM15 28h1v1h-1zM18 28h2v1h-2zM23 28h2v1h-2zM27 28h6v1h-6zM34 28h3v1h-3zM8 29h1v1h-1zM11 29h2v1h-2zM14 29h4v1h-4zM20 29h1v1h-1zM22 29h3v1h-3zM26 29h3v1h-3zM32 29h2v1h-2zM0 30h7v1h-7zM8 30h2v1h-2zM13 30h1v1h-1zM15 30h2v1h-2zM18 30h2v1h-2zM23 30h2v1h-2zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h3v1h-3zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM11 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM21 31h2v1h-2zM24 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM34 31h2v1h-2zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM8 32h2v1h-2zM11 32h1v1h-1zM16 32h1v1h-1zM18 32h2v1h-2zM22 32h2v1h-2zM28 32h8v1h-8zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM9 33h2v1h-2zM12 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM24 33h1v1h-1zM30 33h2v1h-2zM34 33h1v1h-1zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM12 34h1v1h-1zM17 34h3v1h-3zM23 34h2v1h-2zM27 34h1v1h-1zM30 34h2v1h-2zM33 34h3v1h-3zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h2v1h-2zM12 35h5v1h-5zM19 35h2v1h-2zM23 35h1v1h-1zM26 35h2v1h-2zM29 35h1v1h-1zM31 35h2v1h-2zM34 35h2v1h-2zM0 36h7v1h-7zM13 36h3v1h-3zM17 36h5v1h-5zM24 36h1v1h-1zM27 36h1v1h-1zM32 36h1v1h-1zM34 36h3v1h-3z" fill="#161614"/></svg>';
+const APP_URL='https://twimali.com/';
+const QR_SVG='<svg viewBox="-4 -4 37 37" class="qrs" role="img" aria-label="QR code that opens Twimali"><rect x="-4" y="-4" width="37" height="37" fill="#fff"/><path d="M0 0h7v1h-7zM12 0h1v1h-1zM14 0h2v1h-2zM17 0h2v1h-2zM20 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM12 1h1v1h-1zM14 1h4v1h-4zM19 1h2v1h-2zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h2v1h-2zM13 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM14 3h2v1h-2zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h4v1h-4zM14 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h4v1h-4zM16 7h4v1h-4zM2 8h2v1h-2zM6 8h3v1h-3zM12 8h1v1h-1zM14 8h1v1h-1zM19 8h4v1h-4zM24 8h1v1h-1zM1 9h2v1h-2zM4 9h2v1h-2zM7 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM21 9h6v1h-6zM28 9h1v1h-1zM1 10h2v1h-2zM5 10h5v1h-5zM11 10h2v1h-2zM16 10h1v1h-1zM18 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h2v1h-2zM0 11h3v1h-3zM5 11h1v1h-1zM8 11h1v1h-1zM10 11h5v1h-5zM17 11h1v1h-1zM19 11h1v1h-1zM23 11h2v1h-2zM28 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM5 12h3v1h-3zM9 12h4v1h-4zM16 12h1v1h-1zM18 12h1v1h-1zM20 12h2v1h-2zM23 12h1v1h-1zM26 12h3v1h-3zM1 13h1v1h-1zM4 13h1v1h-1zM7 13h4v1h-4zM13 13h3v1h-3zM19 13h1v1h-1zM22 13h2v1h-2zM25 13h2v1h-2zM28 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM5 14h5v1h-5zM11 14h1v1h-1zM14 14h1v1h-1zM18 14h2v1h-2zM21 14h1v1h-1zM23 14h3v1h-3zM27 14h2v1h-2zM0 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM12 15h1v1h-1zM14 15h5v1h-5zM20 15h1v1h-1zM24 15h2v1h-2zM0 16h1v1h-1zM2 16h5v1h-5zM8 16h1v1h-1zM10 16h2v1h-2zM14 16h1v1h-1zM20 16h1v1h-1zM23 16h3v1h-3zM1 17h1v1h-1zM5 17h1v1h-1zM9 17h3v1h-3zM13 17h1v1h-1zM15 17h6v1h-6zM23 17h1v1h-1zM25 17h2v1h-2zM0 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h6v1h-6zM16 18h2v1h-2zM19 18h1v1h-1zM22 18h2v1h-2zM25 18h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM8 19h3v1h-3zM12 19h3v1h-3zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h3v1h-3zM26 19h1v1h-1zM1 20h8v1h-8zM11 20h2v1h-2zM14 20h4v1h-4zM20 20h9v1h-9zM8 21h5v1h-5zM16 21h1v1h-1zM18 21h3v1h-3zM24 21h2v1h-2zM27 21h2v1h-2zM0 22h7v1h-7zM8 22h1v1h-1zM11 22h2v1h-2zM14 22h2v1h-2zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h2v1h-2zM13 23h1v1h-1zM17 23h2v1h-2zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM10 24h3v1h-3zM14 24h1v1h-1zM16 24h2v1h-2zM20 24h7v1h-7zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM13 25h3v1h-3zM17 25h1v1h-1zM19 25h1v1h-1zM24 25h2v1h-2zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h3v1h-3zM12 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM25 26h2v1h-2zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h4v1h-4zM15 27h1v1h-1zM22 27h1v1h-1zM24 27h2v1h-2zM27 27h1v1h-1zM0 28h7v1h-7zM13 28h1v1h-1zM20 28h4v1h-4zM27 28h1v1h-1z" fill="#161614"/></svg>';
 function openShare(){
   const s=openSheet('<h2>Share Twimali</h2><div class="muted">Someone can scan this with their phone camera. It opens Twimali, and they can install it from there.</div>'
    +'<div class="qrw">'+QR_SVG+'<span class="qri"><img src="icon-192.png" alt=""></span></div><div class="qrl">'+esc(APP_URL.replace('https://','').replace(/\/$/,''))+'</div>'
