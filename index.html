@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-MbHorVIIpFAmimdR5rMXQ/JY9499eFIYzcTUcY68NwQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-szL9d7Enq5j6hAqIdFZN0AN8eSh5lQYXv3ertsraLJY=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -479,6 +479,64 @@ header>*{grid-row:1}
 .ppl input{flex:1}
 .ppl .x{flex:0 0 44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0;color:var(--muted);font-size:calc(18px*var(--fs,1))}
 .shnote{font-size:calc(13px*var(--fs,1));color:var(--muted);margin:14px 2px 0}
+/* ---- build 80: regular online spaces */
+.rmv .rmtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.rmdots{background:none;border:0;color:var(--ink);padding:6px 8px;border-radius:10px;display:flex}
+.rmtitle{font-size:calc(24px*var(--fs,1));margin:6px 2px 2px;line-height:1.2;overflow-wrap:anywhere}
+.rmsub{color:var(--muted);margin:0 2px 10px}
+.rmdesc{background:var(--accent-soft);color:var(--accent-ink);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:calc(14px*var(--fs,1));overflow-wrap:anywhere}
+.rmoff{background:var(--warn-soft);color:var(--warn-ink);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:calc(13px*var(--fs,1))}
+.rmrh{font-size:calc(12px*var(--fs,1));font-weight:800;letter-spacing:.08em;color:var(--muted);margin:8px 2px}
+.rmrs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.rmcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.rmc{background:var(--tint);border:1px solid var(--tint-line);border-radius:14px;padding:11px 10px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rmc .k{font-size:calc(11px*var(--fs,1));font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rmc .v{font-size:clamp(16px,4.6vw,22px);overflow-wrap:anywhere}
+.rmc .v.lg{font-size:clamp(12px,3.3vw,16px)}.rmc .v.in{color:var(--accent)}.rmc .v.out{color:var(--danger)}
+.rmc .s{font-size:calc(12px*var(--fs,1));color:var(--muted);overflow-wrap:anywhere}
+.rmc.hot{background:var(--yel);border:2px solid var(--yel-line);color:var(--yel-ink)}.rmc.hot .k,.rmc.hot .s{color:var(--yel-ink)}
+.rmold{font-size:calc(13px*var(--fs,1));color:var(--warn-ink);background:var(--warn-soft);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.rml{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;color:var(--ink)}
+.rmlt{display:flex;flex-direction:column;gap:2px;min-width:0}.rmlt small,.rmcard small{color:var(--muted);font-size:calc(13px*var(--fs,1));overflow-wrap:anywhere}
+.rma{font-weight:800;white-space:nowrap}.rma.in{color:var(--accent)}.rma.out{color:var(--danger)}
+.rml.x b,.rml.x .rma{text-decoration:line-through;opacity:.6}.rmx{color:var(--danger);font-size:calc(13px*var(--fs,1));font-weight:600}
+.rmbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.rmbtns .btn{margin-top:0}
+.rmin{background:var(--accent);color:var(--btn-ink);border-color:var(--accent)}.rmout{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-soft)}
+.rmcan{background:var(--danger-soft);color:var(--danger)}
+.rmbig{font-size:28px;font-weight:800;margin:6px 0 10px}.rmbig.in{color:var(--accent)}.rmbig.out{color:var(--danger)}.rmbig.x{text-decoration:line-through;opacity:.6}
+.rmcx{background:var(--danger-soft);color:var(--danger);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.rmrows .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.rmrows .row b{text-align:right;overflow-wrap:anywhere}
+.rmpp{border-bottom:1px solid var(--line);padding:12px 0}.rmpn{display:flex;flex-direction:column}.rmpn small,.rmpr{color:var(--muted)}
+.rmpc{margin-top:8px}.rmpc .chip{padding:7px 12px}.rmpb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rmpb .btn{margin-top:8px;padding:9px}
+.rmgrid{display:block}
+@media(min-width:1000px){.rmgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);gap:22px;align-items:start}#rm-side{position:sticky;top:12px;height:calc(100vh - 170px);min-height:380px}}
+.rmchat{display:flex;flex-direction:column;height:100%;min-height:0}
+#rm-side .rmchat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.rmchatov{position:fixed;inset:0;z-index:15;background:var(--bg);padding:12px 12px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.rmchatov .rmchat{width:100%;max-width:720px}
+.rmch{display:flex;justify-content:space-between;align-items:flex-start;padding:4px 2px 8px}.rmch div{display:flex;flex-direction:column}.rmch b{font-size:calc(20px*var(--fs,1))}.rmch small{color:var(--muted)}
+.rmmsgs{flex:1;overflow-y:auto;min-height:0;padding:4px 2px}
+.rmday{text-align:center;color:var(--muted);font-size:calc(12px*var(--fs,1));margin:12px 0 6px}
+.rmm{display:flex;gap:8px;margin:6px 0;align-items:flex-end}.rmm.me{justify-content:flex-end}
+.rmav{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#1a1a1a;flex:none}
+.rmbub{max-width:82%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 11px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.rmm.me .rmbub{background:var(--accent-soft);border-color:transparent}
+.rmnm{font-size:calc(12px*var(--fs,1))}.rmtx{overflow-wrap:anywhere;white-space:pre-wrap}.rmtm{align-self:flex-end;font-size:11px;color:var(--muted)}
+.rmcard{display:flex;justify-content:space-between;gap:10px;text-align:left;background:var(--tint);border:1px solid var(--tint-line);border-radius:10px;padding:8px 10px;color:var(--ink)}.rmcard>span:first-child{display:flex;flex-direction:column;min-width:0}.rmcard.x{opacity:.6}
+.rmph{display:flex;gap:6px;flex-wrap:wrap}.rmth{width:96px;height:96px;border-radius:10px;border:1px solid var(--line);background:var(--tint) center/cover no-repeat;padding:0}.rmth.bad{opacity:.4}
+.rmbigph{display:block;max-width:100%;max-height:70vh;margin:0 auto;border-radius:10px}
+.rmcomp{display:flex;gap:8px;align-items:flex-end;padding-top:8px}
+.rmcomp textarea{flex:1;min-height:42px;max-height:120px;resize:none;border-radius:20px;padding:10px 14px;margin:0}
+.rmplus,.rmsend{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;display:flex;align-items:center;justify-content:center;padding:0}
+.rmsend{background:var(--accent);color:var(--btn-ink);border-color:var(--accent)}
+.rmtr{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:8px}
+.rmtl{display:flex;flex-direction:column;flex:1;min-width:0}.rmtl small{color:var(--muted)}
+.rmpt{position:relative;width:52px;height:52px;border-radius:8px;background:var(--tint) center/cover no-repeat;flex:none}.rmpt button,.rmx2{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:50%;width:22px;height:22px;font-size:11px;padding:0;line-height:1}.rmpt button{position:absolute;top:-6px;right:-6px}
+.rmcard1 .s{margin-top:2px}
+
+.lnk{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:6px}.lnk.lo{background:var(--yel);color:var(--yel-ink)}.lnk.pf{background:rgba(55,138,221,.18);color:#4f9be6}
+#loansBody .spc.kp{border-left:5px solid #4f9be6}#loansBody .spc.kl{border-left:5px solid var(--warn-ink,#e0a020)}
+.lnh{font-size:calc(12px*var(--fs,1));font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
 .shsync{font-size:calc(12px*var(--fs,1));color:var(--muted);margin:-2px 2px 10px}
 .onp{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
 .onp>span{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -1415,12 +1473,13 @@ function renderHome(list){
     let status='Personal';
     if(b==='shared')status='<span class="tag">Shared</span> '+(Number(e.myShare)>0?'your share typed in':Math.max(2,Math.round(Number(e.people)||2))+' people')+(e.who?' with '+esc(e.who):'')+' · yours '+esc(nf2(sp.mine));
     else if(b==='covered')status='<span class="tag">Covered</span>'+(e.who?' by '+esc(e.who):'')+' · yours '+esc(nf2(sp.mine));
+    else if((e.ltag==='Paid for'||e.ltag==='Lent')&&loans.some(x=>x.id===e.lid)){const L=loans.find(x=>x.id===e.lid),lc=lnCalc(L);status=lc.done?'<span class="tag">Paid back</span>':'<span class="tag">Owed to me</span> '+esc(L.who)+' owes you '+esc(nf2(lc.remaining));}
     h+='<div class="xr'+(open?' o':'')+'" data-id="'+esc(e.id)+'"><button type="button" class="xt" aria-expanded="'+open+'"><span class="m"><div class="p">'+esc(e.place||'Other')+'</div><div class="s">'+esc(e.medium+' · '+time)+lnBadge(e)+'</div></span><span class="a">'+esc(nf2(tot(e)))+(b!=='mine'?'<small>yours '+esc(nf2(sp.mine))+'</small>':'')+'</span><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>'
-      +'<div class="xd">'+dl('Via',esc(e.medium))+dl(isPerson(e)?'Sent to':'Place/Item',esc(e.place||'Other'))+dl('Time',esc(new Date(e.ts).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+time))
+      +'<div class="xd">'+dl('Via',esc(e.medium))+(e.ltag==='Paid for'?dl('Paid for',esc(e.lwho||''))+(e.lwhere?dl('Place',esc(e.lwhere)):''):(e.moved?dl('Moved',esc(nf2(e.moved.amt))+' · not spending')+dl('From',esc(e.moved.from||e.medium))+dl('To',esc((e.moved.name?e.moved.name+' · ':'')+(e.moved.to||''))):dl(isPerson(e)?'Sent to':'Place/Item',esc(e.place||'Other'))))+dl('Time',esc(new Date(e.ts).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+time))
       +(e.sid?dl('Shared space',esc(e.spn||(spaces.find(x=>x.id===e.sid)||{}).name||'')):'')+dl('Why',e.reason?esc(e.reason):'<span style="color:var(--muted)">Not given</span>')+dl('Status',status)+(()=>{const si=sentInfo(e);return si?dl('Sent to you',esc(nf2(si.sent)))+dl('Spent from it',esc(nf2(si.used)))+(si.short>0?dl('Spent beyond it',esc(nf2(si.short))+' (yours)'):dl('Left over',esc(nf2(si.left)))):'';})()+((e.lid||e.fromLoan)&&lnWhat(e)?dl('Loan',lnWhat(e)):'')
-      +((e.fee||0)>0?dl('Amount',esc(nf2(e.amount))+' + '+esc(nf2(e.fee))+' transaction cost'):'')
+      +((e.fee||0)>0?dl('Amount',esc(nf2(e.amount))+' + '+esc(nf2(e.fee))+' transaction cost'):'')+(e.moved?dl('Transaction cost',esc(nf2(e.amount))):'')
       +(e.img?dl('Receipt','<button type="button" class="vlink" data-view="'+esc(e.id)+'">View photo</button>'):'')
-      +'<button type="button" class="xe" data-edit="'+esc(e.id)+'">Edit</button>'+(e.sid?'<button type="button" class="xe" data-space="'+esc(e.sid)+'">Open shared space</button>':'')+((e.lid||e.fromLoan)&&loans.some(x=>x.id===(e.lid||e.fromLoan))?'<button type="button" class="xe" data-loan="'+esc(e.lid||e.fromLoan)+'">Open loan</button>':'')+'</div></div>';
+      +'<button type="button" class="xe" data-edit="'+esc(e.id)+'">Edit</button>'+((!e.lid&&!e.fromLoan&&!e.sid&&!e.moved&&e.source!=='loan')?'<button type="button" class="xe" data-mv="'+esc(e.id)+'">Turn into Moved money</button>':'')+(e.sid?'<button type="button" class="xe" data-space="'+esc(e.sid)+'">Open shared space</button>':'')+((e.lid||e.fromLoan)&&loans.some(x=>x.id===(e.lid||e.fromLoan))?'<button type="button" class="xe" data-loan="'+esc(e.lid||e.fromLoan)+'">Open loan</button>':'')+'</div></div>';
   }
   ls.innerHTML=h+(cur?'</div>':'');
   ls.classList.add('nt');updateFocus();
@@ -1588,7 +1647,7 @@ function bdMonthTab(list,h){
   const tg=t=>sumBy(e=>e.ltag===t,tot),fl=sumBy(e=>e.fromLoan&&!e.lid,tot);
   steps.push(['Loans and lending','Payments, interest and money lent',sub('','Entries made for you from the Owed section, and spending paid for with borrowed money.',
     ln('Loan payments','Money you paid back to someone who lent to you.',n2(tg('Payment')))+ln('Returned','Borrowed money you gave back without spending it.',n2(tg('Returned')))+ln('Interest','The extra a loan charged you.',n2(tg('Interest')))
-    +ln('Lent out','Money you gave someone to pay back to you.',n2(tg('Lent')))+ln('Bought with loan money','Things you paid for with money you borrowed. They count as normal spending.',n2(fl)))]);
+    +ln('Lent out','Money you gave someone to pay back to you.',n2(tg('Lent')))+ln('Paid for others','Things you paid for on someone’s behalf. They owe you.',n2(tg('Paid for')))+ln('Moving your own money','Only the transaction cost counts. The amount moved is not spending.',n2(sumBy(e=>!!e.moved,tot)))+ln('Bought with loan money','Things you paid for with money you borrowed. They count as normal spending.',n2(fl)))]);
   const pt2=v=>yours>0?' · '+bdPct(v,yours):'';
   const fr=k=>r2(list.reduce((t,e)=>t+((e.freq||'')===k?mine(e):0),0));
   steps.push(['How important it was','Importance, regular or one-off',
@@ -2182,7 +2241,7 @@ function showSplash(){
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sm=location.search.match(/[?&]splash=(\w+)/);
   if(reduce||(!sm&&navigator.webdriver))return;
-  if(/[#&](j|recover)=/.test(location.hash)||/[?&](title|text|url|reference|trxref)=/.test(location.search))return;
+  if(/[#&](j|r|recover)=/.test(location.hash)||/[?&](title|text|url|reference|trxref)=/.test(location.search))return;
   const hm=LOGO.match(SPL_HEADRE);if(!hm||!document.body.animate)return;
   let seen=false;try{seen=!!localStorage.getItem(SEENK);}catch(e){}
   const forced=sm&&({'1':'full','name':'name'})[sm[1]];
@@ -2326,7 +2385,8 @@ $('#list').addEventListener('click',e=>{
   const v=e.target.closest('[data-view]');if(v){viewReceipt(v.dataset.view);return;}
   const ol=e.target.closest('[data-loan]');if(ol){showPage('loans');openLoan(ol.dataset.loan);return;}
   const os=e.target.closest('[data-space]');if(os){if(spaces.some(x=>x.id===os.dataset.space)){showPage('shared');curSp=os.dataset.space;renderShared();window.scrollTo(0,0);}return;}
-  const ed=e.target.closest('[data-edit]');if(ed){const en=entries.find(x=>x.id===ed.dataset.edit);if(en)openForm({existing:en,draft:{...en}});return;}
+  const mvb=e.target.closest('[data-mv]');if(mvb){const en=entries.find(x=>x.id===mvb.dataset.mv);if(en)openMoved(null,en);return;}
+  const ed=e.target.closest('[data-edit]');if(ed){const en=entries.find(x=>x.id===ed.dataset.edit);if(en){if(en.moved)openMoved(en);else openForm({existing:en,draft:{...en}});}return;}
   const t=e.target.closest('.xt');if(!t)return;
   const r=t.parentElement,on=r.classList.toggle('o');t.setAttribute('aria-expanded',String(on));
   if(on)openIds.add(r.dataset.id);else openIds.delete(r.dataset.id);
@@ -2775,6 +2835,8 @@ function openRisks(){
 }
 function renderShared(){
   const el=$('#sharedBody'),sp=spaces.find(x=>x.id===curSp);
+  if(curRm&&rmGet(curRm)){el.className='inspace rmv';renderRoom(el);renderDueCards();el.onclick=rmClick;return;}
+  curRm=null;rmStop();
   el.className=sp?'inspace':'splist';
   if(!sp){curSp=null;renderSpaceList(el);}else renderSpace(el,sp);
   renderDueCards();
@@ -2797,12 +2859,13 @@ function renderSpaceList(el){
   let h='';
   let rnSeen=0;try{rnSeen=localStorage.getItem('wiw.recnote.v1')?1:0;}catch(e){}
   if(!rnSeen)h+='<div class="recn" id="recn"><b>Twimali keeps the record. It does not move money.</b>When someone pays you, they pay you themselves, in whatever way you both use. Then you add the payment here.<button type="button" class="btn" id="recn-x">Got it</button></div>';
-  if(!spaces.length)h+=isGuest()?'<div class="empty"><b>Nothing here yet</b>Open the private link that was sent to you.</div>':'<div class="empty"><b>Start your first space</b>Use a space when money is given to someone to spend, shared out, raised, split, or paid in every month.</div>';
+  if(!spaces.length&&!rooms.length)h+=isGuest()?'<div class="empty"><b>Nothing here yet</b>Open the private link that was sent to you.</div>':'<div class="empty"><b>Start your first space</b>Use a space when money is given to someone to spend, shared out, raised, split, or paid in every month.</div>';
+  h+=rmCards();
   for(const sp of spaces){
     const c=spCalc(sp),sm=spSummary(sp,c);
     h+='<button type="button" class="spc" data-open="'+esc(sp.id)+'"><div class="t">'+esc(sp.name)+'</div><div class="s">'+esc(typeLabel(sp))+' · '+esc(spIsJoiner(sp)?'Shared by '+nmOf(sp,'o'):sp.members.map(m=>m.name).join(', '))+'</div>'+(sm.bar!==null?'<div class="shbar"><i style="width:'+sm.bar+'%"></i></div>':'')+'<div class="n">'+esc(sm.text)+'</div></button>';
   }
-  if(isGuest()&&spaces.length){const inst=matchMedia('(display-mode: standalone)').matches;
+  if(isGuest()&&(spaces.length||rooms.length)){const inst=matchMedia('(display-mode: standalone)').matches;
     h+='<div class="gst"><div class="h"><img src="icon-192.png" alt=""><span><b>Want this for your own money?</b><small>Twimali is free to start. No sign-up.</small></span></div>'
      +'<ul><li>See where your money goes each day</li><li>Read M-Pesa messages and receipts for you</li><li>Keep track of what people owe you</li></ul>'
      +(inst?'':'<button type="button" class="btn pri" data-gi="inst">Install Twimali</button>')+'<button type="button" class="btn'+(inst?' pri':'')+'" data-gi="full">Start using it here</button>'
@@ -2811,6 +2874,8 @@ function renderSpaceList(el){
   el.innerHTML=h;
   const rx=el.querySelector('#recn-x');if(rx)rx.onclick=()=>{try{localStorage.setItem('wiw.recnote.v1','1');}catch(e){}const n=el.querySelector('#recn');if(n)n.remove();};
   el.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>b.dataset.gi==='inst'?installApp():leaveGuest());
+  el.querySelectorAll('[data-rmo]').forEach(b=>b.onclick=()=>{curSp=null;rmOpen(b.dataset.rmo);});
+  rmLoadList();
 }
 function rowOf(sp,i,withDate){
   const d=new Date(i.ts),time=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),dt=withDate?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · '+time:time;
@@ -3124,7 +3189,7 @@ function openNewSpace(pre){
   const chooser=()=>{
     s.innerHTML='<h2>New space</h2><div class="muted" style="margin-bottom:8px">What is happening?</div>'+TY.map(t=>'<button type="button" class="tycard" data-ty="'+t.k+'"><b>'+esc(t.t)+'</b><span>'+esc(t.d)+'</span></button>').join('')+'<button class="btn" id="ns-c">Cancel</button>';
     s.querySelector('#ns-c').onclick=closeSheet;
-    s.onclick=e=>{const c=e.target.closest('[data-ty]');if(c)form(c.dataset.ty);};
+    s.onclick=e=>{const c=e.target.closest('[data-ty]');if(!c)return;if(c.dataset.ty==='money'&&!isGuest()&&!rmSkip){rmAskKind(()=>{rmSkip=true;openNewSpace();const m=document.querySelector('.tycard[data-ty="money"]');if(m)m.click();rmSkip=false;});return;}form(c.dataset.ty);};
   };
   const form=type=>{
     s.onclick=null;const draft=[{id:'me',name:'You'}];let side='recv';
@@ -3630,12 +3695,502 @@ async function spJoinSheet(code){
     }catch(e){this.disabled=false;this.textContent='Open my page';er(spErrText(e));}
   };
 }
+/* ---- build 80: regular online spaces (money given to spend, Rounds, chat, photos) ---- */
+const RMK='wiw.rooms.v1';
+let rooms=[];try{rooms=JSON.parse(localStorage.getItem(RMK)||'[]');}catch(e){rooms=[];}
+rooms=(Array.isArray(rooms)?rooms:[]).filter(r=>r&&typeof r.id==='string'&&r.me&&Array.isArray(r.lines)&&Array.isArray(r.members)&&Array.isArray(r.rounds));
+let rmSkip=false,curRm=null,rmRound=0,rmMsgs=[],rmLast=0,rmTimer=null,rmTick=0,rmChatOn=false,rmPend=[],rmLink=null,rmBusy=false,rmStale=false,rmHash='';
+const rmPh={};
+const rmWide=()=>matchMedia('(min-width:1000px)').matches;
+const rmSave=()=>{try{localStorage.setItem(RMK,JSON.stringify(rooms));}catch(e){}};
+const rmGet=id=>rooms.find(r=>r.id===id);
+function rmPut(st){const i=rooms.findIndex(r=>r.id===st.id);if(i>=0)rooms[i]=st;else rooms.unshift(st);rmSave();}
+const rmCan=(st,k)=>{const p=st.me.perm;return k==='edit'?(p==='owner'||p==='edit'):(k==='chat'?p!=='view':p==='owner');};
+const rmNm=(st,mid)=>{const m=st.members.find(x=>x.mid===mid);return m?m.name:'Someone';};
+const rmPermWord=p=>({owner:'Owner',edit:'Edit',comment:'Comment',view:'View'}[p]||p);
+const rmLink_=code=>APP_URL+'#r='+code;
+function rmErr(e){
+  const m=String(e&&e.message||'');
+  const t={no_edit:'You can view this space but not add to it.',not_yours:'Only the person who added this can cancel it.',need_title:'Give the space a title.',need_reason:'Say why it is cancelled.',need_name:'Type the person’s name.',no_chat:'You can read the chat but not write in it.',photo_big:'That photo is too big. Try another.',bad_photo:'That photo could not be used.',photos_full:'This space has reached its photo limit.',too_many_photos:'Up to 5 photos at a time.',bad_amount:'Enter an amount above zero.',owner_cannot_leave:'The owner cannot leave. Delete the space instead.',too_many:'You already have the most spaces allowed.'};
+  for(const k in t)if(m.indexOf(k)>=0&&!spOffline(e))return t[k];
+  return spErrText(e);
+}
+const rmWho=(st,mid)=>mid===st.me.mid?'You':rmNm(st,mid);
+function rmCalc(st,n){
+  const ls=st.lines.filter(l=>l.round===n&&!l.x),a=l=>Number(l.amount);
+  const inn=r2(ls.filter(l=>l.kind==='in').reduce((s,l)=>s+a(l),0)),out=r2(ls.filter(l=>l.kind==='out').reduce((s,l)=>s+a(l),0));
+  const gv={},sp={},md=[];
+  ls.forEach(l=>{if(l.kind==='in'){gv[l.who]=(gv[l.who]||0)+a(l);if(l.medium&&!md.includes(l.medium))md.push(l.medium);}else sp[l.who]=(sp[l.who]||0)+a(l);});
+  const U=r2(inn-out),A=Math.abs(U),gk=Object.keys(gv),sk=Object.keys(sp),owes=[];
+  let line=ls.length?'All square':'';
+  if(ls.length&&A>=0.005){
+    const H=sk.length===1?sk[0]:(sk.length===0?'o':null);
+    if(H&&gk.length&&inn>0)gk.forEach(g=>{if(g===H)return;const sh=r2(A*gv[g]/inn);if(sh>=0.005)owes.push(U>0?{from:H,to:g,amt:sh}:{from:g,to:H,amt:sh});});
+    line=owes.length?'':money(A)+(U>0?' unspent':' spent over what was given');
+  }
+  return {n,inn,out,U,A,owes,line,givers:gk,spenders:sk,media:md,count:ls.length};
+}
+function rmOweText(st,o){
+  const f=o.from===st.me.mid,t=o.to===st.me.mid;
+  if(f)return 'You owe '+rmNm(st,o.to)+' '+money(o.amt);
+  if(t)return rmNm(st,o.from)+' owes you '+money(o.amt);
+  return rmNm(st,o.from)+' owes '+rmNm(st,o.to)+' '+money(o.amt);
+}
+const rmLatest=st=>st.rounds.length?st.rounds[st.rounds.length-1].n:1;
+function rmSummary(st){
+  const all=st.rounds.map(r=>rmCalc(st,r.n)),open=all.filter(x=>x.A>=0.005),c=open.length?open[open.length-1]:all[all.length-1];
+  return 'Round '+c.n+' · '+(c.owes.length?c.owes.map(o=>rmOweText(st,o)).join(', '):(c.line||'Nothing yet'));
+}
+const rmDay=ts=>new Date(ts).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const rmTime=ts=>new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const RMCOL=['#e0a020','#7fb2ff','#e07b9a','#4fc3a1','#c08be0','#e08a4f'];
+const rmCol=mid=>{let h=0;for(let i=0;i<mid.length;i++)h=(h*31+mid.charCodeAt(i))>>>0;return RMCOL[h%RMCOL.length];};
+const rmDots='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>';
+function rmLineRow(st,l){
+  const nm=rmNm(st,l.who),inn=l.kind==='in';
+  const t=inn?'From '+nm:(l.place||'Spent');
+  let s=inn?('Via '+(l.medium||'cash')+' · '+rmDay(l.ts)):('Spent by '+nm+(l.medium?' · '+l.medium:'')+' · '+rmDay(l.ts));
+  if(l.reason)s+=' · '+l.reason;
+  const x=l.x?'<div class="rmx">Cancelled by '+esc(rmWho(st,l.xb))+(l.xr?': '+esc(l.xr):'')+'</div>':'';
+  return '<button type="button" class="rml'+(l.x?' x':'')+'" data-rml="'+esc(l.id)+'"><span class="rmlt"><b>'+esc(t)+'</b><small>'+esc(s)+'</small>'+x+'</span><span class="rma '+(inn?'in':'out')+'">'+(inn?'+ ':'− ')+money(l.amount)+'</span></button>';
+}
+function rmMainHtml(st){
+  const rn=st.rounds.map(r=>r.n),lat=rmLatest(st),cur=rmRound&&rn.includes(rmRound)?rmRound:lat,c=rmCalc(st,cur),lg=v=>money(v).length>8?' lg':'';
+  let h='<div class="rmtop"><button type="button" class="link" data-rm="back">‹ Spaces</button><button type="button" class="rmdots" data-rm="menu" aria-label="More options">'+rmDots+'</button></div>';
+  h+='<h2 class="rmtitle">'+esc(st.title)+'</h2>'+(st.subtitle?'<div class="rmsub">'+esc(st.subtitle)+'</div>':'');
+  if(st.descr)h+='<div class="rmdesc">'+esc(st.descr)+'</div>';
+  if(rmStale)h+='<div class="rmoff">Showing the last copy. Can’t reach the internet right now.</div>';
+  h+='<div class="rmrh">ROUND '+cur+'</div>';
+  if(rn.length>1)h+='<div class="rmrs">'+rn.map(n=>'<button type="button" class="chip'+(n===cur?' on':'')+'" data-rmr="'+n+'">Round '+n+'</button>').join('')+'</div>';
+  h+='<div class="rmcards"><div class="rmc"><span class="k">Money in</span><b class="v in'+lg(c.inn)+'">'+money(c.inn)+'</b><span class="s">'+(c.givers.length?esc(c.givers.map(g=>rmNm(st,g)).join(', '))+(c.media.length?'<br>via '+esc(c.media.join(', ')):''):'Nothing yet')+'</span></div>'
+   +'<div class="rmc"><span class="k">Money out</span><b class="v out'+lg(c.out)+'">'+money(c.out)+'</b><span class="s">'+(c.spenders.length?esc(c.spenders.map(g=>rmNm(st,g)).join(', ')):'Nothing yet')+'</span></div>'
+   +'<div class="rmc rmb'+(c.A>=0.005?' hot':'')+'"><span class="k">Balance</span><b class="v'+lg(c.A)+'">'+money(c.A)+'</b><span class="s">'+(c.owes.length?esc(c.owes.map(o=>rmOweText(st,o)).join('. ')):esc(c.line||'Nothing yet'))+'</span></div></div>';
+  const old=st.rounds.filter(r=>r.n<cur).map(r=>rmCalc(st,r.n)).filter(x=>x.A>=0.005);
+  if(old.length)h+='<div class="rmold">'+old.map(x=>'Round '+x.n+' is not settled: '+esc(x.owes.length?x.owes.map(o=>rmOweText(st,o)).join(', '):x.line)+'.').join('<br>')+'</div>';
+  const ls=st.lines.filter(l=>l.round===cur).sort((a,b)=>a.ts-b.ts||(a.id<b.id?-1:1));
+  h+='<div class="rmls">'+(ls.length?ls.map(l=>rmLineRow(st,l)).join(''):'<div class="shemp">Nothing in Round '+cur+' yet.</div>')+'</div>';
+  if(rmCan(st,'edit')&&cur===lat){
+    h+='<div class="rmbtns"><button type="button" class="btn rmin" data-rma="in">+ Money in</button><button type="button" class="btn rmout" data-rma="out">− Money out</button></div>';
+    h+='<button type="button" class="btn" data-rmn="1">Start Round '+(lat+1)+'</button>';
+  }else if(!rmCan(st,'edit'))h+='<div class="shnote">You have '+esc(rmPermWord(st.me.perm).toLowerCase())+' access. '+(st.me.perm==='comment'?'You can use the chat.':'You can look, but not add.')+'</div>';
+  else h+='<button type="button" class="btn" data-rmr="'+lat+'">Go to Round '+lat+' to add</button>';
+  return h;
+}
+function renderRoom(el){
+  const st=rmGet(curRm);if(!st){curRm=null;return;}
+  const wide=rmWide();
+  el.innerHTML='<div class="rmgrid"><div id="rm-main">'+rmMainHtml(st)+'</div>'+(wide?'<div id="rm-side"></div>':'')+'</div>';
+  if(wide){rmChatMount($('#rm-side'),false);}
+  else if(rmChatOn)rmChatOpenOverlay();
+}
+function rmRerenderMain(){
+  const st=rmGet(curRm),m=$('#rm-main');if(!st||!m)return;
+  m.innerHTML=rmMainHtml(st);
+  if(rmChatOn&&$('#rm-chat'))rmChatHead();
+}
+/* ---------- opening, loading, polling ---------- */
+async function rmOpen(id){
+  curRm=id;rmRound=0;rmMsgs=[];rmLast=0;rmChatOn=false;rmPend=[];rmLink=null;rmStale=false;
+  renderShared();window.scrollTo(0,0);rmStart();
+  rmRefresh(true);
+}
+async function rmRefresh(first){
+  const id=curRm;if(!id)return;
+  try{
+    const st=await sbRpc('rm_state',{p_id:id});
+    const was=rmStale;rmStale=false;
+    const h=spHash(st);
+    if(curRm!==id)return;
+    if(h!==rmHash||was||first){rmHash=h;rmPut(st);rmRerenderMain();if(rmChatOn||rmWide())rmChatRefreshCards();}
+  }catch(e){
+    const m=String(e&&e.message||'');
+    if(/not_member/.test(m)){rooms=rooms.filter(r=>r.id!==id);rmSave();curRm=null;rmStop();renderShared();toast('You are no longer in that space');return;}
+    if(spOffline(e)&&!rmStale&&curRm===id){rmStale=true;rmRerenderMain();}
+  }
+}
+function rmStart(){rmStop();rmTick=0;rmTimer=setInterval(rmPoll,4000);}
+function rmStop(){if(rmTimer){clearInterval(rmTimer);rmTimer=null;}}
+async function rmPoll(){
+  if(document.hidden)return;
+  const b=$('#sharedBody');
+  if(!curRm||!b||!b.offsetParent){rmStop();return;}
+  rmTick++;
+  if(rmChatOn||rmWide())rmPollMsgs();
+  if(rmTick%2===0)rmRefresh(false);
+}
+async function rmPollMsgs(){
+  const id=curRm;if(!id)return;
+  try{
+    const a=await sbRpc('rm_msgs',{p_id:id,p_since:rmLast});
+    if(curRm!==id||!a||!a.length)return;
+    rmMsgs=rmMsgs.concat(a.filter(m=>!rmMsgs.some(x=>x.id===m.id)));rmLast=rmMsgs.length?rmMsgs[rmMsgs.length-1].id:rmLast;
+    rmChatRender();
+  }catch(e){}
+}
+async function rmLoadList(){
+  if(!sbs||isGuest()&&!rooms.length)return;
+  try{
+    const mine=await sbRpc('rm_mine');
+    let ch=false;
+    for(const m of mine){if(!rooms.some(r=>r.id===m.id)){try{rooms.push(await sbRpc('rm_state',{p_id:m.id}));ch=true;}catch(e){}}}
+    const ids=mine.map(m=>m.id),n=rooms.length;
+    rooms=rooms.filter(r=>ids.includes(r.id));if(rooms.length!==n)ch=true;
+    if(ch){rmSave();if(!curRm&&!curSp&&$('#sharedBody')&&$('#sharedBody').classList.contains('splist'))renderShared();}
+  }catch(e){}
+}
+/* ---------- creating ---------- */
+function rmNeedPlan(){
+  const s=openSheet('<h2>Regular spaces are part of Twimali Long</h2><div class="muted">A regular space lives online, so you and the other person can both add to it, see the balance and chat. Setting one up is part of Twimali Long. The people you invite do not need a plan.</div><button class="btn pri" id="rp-go">See Twimali Long</button><button class="btn" id="rp-x">Not now</button>');
+  s.querySelector('#rp-x').onclick=closeSheet;s.querySelector('#rp-go').onclick=()=>{closeSheet();openPayments();};
+}
+function rmAskKind(onceFn){
+  const s=openSheet('<h2>One time, or regular?</h2><div class="muted" style="margin-bottom:8px">Is this money for one thing, or will it keep happening with this person?</div>'
+   +'<button type="button" class="tycard" data-k="once"><b>One time thing</b><span>Money for one purpose. It stays on this phone.</span></button>'
+   +'<button type="button" class="tycard" data-k="reg"><b>Regular, with this person</b><span>A space that lives online, with Rounds, a chat and a balance you both see. Part of Twimali Long.</span></button>'
+   +'<button class="btn" id="rk-x">Back</button>');
+  s.querySelector('#rk-x').onclick=closeSheet;
+  s.onclick=e=>{const c=e.target.closest('[data-k]');if(!c)return;if(c.dataset.k==='once')onceFn();else{if(!planActive())rmNeedPlan();else rmCreateSheet();}};
+}
+function rmCreateSheet(){
+  const s=openSheet('<h2>Name your space</h2>'
+   +'<label for="rc-t">Title</label><input id="rc-t" maxlength="80" autocomplete="off" placeholder="Shopping with Marcus">'
+   +'<label for="rc-s">Subtitle (optional)</label><input id="rc-s" maxlength="120" autocomplete="off" placeholder="Weekly groceries and deliveries">'
+   +'<label for="rc-d">Description (optional)</label><textarea id="rc-d" maxlength="1000" placeholder="Marcus sends money each week. I shop, keep the receipts, and we settle what is left every Friday."></textarea>'
+   +'<label for="rc-n">Your name in this space</label><input id="rc-n" maxlength="40" autocomplete="off" placeholder="Rhoda">'
+   +'<div class="rmdesc" style="margin-top:12px">You can change the title, subtitle and description later. Only the title is needed. It starts with <b>Round 1</b>.</div>'
+   +'<div class="ferr" id="rc-e" hidden></div><button class="btn pri" id="rc-s2">Create the space</button><button class="btn" id="rc-x">Back</button>');
+  const er=m=>{const x=s.querySelector('#rc-e');x.textContent=m;x.hidden=false;};
+  s.querySelector('#rc-x').onclick=closeSheet;
+  s.querySelector('#rc-s2').onclick=async function(){
+    const t=s.querySelector('#rc-t').value.trim();
+    if(!t)return er('Give the space a title.');
+    this.disabled=true;this.textContent='Creating…';
+    try{
+      const st=await sbRpc('rm_create',{p_id:'r'+uid()+uid().slice(0,6),p_title:t,p_sub:s.querySelector('#rc-s').value.trim(),p_desc:s.querySelector('#rc-d').value.trim(),p_cur:CUR,p_name:s.querySelector('#rc-n').value.trim()||'Me'});
+      rmPut(st);closeSheet();showPage('shared');rmOpen(st.id);toast('Your space is ready. Round 1 has started');
+    }catch(e){this.disabled=false;this.textContent='Create the space';if(/plan_needed/.test(String(e.message))){closeSheet();rmNeedPlan();return;}er(rmErr(e));}
+  };
+}
+function rmEditSheet(st){
+  const s=openSheet('<h2>Title and description</h2><label for="re-t">Title</label><input id="re-t" maxlength="80" autocomplete="off" value="'+esc(st.title)+'"><label for="re-s">Subtitle (optional)</label><input id="re-s" maxlength="120" autocomplete="off" value="'+esc(st.subtitle)+'"><label for="re-d">Description (optional)</label><textarea id="re-d" maxlength="1000">'+esc(st.descr)+'</textarea><div class="ferr" id="re-e" hidden></div><button class="btn pri" id="re-ok">Save</button><button class="btn" id="re-x">Cancel</button>');
+  s.querySelector('#re-x').onclick=closeSheet;
+  s.querySelector('#re-ok').onclick=async function(){
+    const er=m=>{const x=s.querySelector('#re-e');x.textContent=m;x.hidden=false;};
+    const t=s.querySelector('#re-t').value.trim();if(!t)return er('Give the space a title.');
+    this.disabled=true;
+    try{const n=await sbRpc('rm_edit_meta',{p_id:st.id,p_title:t,p_sub:s.querySelector('#re-s').value.trim(),p_desc:s.querySelector('#re-d').value.trim()});rmPut(n);rmHash=spHash(n);closeSheet();rmRerenderMain();toast('Saved');}
+    catch(e){this.disabled=false;er(rmErr(e));}
+  };
+}
+/* ---------- adding, looking at, cancelling a line ---------- */
+function rmChips(id,list,cur){return '<div class="chips" id="'+id+'">'+list.map(x=>'<button type="button" class="chip'+(x.v===cur?' on':'')+'" data-v="'+esc(x.v)+'">'+esc(x.t)+'</button>').join('')+'</div>';}
+function rmPick(root,id,fn){const b=root.querySelector(id);b.onclick=e=>{const c=e.target.closest('[data-v]');if(!c)return;fn(c.dataset.v);b.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));};}
+function rmAddSheet(st,kind){
+  const inn=kind==='in',me=st.me.mid,mem=st.members.map(m=>({v:m.mid,t:m.mid===me?m.name+' (you)':m.name}));
+  let who=inn?(st.members.find(m=>m.mid!==me)||{mid:me}).mid:me,med=defMed();
+  const cur=rmRound&&st.rounds.some(r=>r.n===rmRound)?rmRound:rmLatest(st);
+  const s=openSheet('<h2>'+(inn?'Money in':'Money out')+' · Round '+cur+'</h2>'
+   +'<label>'+(inn?'Who gave it?':'Who spent it?')+'</label>'+rmChips('ra-w',mem,who)
+   +'<label for="rm-a">Amount ('+esc(st.cur||CUR)+')</label><input id="rm-a" inputmode="decimal" autocomplete="off" placeholder="'+(inn?'3,000':'1,500')+'">'
+   +(inn?'<label>Through what medium?</label>':'<label for="ra-p">Spent where?</label><input id="ra-p" maxlength="80" autocomplete="off" placeholder="Naivas"><label>Paid with</label>')+rmChips('ra-m',MEDIA_UI.map(x=>({v:x,t:x})),med)
+   +'<label for="ra-r">'+(inn?'What is it for? (optional)':'What was it for? (optional)')+'</label><textarea id="ra-r" maxlength="300" placeholder="'+(inn?'Money for this week':'Vegetables and fruit')+'"></textarea>'
+   +'<div class="ferr" id="ra-e" hidden></div><button class="btn pri" id="ra-s">Save</button><button class="btn" id="ra-x">Cancel</button>');
+  rmPick(s,'#ra-w',v=>{who=v;});rmPick(s,'#ra-m',v=>{med=v;});
+  s.querySelector('#ra-x').onclick=closeSheet;
+  s.querySelector('#ra-s').onclick=async function(){
+    const er=m=>{const x=s.querySelector('#ra-e');x.textContent=m;x.hidden=false;};
+    const a=evalExpr(s.querySelector('#rm-a').value.trim());
+    if(!(a>0))return er('Enter an amount above zero.');
+    this.disabled=true;this.textContent='Saving…';
+    try{
+      const n=await sbRpc('rm_add_line',{p_id:st.id,p_line:{id:uid()+uid().slice(0,4),kind,amount:a,who,medium:med,place:inn?'':(s.querySelector('#ra-p').value.trim()),reason:s.querySelector('#ra-r').value.trim(),ts:Date.now(),round:cur}});
+      rmPut(n);rmHash=spHash(n);closeSheet();rmRerenderMain();rmChatRefreshCards();toast(inn?'Money in saved':'Money out saved');
+    }catch(e){this.disabled=false;this.textContent='Save';er(rmErr(e));}
+  };
+}
+function rmLineSheet(st,l){
+  const mine=l.by===st.me.mid&&rmCan(st,'edit')&&!l.x,inn=l.kind==='in';
+  const row=(a,b)=>b?'<div class="row"><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>':'';
+  const s=openSheet('<h2>'+(inn?'Money in':'Money out')+'</h2><div class="rmbig '+(inn?'in':'out')+(l.x?' x':'')+'">'+(inn?'+ ':'− ')+esc(st.cur||CUR)+' '+money(l.amount)+'</div>'
+   +(l.x?'<div class="rmcx"><b>Cancelled by '+esc(rmWho(st,l.xb))+'</b>'+(l.xr?'<br>'+esc(l.xr):'')+'<br><small>It stays here so everyone can see it. It is not counted.</small></div>':'')
+   +'<div class="rmrows">'+row(inn?'From':'Spent by',rmNm(st,l.who))+row('Round','Round '+l.round)+row(inn?'Medium':'Paid with',l.medium)+row('Where',inn?'':l.place)+row('What for',l.reason)+row('When',rmDay(l.ts)+' · '+rmTime(l.ts))+row('Added by',rmWho(st,l.by))+'</div>'
+   +'<div id="rl-x" hidden><label for="rl-r">Why is it cancelled?</label><textarea id="rl-r" maxlength="200" placeholder="Typed twice"></textarea><div class="ferr" id="rl-e" hidden></div><button class="btn rmcan" id="rl-ok">Cancel this entry</button></div>'
+   +(rmCan(st,'chat')?'<button class="btn" id="rl-c">Talk about it in the chat</button>':'')
+   +(mine?'<button class="btn" id="rl-go">Cancel this entry…</button><div class="shnote">Nobody can change what someone else added. You can cancel your own. It stays visible, marked as cancelled.</div>':(l.x?'':'<div class="shnote">Only '+esc(rmWho(st,l.by)===('You')?'you':rmNm(st,l.by))+' can cancel this entry.</div>'))
+   +'<button class="btn" id="rl-close">Close</button>');
+  s.querySelector('#rl-close').onclick=closeSheet;
+  const c=s.querySelector('#rl-c');if(c)c.onclick=()=>{rmLink=l.id;closeSheet();rmChatShow();};
+  const go=s.querySelector('#rl-go');if(go)go.onclick=()=>{s.querySelector('#rl-x').hidden=false;go.hidden=true;s.querySelector('#rl-r').focus();};
+  const ok=s.querySelector('#rl-ok');
+  if(ok)ok.onclick=async function(){
+    const r=s.querySelector('#rl-r').value.trim(),e=s.querySelector('#rl-e');
+    if(!r){e.textContent='Say why it is cancelled.';e.hidden=false;return;}
+    this.disabled=true;
+    try{const n=await sbRpc('rm_cancel_line',{p_id:st.id,p_line:l.id,p_reason:r});rmPut(n);rmHash=spHash(n);closeSheet();rmRerenderMain();rmChatRefreshCards();toast('Cancelled. It stays visible');}
+    catch(x){this.disabled=false;e.textContent=rmErr(x);e.hidden=false;}
+  };
+}
+function rmStartRound(st){
+  const n=rmLatest(st)+1;
+  const s=openSheet('<h2>Start Round '+n+'?</h2><div class="muted">Round '+(n-1)+' stays as a record. New money in and out goes to Round '+n+'.</div><div class="ferr" id="rs-e" hidden></div><button class="btn pri" id="rs-ok">Start Round '+n+'</button><button class="btn" id="rs-x">Cancel</button>');
+  s.querySelector('#rs-x').onclick=closeSheet;
+  s.querySelector('#rs-ok').onclick=async function(){
+    this.disabled=true;
+    try{const x=await sbRpc('rm_start_round',{p_id:st.id});rmPut(x);rmHash=spHash(x);rmRound=0;closeSheet();rmRerenderMain();toast('Round '+n+' started');}
+    catch(e){this.disabled=false;const q=s.querySelector('#rs-e');q.textContent=rmErr(e);q.hidden=false;}
+  };
+}
+/* ---------- the three dots ---------- */
+function rmMenu(st){
+  const it=(k,t,d)=>'<button type="button" class="tycard" data-k="'+k+'"><b>'+t+'</b><span>'+d+'</span></button>';
+  const s=openSheet('<h2>'+esc(st.title)+'</h2>'
+   +(rmWide()?'':it('chat','Chat','Talk about the money, share receipt photos'))+it('calc','Calculator','Quick sums')+it('people','People',rmCan(st,'owner')?'Who is in, and what each person can do':'Who is in this space')+it('export','Export','Copy, share or download the record')
+   +(rmCan(st,'owner')?it('edit','Title and description','Change the name of this space'):'')+'<button class="btn" id="rmn-x">Close</button>');
+  s.querySelector('#rmn-x').onclick=closeSheet;
+  s.onclick=e=>{const c=e.target.closest('[data-k]');if(!c)return;const k=c.dataset.k;closeSheet();
+    if(k==='chat')rmChatShow();else if(k==='calc')openCalc();else if(k==='people')rmPeople(st.id);else if(k==='export')rmExport(st);else if(k==='edit')rmEditSheet(st);};
+}
+async function rmShareLink(st,name,code){
+  const url=rmLink_(code),txt=name+', I have shared “'+st.title+'” with you on Twimali. Open this link on your phone: '+url;
+  try{if(navigator.share){await navigator.share({title:'Twimali',text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  if(await copyText(txt))toast('Link copied. Paste it in WhatsApp or a message');else toast('Couldn’t copy. Press and hold the link to copy it');
+}
+async function rmPeople(id){
+  const st=rmGet(id);if(!st)return;
+  const own=rmCan(st,'owner');
+  const s=openSheet('<h2>People</h2><div class="muted" id="rp-l">'+(own?'Loading…':'')+'</div>');
+  let links=[];
+  if(own){try{links=await sbRpc('rm_links',{p_id:id});}catch(e){s.querySelector('#rp-l').textContent=rmErr(e);}}
+  const draw=()=>{
+    const cur=rmGet(id)||st;
+    s.innerHTML='<h2>People</h2>'
+     +'<div class="rmpp"><div class="rmpn"><b>'+esc(rmNm(cur,'o'))+(cur.me.mid==='o'?' (you)':'')+'</b><small>Owner · can do everything</small></div></div>'
+     +cur.members.filter(m=>m.mid!=='o').map(m=>{const l=links.find(x=>x.mid===m.mid);
+       return '<div class="rmpp"><div class="rmpn"><b>'+esc(m.name)+(m.mid===cur.me.mid?' (you)':'')+'</b><small>'+(m.claimed?'Joined':'Not joined yet')+'</small></div>'
+        +(own?'<div class="chips rmpc" data-pm="'+esc(m.mid)+'">'+['view','comment','edit'].map(p=>'<button type="button" class="chip'+(m.perm===p?' on':'')+'" data-pp="'+p+'">'+rmPermWord(p)+'</button>').join('')+'</div>'
+          +(l?'<div class="rmpb"><button type="button" class="btn" data-pl="'+esc(m.mid)+'">'+(m.claimed?'Share link again':'Send link')+'</button><button type="button" class="btn" data-pr="'+esc(m.mid)+'">New link</button></div>':''):'<div class="rmpr">'+rmPermWord(m.perm)+'</div>')+'</div>';}).join('')
+     +(own?'<div class="rmpp"><b>Invite someone</b><label for="ri-n">Name</label><input id="ri-n" maxlength="40" autocomplete="off" placeholder="Marcus"><label>What can they do?</label>'+rmChips('ri-p',[{v:'view',t:'View'},{v:'comment',t:'Comment'},{v:'edit',t:'Edit'}],'edit')
+       +'<div class="shnote">View: look only. Comment: look and chat. Edit: also add money in and out, cancel their own entries and start Rounds. Nobody can change anyone else’s entries.</div><div class="ferr" id="ri-e" hidden></div><button class="btn pri" id="ri-ok">Make a link</button></div>':'')
+     +'<div class="ferr" id="rp-e" hidden></div>'
+     +(own?'<button class="btn" id="rp-del">Delete this space for everyone…</button>':'<button class="btn" id="rp-lv">Leave this space…</button>')+'<button class="btn" id="rp-x">Close</button>';
+    s.querySelector('#rp-x').onclick=closeSheet;
+    const er=m=>{const x=s.querySelector('#rp-e');x.textContent=m;x.hidden=false;};
+    let perm='edit';if(own)rmPick(s,'#ri-p',v=>{perm=v;});
+    s.querySelectorAll('.rmpc').forEach(box=>box.onclick=async e=>{const c=e.target.closest('[data-pp]');if(!c)return;
+      try{const n=await sbRpc('rm_set_perm',{p_id:id,p_mid:box.dataset.pm,p_perm:c.dataset.pp});rmPut(n);rmHash=spHash(n);draw();rmRerenderMain();}catch(x){er(rmErr(x));}});
+    s.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{const m=cur.members.find(x=>x.mid===b.dataset.pl),l=links.find(x=>x.mid===b.dataset.pl);if(m&&l)rmShareLink(cur,m.name,l.code);});
+    s.querySelectorAll('[data-pr]').forEach(b=>{let armed=false;b.onclick=async()=>{if(!armed){armed=true;b.textContent='Tap again. The old link stops working';return;}
+      try{const code=await sbRpc('rm_reset_link',{p_id:id,p_mid:b.dataset.pr});const l=links.find(x=>x.mid===b.dataset.pr);if(l){l.code=code;l.claimed=false;}const n=await sbRpc('rm_state',{p_id:id});rmPut(n);draw();toast('New link made');}catch(x){er(rmErr(x));}};});
+    const ok=s.querySelector('#ri-ok');
+    if(ok)ok.onclick=async function(){
+      const nm=s.querySelector('#ri-n').value.trim(),e=s.querySelector('#ri-e');
+      if(!nm){e.textContent='Type the person’s name.';e.hidden=false;return;}
+      this.disabled=true;
+      try{const r=await sbRpc('rm_invite',{p_id:id,p_name:nm,p_perm:perm});links=await sbRpc('rm_links',{p_id:id});const n=await sbRpc('rm_state',{p_id:id});rmPut(n);draw();rmRerenderMain();rmShareLink(n,nm,r.code);}
+      catch(x){this.disabled=false;e.textContent=rmErr(x);e.hidden=false;}
+    };
+    const del=s.querySelector('#rp-del');
+    if(del){let a=false;del.onclick=async()=>{if(!a){a=true;del.textContent='Tap again. Everything in it is deleted for everyone';return;}
+      try{await sbRpc('rm_delete_space',{p_id:id});rooms=rooms.filter(r=>r.id!==id);rmSave();curRm=null;rmStop();rmChatOn=false;closeSheet();document.querySelectorAll('.rmchatov').forEach(n=>n.remove());renderShared();toast('Space deleted');}catch(x){er(rmErr(x));}};}
+    const lv=s.querySelector('#rp-lv');
+    if(lv){let a=false;lv.onclick=async()=>{if(!a){a=true;lv.textContent='Tap again to leave. The link still works if you want to come back';return;}
+      try{await sbRpc('rm_leave',{p_id:id});rooms=rooms.filter(r=>r.id!==id);rmSave();curRm=null;rmStop();rmChatOn=false;closeSheet();document.querySelectorAll('.rmchatov').forEach(n=>n.remove());renderShared();toast('You left the space');}catch(x){er(rmErr(x));}};}
+  };
+  draw();
+}
+/* ---------- export ---------- */
+function rmCsv(st){
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const rows=[['Round','Date','Time','Type','Amount','Who','Medium','Where','What for','Status','Cancelled by','Cancel reason']];
+  st.lines.slice().sort((a,b)=>a.round-b.round||a.ts-b.ts).forEach(l=>rows.push([l.round,new Date(l.ts).toLocaleDateString('en-GB'),rmTime(l.ts),l.kind==='in'?'Money in':'Money out',Number(l.amount).toFixed(2),rmNm(st,l.who),l.medium,l.place,l.reason,l.x?'Cancelled':'Counted',l.x?rmNm(st,l.xb):'',l.x?l.xr:'']));
+  return '\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n');
+}
+function rmText(st){
+  let t=st.title+(st.subtitle?'\n'+st.subtitle:'')+'\n';
+  st.rounds.forEach(r=>{const c=rmCalc(st,r.n);t+='\nRound '+r.n+'\nMoney in '+money(c.inn)+', money out '+money(c.out)+'. '+(c.owes.length?c.owes.map(o=>rmOweText(st,o)).join(', '):(c.line||'Nothing yet'))+'.\n';
+    st.lines.filter(l=>l.round===r.n).sort((a,b)=>a.ts-b.ts).forEach(l=>{t+=(l.kind==='in'?'+ ':'− ')+money(l.amount)+'  '+(l.kind==='in'?'From '+rmNm(st,l.who):(l.place||'Spent')+' (by '+rmNm(st,l.who)+')')+'  '+rmDay(l.ts)+(l.reason?'  '+l.reason:'')+(l.x?'  [CANCELLED by '+rmNm(st,l.xb)+(l.xr?': '+l.xr:'')+']':'')+'\n';});});
+  return t;
+}
+function rmExport(st){
+  const s=openSheet('<h2>Export</h2><div class="muted">Everything in this space, every Round. Cancelled entries are marked.</div><button class="btn pri" id="rx-s">Share or copy as text</button><button class="btn" id="rx-c">Download a spreadsheet (.csv)</button><button class="btn" id="rx-x">Close</button>');
+  s.querySelector('#rx-x').onclick=closeSheet;
+  s.querySelector('#rx-s').onclick=async()=>{const t=rmText(st);try{if(navigator.share){await navigator.share({title:st.title,text:t});return;}}catch(e){if(e&&e.name==='AbortError')return;}toast(await copyText(t)?'Copied':'Couldn’t copy');};
+  s.querySelector('#rx-c').onclick=()=>{const b=new Blob([rmCsv(st)],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=(st.title.replace(/[^A-Za-z0-9 ._-]/g,'').trim()||'space')+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Spreadsheet saved');};
+}
+/* ---------- chat ---------- */
+function rmChatShow(){
+  if(!curRm)return;
+  if(rmWide()){const m=$('#rm-chat');if(m){const i=m.querySelector('#rm-in');if(i)i.focus();}return;}
+  rmChatOn=true;rmChatOpenOverlay();
+}
+function rmChatOpenOverlay(){
+  document.querySelectorAll('.rmchatov').forEach(n=>n.remove());
+  const ov=document.createElement('div');ov.className='rmchatov';document.body.appendChild(ov);
+  document.body.classList.add('lock');
+  rmChatMount(ov,true);
+}
+function rmChatClose(){document.querySelectorAll('.rmchatov').forEach(n=>n.remove());document.body.classList.remove('lock');rmChatOn=false;}
+function rmChatHead(){const st=rmGet(curRm),h=$('#rm-chat .rmch');if(!st||!h)return;const np=st.members.filter(m=>m.claimed||m.mid==='o').length;h.querySelector('small').textContent=st.title+' · '+np+(np===1?' person':' people');}
+async function rmChatMount(box,overlay){
+  const st=rmGet(curRm);if(!st)return;
+  box.innerHTML='<div class="rmchat" id="rm-chat"><div class="rmch"><div><b>Chat</b><small></small></div>'+(overlay?'<button type="button" class="link" data-rc="back">Back</button>':'')+'</div><div class="rmmsgs" id="rm-msgs"></div><div id="rm-tray"></div>'
+   +(rmCan(st,'chat')?'<div class="rmcomp"><button type="button" class="rmplus" data-rc="plus" aria-label="Attach">+</button><textarea id="rm-in" rows="1" maxlength="2000" placeholder="Write a message"></textarea><button type="button" class="rmsend" data-rc="send" aria-label="Send">➤</button></div>':'<div class="shnote" style="margin:8px 4px">You have view access. You can read the chat but not write in it.</div>')+'</div>';
+  box.onclick=rmChatClick;
+  const ta=box.querySelector('#rm-in');
+  if(ta){ta.oninput=()=>{ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px';};}
+  rmChatHead();rmTrayDraw();rmChatRender(true);
+  if(!rmMsgs.length){rmLast=0;await rmPollMsgs();}
+}
+function rmChatRefreshCards(){if($('#rm-msgs'))rmChatRender();}
+function rmMsgHtml(st,m,day){
+  const mine=m.by===st.me.mid,l=m.line?st.lines.find(x=>x.id===m.line):null;
+  let h=day?'<div class="rmday">'+esc(day)+'</div>':'';
+  h+='<div class="rmm '+(mine?'me':'ot')+'">'+(mine?'':'<span class="rmav" style="background:'+rmCol(m.by)+'">'+esc((rmNm(st,m.by)||'?').charAt(0).toUpperCase())+'</span>')
+   +'<div class="rmbub">'+(mine?'':'<b class="rmnm" style="color:'+rmCol(m.by)+'">'+esc(rmNm(st,m.by))+'</b>');
+  if(l)h+='<button type="button" class="rmcard'+(l.x?' x':'')+'" data-rml="'+esc(l.id)+'"><span><b>'+esc(l.kind==='in'?'From '+rmNm(st,l.who):(l.place||'Spent'))+'</b><small>'+esc((l.kind==='in'?'Money in':'Added by '+rmNm(st,l.by))+(l.medium?' · '+l.medium:'')+(l.x?' · Cancelled':''))+'</small></span><span class="rma '+(l.kind==='in'?'in':'out')+'">'+(l.kind==='in'?'+ ':'− ')+money(l.amount)+'</span></button>';
+  else if(m.line)h+='<div class="rmcard x"><small>An entry that is no longer here</small></div>';
+  if(m.photos&&m.photos.length)h+='<div class="rmph">'+m.photos.map(p=>'<button type="button" class="rmth" data-ph="'+esc(p)+'" aria-label="Open photo"></button>').join('')+'</div>';
+  if(m.body)h+='<div class="rmtx">'+esc(m.body)+'</div>';
+  return h+'<span class="rmtm">'+rmTime(m.ts)+(mine?' ✓':'')+'</span></div></div>';
+}
+function rmChatRender(scrollEnd){
+  const st=rmGet(curRm),box=$('#rm-msgs');if(!st||!box)return;
+  const near=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+  let last='',h='';
+  rmMsgs.forEach(m=>{const d=rmDay(m.ts);h+=rmMsgHtml(st,m,d!==last?d:'');last=d;});
+  box.innerHTML=h||'<div class="shemp" style="text-align:center">No messages yet. Say hello, or share a receipt.</div>';
+  box.querySelectorAll('.rmth').forEach(b=>rmThumb(b));
+  if(scrollEnd||near)box.scrollTop=box.scrollHeight;
+}
+function rmThumb(b){
+  const pid=b.dataset.ph;
+  rmPhoto(pid).then(d=>{if(d)b.style.backgroundImage='url("'+d+'")';else b.classList.add('bad');});
+}
+async function rmPhoto(pid){
+  if(rmPh[pid])return rmPh[pid];
+  try{const d=await sbRpc('rm_photo_get',{p_id:curRm,p_pid:pid});if(typeof d==='string'&&d.indexOf('data:image/')===0){rmPh[pid]=d;return d;}}catch(e){}
+  return null;
+}
+function rmTrayDraw(){
+  const t=$('#rm-tray');if(!t)return;
+  const st=rmGet(curRm),l=rmLink&&st?st.lines.find(x=>x.id===rmLink):null;
+  let h='';
+  if(l)h+='<div class="rmtr"><span class="rmtl"><b>Entry: '+esc(l.kind==='in'?'From '+rmNm(st,l.who):(l.place||'Spent'))+'</b><small>'+(l.kind==='in'?'+ ':'− ')+money(l.amount)+'</small></span><button type="button" class="rmx2" data-rc="unlink" aria-label="Remove entry">✕</button></div>';
+  if(rmPend.length)h+='<div class="rmtr">'+rmPend.map((p,i)=>'<span class="rmpt" style="background-image:url(\''+p.data+'\')"><button type="button" data-rc="drop" data-i="'+i+'" aria-label="Remove photo">✕</button></span>').join('')+'<span class="rmtl"><small>'+rmPend.length+(rmPend.length===1?' photo':' photos')+' · made small to save space</small></span></div>';
+  t.innerHTML=h;
+}
+async function rmShrink(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('bad_photo'));i.src=url;});
+    const sc=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.max(1,Math.round(img.naturalWidth*sc)),h=Math.max(1,Math.round(img.naturalHeight*sc));
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);
+    let q=0.72,d=cv.toDataURL('image/jpeg',q);
+    while(d.length>300000&&q>0.35){q-=0.1;d=cv.toDataURL('image/jpeg',q);}
+    if(d.length>390000)throw new Error('photo_big');
+    return d;
+  }finally{URL.revokeObjectURL(url);}
+}
+function rmFileIn(cam){
+  const id=cam?'rm-f1':'rm-f2';let i=document.getElementById(id);
+  if(!i){i=document.createElement('input');i.type='file';i.id=id;i.accept='image/*';i.hidden=true;if(cam)i.setAttribute('capture','environment');else i.multiple=true;document.body.appendChild(i);
+    i.onchange=async()=>{const fs=[...i.files].slice(0,5-rmPend.length);i.value='';
+      for(const f of fs){try{rmPend.push({pid:'p'+uid()+uid().slice(0,4),data:await rmShrink(f)});}catch(e){toast(rmErr(e));}}
+      rmTrayDraw();};}
+  return i;
+}
+function rmLinkSheet(){
+  const st=rmGet(curRm);if(!st)return;
+  const ls=st.lines.slice().sort((a,b)=>b.ts-a.ts).slice(0,30);
+  const s=openSheet('<h2>Link an entry</h2><div class="muted">Choose the spend or money in you want to talk about.</div><div class="rmls">'+(ls.length?ls.map(l=>rmLineRow(st,l).replace('data-rml=','data-rpick=')).join(''):'<div class="shemp">No entries yet.</div>')+'</div><button class="btn" id="rk-x">Cancel</button>');
+  s.querySelector('#rk-x').onclick=closeSheet;
+  s.onclick=e=>{const b=e.target.closest('[data-rpick]');if(!b)return;rmLink=b.dataset.rpick;closeSheet();rmTrayDraw();};
+}
+async function rmChatClick(e){
+  const st=rmGet(curRm);if(!st)return;
+  const ph=e.target.closest('[data-ph]');
+  if(ph){const d=await rmPhoto(ph.dataset.ph);if(d){const s=openSheet('<img class="rmbigph" src="'+d+'" alt="Photo"><button class="btn" id="rv-x">Close</button>');s.querySelector('#rv-x').onclick=closeSheet;}return;}
+  const rl=e.target.closest('[data-rml]');if(rl){const l=st.lines.find(x=>x.id===rl.dataset.rml);if(l)rmLineSheet(st,l);return;}
+  const b=e.target.closest('[data-rc]');if(!b)return;
+  const a=b.dataset.rc;
+  if(a==='back'){rmChatClose();return;}
+  if(a==='unlink'){rmLink=null;rmTrayDraw();return;}
+  if(a==='drop'){rmPend.splice(+b.dataset.i,1);rmTrayDraw();return;}
+  if(a==='plus'){
+    const s=openSheet('<h2>Add to the chat</h2><button type="button" class="tycard" data-k="cam"><b>Camera</b><span>Take a photo now</span></button><button type="button" class="tycard" data-k="pic"><b>Photos</b><span>Choose up to 5</span></button><button type="button" class="tycard" data-k="lnk"><b>Link an entry</b><span>Point at a spend or money in</span></button><button class="btn" id="rp2-x">Cancel</button>');
+    s.querySelector('#rp2-x').onclick=closeSheet;
+    s.onclick=ev=>{const c=ev.target.closest('[data-k]');if(!c)return;const k=c.dataset.k;
+      if(k==='lnk'){rmLinkSheet();return;}
+      if(rmPend.length>=5){closeSheet();toast('Up to 5 photos at a time');return;}
+      closeSheet();rmFileIn(k==='cam').click();};
+    return;
+  }
+  if(a==='send')rmSend();
+}
+async function rmSend(){
+  if(rmBusy)return;
+  const st=rmGet(curRm),ta=$('#rm-in');if(!st||!ta)return;
+  const body=ta.value.trim();
+  if(!body&&!rmPend.length&&!rmLink)return;
+  rmBusy=true;const btn=$('#rm-chat [data-rc="send"]');if(btn)btn.disabled=true;
+  try{
+    const ids=[];
+    for(const p of rmPend){await sbRpc('rm_photo_put',{p_id:st.id,p_pid:p.pid,p_data:p.data});rmPh[p.pid]=p.data;ids.push(p.pid);}
+    const a=await sbRpc('rm_send',{p_id:st.id,p_body:body,p_line:rmLink,p_photos:ids});
+    ta.value='';ta.style.height='auto';rmPend=[];rmLink=null;rmTrayDraw();
+    rmMsgs=rmMsgs.concat((a||[]).filter(m=>!rmMsgs.some(x=>x.id===m.id)));rmLast=rmMsgs.length?rmMsgs[rmMsgs.length-1].id:rmLast;
+    rmChatRender(true);
+    rmPollMsgs();
+  }catch(e){toast(rmErr(e));}
+  finally{rmBusy=false;if(btn)btn.disabled=false;}
+}
+/* ---------- clicks in the room, and the list ---------- */
+function rmClick(e){
+  const st=rmGet(curRm);if(!st)return;
+  if(e.target.closest('#rm-side'))return;
+  const b=e.target.closest('[data-rm],[data-rmr],[data-rml],[data-rma],[data-rmn]');if(!b)return;
+  if(b.dataset.rm==='back'){curRm=null;rmStop();rmChatClose();renderShared();window.scrollTo(0,0);return;}
+  if(b.dataset.rm==='menu')return rmMenu(st);
+  if(b.dataset.rmr){rmRound=+b.dataset.rmr;rmRerenderMain();return;}
+  if(b.dataset.rml){const l=st.lines.find(x=>x.id===b.dataset.rml);if(l)rmLineSheet(st,l);return;}
+  if(b.dataset.rma&&rmCan(st,'edit'))return rmAddSheet(st,b.dataset.rma);
+  if(b.dataset.rmn&&rmCan(st,'edit'))return rmStartRound(st);
+}
+function rmCards(){
+  return rooms.map(st=>'<button type="button" class="spc rmcard1" data-rmo="'+esc(st.id)+'"><div class="t">'+esc(st.title)+'</div><div class="s">Regular · '+esc(st.me.mid==='o'?st.members.filter(m=>m.mid!=='o').map(m=>m.name).join(', ')||'Just you':'Shared by '+rmNm(st,'o'))+'</div><div class="s">'+esc(rmSummary(st))+'</div></button>').join('');
+}
+/* ---------- joining by link ---------- */
+async function rmJoinSheet(code){
+  const s=openSheet('<h2>Opening your page…</h2><div class="muted">Checking your link.</div>');
+  const bad=(t,m)=>{s.innerHTML='<h2>'+t+'</h2><div class="muted">'+esc(m)+'</div><button class="btn" id="jn-x">Close</button>';s.querySelector('#jn-x').onclick=closeSheet;};
+  let info;
+  try{info=await sbRpc('rm_peek',{p_code:code});}catch(e){return bad('Can’t open this link',rmErr(e));}
+  if(info.is_owner)return bad('This is your own space','This link is for someone else. Send it to the person it is meant for.');
+  if(info.used)return bad('This link was already used','It was opened on another phone. Ask '+info.owner_name+' for a new link.');
+  const fresh=freshDevice();
+  const can={edit:'add money in and out, cancel what you add, and chat',comment:'read everything and chat',view:'read everything'}[info.perm]||'read everything';
+  s.innerHTML='<h2>Hi '+esc(info.member_name)+'</h2><div class="muted">'+esc(info.owner_name)+' shared “'+esc(info.title)+'” with you. You can '+esc(can)+'. You see everything in it, and so does everyone else.</div><div class="ferr" id="jn-e" hidden></div><button class="btn pri" id="jn-j">Open the space</button><button class="btn" id="jn-x">Not now</button>';
+  s.querySelector('#jn-x').onclick=closeSheet;
+  s.querySelector('#jn-j').onclick=async function(){
+    const er=m=>{const x=s.querySelector('#jn-e');x.textContent=m;x.hidden=false;};
+    this.disabled=true;this.textContent='Opening…';
+    try{const st=await sbRpc('rm_join',{p_code:code});rmPut(st);if(fresh)setGuest();closeSheet();showPage('shared');rmOpen(st.id);}
+    catch(e){this.disabled=false;this.textContent='Open the space';er(rmErr(e));}
+  };
+}
+function rmCheckJoin(){
+  const m=(location.hash||'').match(/[#&]r=([0-9a-f]{16})/i);if(!m)return;
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  rmJoinSheet(m[1]);
+}
+matchMedia('(min-width:1000px)').addEventListener('change',()=>{if(curRm){rmChatClose();renderShared();}});
+
 function spCheckJoin(){
   const m=(location.hash||'').match(/[#&]j=([0-9a-f]{8,32})/i);if(!m)return;
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
   spJoinSheet(m[1]);
 }
-window.addEventListener('hashchange',()=>{spCheckJoin();spCheckRecover();});
+window.addEventListener('hashchange',()=>{spCheckJoin();rmCheckJoin();spCheckRecover();});
 /* ---- shared spending reaches Money Out ---- */
 function linkedFor(sp,i){
   const nm=id=>nmOf(sp,id),all=sp.members.map(m=>m.id);
@@ -3678,10 +4233,10 @@ const LKEY='wiw.loans.v1';
 let loans=[];
 function normLoan(x){
   if(!x||typeof x!=='object'||!x.id)return null;
-  const amount=Number(x.amount);if(!(amount>0))return null;
+  let amount=Number(x.amount);if(!(amount>0))return null;const fx0=Number(x.fee)>0?Number(x.fee):0;if(x.side==='lent'&&fx0>0&&!x.fi)amount+=fx0;
   const rate=Number(x.rate)>0?Math.min(1000,Number(x.rate)):0;
   const pays=(Array.isArray(x.pays)?x.pays:[]).filter(p=>p&&p.id&&Number(p.amount)>0&&isFinite(Number(p.ts))).slice(0,2000).map(p=>({id:String(p.id),amount:r2(Number(p.amount)),ts:Number(p.ts),note:String(p.note||'').slice(0,300),...(p.pf?{pf:true}:{}),...(p.msg?{msg:String(p.msg).slice(0,600)}:{}),...(p.mo?{mo:true}:{}),...(p.pl?{pl:String(p.pl).slice(0,80)}:{}),...(p.code?{code:String(p.code).slice(0,40)}:{}),...(Number(p.fee)>0?{fee:r2(Number(p.fee))}:{}),...(p.md&&MEDIA.includes(p.md)?{md:p.md}:{}),...(p.ur?{ur:true}:{})}));
-  return {id:String(x.id),side:x.side==='lent'?'lent':'borrowed',who:String(x.who||'').trim().slice(0,40)||'Someone',amount:r2(amount),why:String(x.why||'').slice(0,300),where:String(x.where||'').slice(0,80),medium:MEDIA.includes(x.medium)?x.medium:'M-Pesa',ts:isFinite(Number(x.ts))?Number(x.ts):Date.now(),due:/^\d{4}-\d{2}-\d{2}$/.test(x.due||'')?x.due:'',rate,mode:['once','month','year'].includes(x.mode)?x.mode:'once',pays,...(Number(x.fee)>0?{fee:r2(Number(x.fee))}:{}),...(x.pf?{pf:true}:{}),...(x.msg?{msg:String(x.msg).slice(0,600)}:{}),...(x.src?{src:String(x.src).slice(0,40)}:{})};
+  return {id:String(x.id),side:x.side==='lent'?'lent':'borrowed',who:String(x.who||'').trim().slice(0,40)||'Someone',amount:r2(amount),why:String(x.why||'').slice(0,300),where:String(x.where||'').slice(0,80),medium:MEDIA.includes(x.medium)?x.medium:'M-Pesa',ts:isFinite(Number(x.ts))?Number(x.ts):Date.now(),due:/^\d{4}-\d{2}-\d{2}$/.test(x.due||'')?x.due:'',rate,mode:['once','month','year'].includes(x.mode)?x.mode:'once',pays,...(Number(x.fee)>0?{fee:r2(Number(x.fee))}:{}),...(x.side==='lent'&&fx0>0?{fi:true}:{}),...(x.kind==='paid'?{kind:'paid'}:{}),...(x.pf?{pf:true}:{}),...(x.msg?{msg:String(x.msg).slice(0,600)}:{}),...(x.src?{src:String(x.src).slice(0,40)}:{})};
 }
 try{const a=JSON.parse(localStorage.getItem(LKEY)||'[]');if(Array.isArray(a))loans=a.map(normLoan).filter(Boolean);}catch(e){loans=[];}
 function lnMonths(a,b){const x=new Date(a),y=new Date(b);let m=(y.getFullYear()-x.getFullYear())*12+(y.getMonth()-x.getMonth());if(y.getDate()<x.getDate())m--;return Math.max(0,m);}
@@ -3704,7 +4259,7 @@ function lnPickable(exId){return loans.filter(l=>l.side==='borrowed'&&(lnCalc(l)
 function lnWant(){
   const want=new Map();
   for(const l of loans){
-    if(l.side==='lent')want.set('ln_'+l.id,{amount:l.amount,ts:l.ts,place:('Lent to '+l.who).slice(0,80),reason:l.why||('Loan to '+l.who),medium:l.medium,tag:'Lent',lid:l.id,fee:l.fee||0});
+    if(l.side==='lent'){const pd=l.kind==='paid';want.set('ln_'+l.id,{amount:r2(l.amount-(l.fee||0)),ts:l.ts,place:((pd?'Paid for ':'Lent to ')+l.who).slice(0,80),reason:l.why||(pd?'Paid for '+l.who:'Loan to '+l.who),medium:l.medium,tag:pd?'Paid for':'Lent',lid:l.id,fee:l.fee||0,lwho:pd?l.who:'',lwhere:pd?(l.where||''):''});}
     else{const cp=lnCalc(l).pays;for(const p of l.pays){const c=cp.find(x=>x.id===p.id)||{ip:0};
       if(p.mo)want.set('lp_'+p.id,{amount:p.amount,ts:p.ts,place:(p.pl||('Loan payment · '+l.who)).slice(0,80),reason:p.note||('Payment on the loan from '+l.who),medium:p.md||l.medium,tag:p.ur?'Returned':'Payment',lid:l.id,fee:p.fee||0,code:p.code||'',...((p.ur||lnHasSpend(l))?{bear:'covered',who:l.who.slice(0,60)}:{})});
       else if(c.ip>0)want.set('ln_'+p.id,{amount:c.ip,ts:p.ts,place:('Loan interest · '+l.who).slice(0,80),reason:'Interest on a loan from '+l.who+(l.why?' ('+l.why+')':''),medium:l.medium,tag:'Interest',lid:l.id});}}
@@ -3716,19 +4271,21 @@ function syncLoans(){
   for(const e of entries){
     if(String(e.id).startsWith('ln_')||String(e.id).startsWith('lp_')){
       const w=want.get(e.id);if(!w){ch=true;continue;}want.delete(e.id);
-      const v={amount:w.amount,ts:w.ts,place:w.place,medium:w.medium,lid:w.lid,ltag:w.tag,bear:w.bear||'mine',fee:w.fee||0,people:0,myShare:0,who:w.who||'',feeMine:!!w.fee,source:'loan',code:w.code||''};
+      const v={amount:w.amount,ts:w.ts,place:w.place,medium:w.medium,lid:w.lid,ltag:w.tag,bear:w.bear||'mine',fee:w.fee||0,people:0,myShare:0,who:w.who||'',feeMine:!!w.fee,source:'loan',code:w.code||'',lwho:w.lwho||'',lwhere:w.lwhere||''};
       for(const k in v){if(e[k]!==v[k]){e[k]=v[k];ch=true;}}
       if(!e.reason&&w.reason){e.reason=w.reason;ch=true;}
     }
     keep.push(e);
   }
-  for(const [id,w] of want){keep.push({id,amount:w.amount,fee:w.fee||0,place:w.place,medium:w.medium,imp:'',person:false,bear:w.bear||'mine',people:0,myShare:0,who:w.who||'',feeMine:!!w.fee,ts:w.ts,reason:w.reason,code:w.code||'',source:'loan',lid:w.lid,ltag:w.tag});ch=true;}
+  for(const [id,w] of want){keep.push({id,amount:w.amount,fee:w.fee||0,place:w.place,medium:w.medium,imp:'',person:false,bear:w.bear||'mine',people:0,myShare:0,who:w.who||'',feeMine:!!w.fee,ts:w.ts,reason:w.reason,code:w.code||'',source:'loan',lid:w.lid,ltag:w.tag,lwho:w.lwho||'',lwhere:w.lwhere||''});ch=true;}
   if(ch){entries=keep;persist();}
 }
 function persistLoans(){let ok=true;try{localStorage.setItem(LKEY,JSON.stringify(loans));}catch(e){toast('Couldn’t save your loans.');ok=false;}syncLoans();return ok;}
 const lnRate=l=>l.rate>0?(l.rate+'% '+(l.mode==='once'?'once':(l.mode==='month'?'every month':'every year'))):'None';
 const lnWho=l=>l.side==='lent'?l.who+' owes you':'You owe '+l.who;
 function lnBadge(e){
+  if(e.moved)return ' <span class="tag ln">Moved</span>';
+  if(e.ltag==='Paid for')return ' <span class="tag ln">Owed to me</span>';
   if(e.ltag==='Lent')return ' <span class="tag ln">Lent</span>';
   if(e.ltag==='Interest')return ' <span class="tag ln">Loan interest</span>';
   if(e.ltag==='Payment')return ' <span class="tag ln">Loan payment</span>';
@@ -3739,6 +4296,7 @@ function lnBadge(e){
 function lnWhat(e){
   const l=loans.find(x=>x.id===(e.lid||e.fromLoan));if(!l)return '';
   if(e.ltag==='Lent')return 'Lent to '+esc(l.who);
+  if(e.ltag==='Paid for')return 'Paid for '+esc(l.who)+', who owes you';
   if(e.ltag==='Interest')return 'Interest on the loan from '+esc(l.who);
   if(e.ltag==='Payment')return 'Payment on the loan from '+esc(l.who);
   if(e.ltag==='Returned')return 'Unspent money returned to '+esc(l.who);
@@ -3753,7 +4311,7 @@ function lnYesNoHtml(d,ex){
   const usePick=pk.length>0&&!own,hideNew=usePick&&sel!=='new';
   const chip=(on,v,t)=>'<button type="button" class="chip'+(on?' on':'')+'" data-v="'+v+'">'+t+'</button>';
   const tv=own&&l&&ex&&Math.abs(l.amount-(ex.amount||0))>0.004?String(l.amount):'';
-  return '<label>Is this connected to something?</label><div class="chips" id="f-ln"><button type="button" class="chip'+(!yes?' on':'')+'" data-y="0">No</button><button type="button" class="chip'+(yes?' on':'')+'" data-y="1">A loan</button>'+(cv?'<button type="button" class="chip" data-y="2">I lent it</button>':'')+'</div>'
+  return '<label>Is this connected to something?</label><div class="chips" id="f-ln"><button type="button" class="chip'+(!yes?' on':'')+'" data-y="0">No</button><button type="button" class="chip'+(yes?' on':'')+'" data-y="1">A loan</button>'+(cv?'<button type="button" class="chip" data-y="2">I lent it</button><button type="button" class="chip" data-y="3">I paid for someone</button>':'')+'</div>'
    +'<div id="f-lnb"'+(yes?'':' hidden')+'>'
    +(pay.length?'<label>What is the money doing?</label><div class="chips" id="fl-act"><button type="button" class="chip on" data-v="spend">Spending from it</button><button type="button" class="chip" data-v="pay">Paying it back</button></div>'
      +'<div id="fl-pay" hidden><label>Which loan are you paying?</label><div id="fl-paypick">'+pay.map(x=>'<button type="button" class="lo" data-pl="'+esc(x.id)+'"><b>'+esc(x.who)+' · '+esc((x.why||'No reason given').slice(0,28))+'</b><small>You owe '+CUR+' '+esc(money(lnCalc(x).remaining))+' · borrowed '+esc(money(x.amount))+'</small></button>').join('')+'</div><div class="muted" style="margin-top:4px">Saved as a payment on that loan. It shows in Money Out as Loan payment.</div><div id="fl-lsx" class="lsx" hidden></div><div id="fl-lsn" hidden><label>What is the left over?</label><div class="chips" id="fl-lok"><button type="button" class="chip on" data-v="spend">Normal spending</button><button type="button" class="chip" data-v="owed" id="fl-lowb">They owe me</button></div><label for="fl-lo">What was the left over for?</label><input id="fl-lo" maxlength="80" autocomplete="off" placeholder="Same name as above"><div class="muted" style="margin-top:4px" id="fl-lohint">Changes the name of the second entry only.</div></div></div>':'')
@@ -3767,7 +4325,7 @@ function lnYesNoHtml(d,ex){
    +'<div id="fl-ib"'+(ui?'':' hidden')+'><label for="fl-r">Percentage</label><input id="fl-r" inputmode="decimal" autocomplete="off" placeholder="10" value="'+(own&&l.rate>0?esc(String(l.rate)):'')+'"><label>Charged</label><div class="chips" id="fl-md">'+chip(md==='once','once','Once')+chip(md==='month','month','Every month')+chip(md==='year','year','Every year')+'</div></div>'
    +'<label for="fl-due">Pay back by (optional)</label>'+pkField('fl-due','date',own?l.due:'')+'<button type="button" class="link" id="fl-nodue">No pay-back date</button></div>'
    +'<div id="fl-ask" hidden></div></div></div>'
-   +(cv?'<div id="f-lent" hidden><label for="fl-lwho">Who has it?</label><input id="fl-lwho" maxlength="40" autocomplete="off" placeholder="Rhoda"><label for="fl-ldue">Pay back by (optional)</label>'+pkField('fl-ldue','date','')+'<div class="muted" style="margin-top:4px">Counted in Money Out as Lent. It also shows in Owed under what you are owed.</div></div>':'')
+   +(cv?'<div id="f-lent" hidden><label for="fl-lwho" id="fl-lwl">Who has it?</label><input id="fl-lwho" maxlength="40" autocomplete="off" placeholder="Rhoda"><label for="fl-ldue">Pay back by (optional)</label>'+pkField('fl-ldue','date','')+'<div class="muted" style="margin-top:4px"><span id="fl-lnt">Counted in Money Out as Lent. It also shows in Owed under what you are owed.</span></div></div>':'')
    +(ex&&cv?'<div id="fl-cv" class="note warn" hidden>This entry will be replaced by the loan record. Its photo moves with it.</div>':'');
 }
 
@@ -4003,7 +4561,7 @@ function openCalc(o){
   });
   draw();
 }
-const CALCSEL='#f-amt,#f-fee,#f-myshare,#ln-a,#py-a,#sf-a,#ns-a,#ns-g,#ns-b,#ns-e,#st-g,#st-e,#st-b,#inc-amt,#r-amt';
+const CALCSEL='#rm-a,#f-amt,#f-fee,#f-myshare,#ln-a,#py-a,#sf-a,#ns-a,#ns-g,#ns-b,#ns-e,#st-g,#st-e,#st-b,#inc-amt,#r-amt';
 const CALCICON='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>';
 function calcWire(){
   document.querySelectorAll(CALCSEL).forEach(inp=>{
@@ -4344,21 +4902,27 @@ function renderLoans(){
     if(side==='lent'&&!jr)c.rows.forEach(x=>{if(x.arrears>0.004)shr.push({sp,x,amt:x.arrears,who:x.name});});
     if(side==='borrowed'&&jr){const my=c.rows.find(x=>x.id==='me');if(my&&my.arrears>0.004)shr.push({sp,x:my,amt:my.arrears,who:nmOf(sp,'o')});}}
   const shTot=r2(shr.reduce((a,x)=>a+x.amt,0));
+  const lnAmt=l=>(l.fee>0?money(l.amount-l.fee)+' + '+money(l.fee)+' transaction cost':money(l.amount));
   const card=x=>{const l=x.l,c=x.c,pct=c.total>0?Math.max(0,Math.min(100,c.paid/c.total*100)):0;
-    return '<button type="button" class="spc'+(c.done?' dn':'')+'" data-open="'+esc(l.id)+'"><div class="t" style="display:flex;justify-content:space-between;gap:10px"><span>'+esc(l.who)+'</span><span'+(c.done?'':' class="ow"')+'>'+(c.done?'paid off':esc(money(c.remaining))+' left')+'</span></div><div class="s">'+esc((l.why||'No reason given')+' · '+(side==='lent'?'lent ':'borrowed ')+money(l.amount)+(c.interest>0?' + interest '+money(c.interest):'')+' · paid '+money(c.paid)+(l.due&&!c.done?' · due '+lnDueLab(l.due):''))+'</div>'+(c.late?'<div class="n neg">Overdue</div>':'')+'<div class="shbar"><i style="width:'+pct+'%"></i></div></button>';};
+    return '<button type="button" class="spc'+(c.done?' dn':'')+(side==='lent'&&!c.done?(l.kind==='paid'?' kp':' kl'):'')+'" data-open="'+esc(l.id)+'"><div class="t" style="display:flex;justify-content:space-between;gap:10px"><span>'+esc(l.who)+'</span><span'+(c.done?'':' class="ow"')+'>'+(c.done?'paid off':esc(money(c.remaining))+' left')+'</span></div><div class="s">'+(side==='lent'?'<span class="lnk '+(l.kind==='paid'?'pf">Paid for':'lo">Loan')+'</span>':'')+esc((l.why||'No reason given')+(l.kind==='paid'&&l.where?' · '+l.where:'')+' · '+(side==='lent'?(l.kind==='paid'?'paid for them ':'lent '):'borrowed ')+(side==='lent'?lnAmt(l):money(l.amount))+(c.interest>0?' + interest '+money(c.interest):'')+' · paid '+money(c.paid)+(l.due&&!c.done?' · due '+lnDueLab(l.due):''))+'</div>'+(c.late?'<div class="n neg">Overdue</div>':'')+'<div class="shbar"><i style="width:'+pct+'%"></i></div></button>';};
   let h='<div class="lseg"><button type="button" data-lt="owe" class="'+(lnTab==='owe'?'on':'')+'">I owe</button><button type="button" data-lt="me" class="'+(lnTab==='me'?'on':'')+'">Owed to me</button></div>';
-  h+='<div class="shhero"><div class="shl">'+(side==='borrowed'?'I owe in total':'Owed to me in total')+'</div><div class="shbig'+((tot+shTot)>0.004?' neg':'')+'">'+esc(fmt(r2(tot+shTot)))+'</div><div class="shs">'+(shTot>0.004?'Loans '+esc(fmt(tot))+' · Shared plans '+esc(fmt(shTot)):(act.length?act.length+(act.length===1?' loan is':' loans are')+' still open':'Nothing outstanding'))+'</div></div>';
+  h+='<div class="shhero"><div class="shl">'+(side==='borrowed'?'I owe in total':'Owed to me in total')+'</div><div class="shbig'+((tot+shTot)>0.004?' neg':'')+'">'+esc(fmt(r2(tot+shTot)))+'</div><div class="shs">'+(shTot>0.004||(side==='lent'&&act.some(x=>x.l.kind==='paid')&&act.some(x=>x.l.kind!=='paid'))?(side==='lent'?'Loans '+esc(fmt(r2(act.filter(x=>x.l.kind!=='paid').reduce((a,x)=>a+x.c.remaining,0))))+' · Paid for others '+esc(fmt(r2(act.filter(x=>x.l.kind==='paid').reduce((a,x)=>a+x.c.remaining,0))))+(shTot>0.004?' · Shared plans '+esc(fmt(shTot)):''):'Loans '+esc(fmt(tot))+' · Shared plans '+esc(fmt(shTot))):(act.length?act.length+(act.length===1?' loan is':' loans are')+' still open':'Nothing outstanding'))+'</div></div>';
   if(!all.length&&!shr.length)h+='<div class="empty"><b>'+(side==='borrowed'?'Nobody to repay':'Nobody owes you')+'</b>'+(side==='borrowed'?'Record money you borrowed: who, why and where it went. The app works out what is left after every payment.':'Record money you lent. It counts in Money Out, and the app works out what is left to come back.')+'</div>';
-  h+=act.map(card).join('')+(done.length?'<div class="shnote" style="margin:6px 2px 8px">Paid off</div>'+done.map(card).join(''):'');
-  if(shr.length)h+='<div class="shnote" style="margin:14px 2px 8px"><b>From shared expenses</b><br><span class="muted">'+(side==='lent'?'Worked out from the plan. Tap one to open it and record a payment.':'Worked out from the plan. Tap one to open it and add your payment.')+'</span></div>'
+  if(side==='lent'){const la=act.filter(x=>x.l.kind!=='paid'),pa=act.filter(x=>x.l.kind==='paid');
+    if(la.length)h+='<div class="lnh">Loans · money I handed over</div>'+la.map(card).join('');
+    if(pa.length)h+='<div class="lnh">Paid for others · I paid, they owe me</div>'+pa.map(card).join('');}
+  else h+=act.map(card).join('');
+  h+=(done.length?'<div class="shnote" style="margin:6px 2px 8px">Paid off</div>'+done.map(card).join(''):'');
+  if(shr.length)h+='<div class="shnote" style="margin:32px 2px 8px"><b>From shared expenses</b><br><span class="muted">'+(side==='lent'?'Worked out from the plan. Tap one to open it and record a payment.':'Worked out from the plan. Tap one to open it and add your payment.')+'</span></div>'
     +shr.map(z=>'<button type="button" class="spc" data-osp="'+esc(z.sp.id)+'"><div class="t" style="display:flex;justify-content:space-between;gap:10px"><span>'+esc(z.who)+'</span><span class="ow">'+esc(money(z.amt))+' left</span></div><div class="s">'+esc(z.sp.name)+' · '+z.x.behind+(z.x.behind===1?' month':' months')+' behind · '+esc(money(z.x.mo))+' a month, due '+esc(ddLab(z.x.dd))+'</div></button>').join('');
-  h+='<button type="button" class="btn pri" data-ln="new">New loan</button>';
+  h+='<button type="button" class="btn pri" data-ln="new">New loan</button>'+(side==='lent'?'<button type="button" class="btn" data-ln="paid">I paid for someone</button>':'');
   el.innerHTML=h;
   el.onclick=e=>{
     const t=e.target.closest('[data-lt],[data-open],[data-ln],[data-osp]');if(!t)return;
     if(t.dataset.lt){lnTab=t.dataset.lt;renderLoans();return;}
     if(t.dataset.osp){showPage('shared');curSp=t.dataset.osp;curStep=null;renderShared();window.scrollTo(0,0);return;}
     if(t.dataset.open)return openLoan(t.dataset.open);
+    if(t.dataset.ln==='paid'){openForm({draft:blankDraft(),source:'manual'}).then(()=>{const c=document.querySelector('#f-ln [data-y="3"]');if(c)c.click();});return;}
     openLoanForm(null,lnTab==='owe'?'borrowed':'lent');
   };
 }
@@ -4430,10 +4994,10 @@ async function pfBackup(images){
 function openLoan(id){
   const l=loans.find(x=>x.id===id);if(!l)return;
   const c=lnCalc(l),b=l.side==='borrowed',row=(a,v)=>'<div class="ldl'+(String(v).replace(/<[^>]*>/g,'').length>24?' w':'')+'"><span>'+a+'</span><span>'+v+'</span></div>';
-  let h='<h2>'+(b?'Loan from ':'Loan to ')+esc(l.who)+'</h2>';
-  h+='<div class="shbalbox'+(c.done?'':(b?' owe':' due'))+'"><div class="shl">'+(c.done?'Paid off':'Still to pay')+'</div><div class="shl2">'+esc(c.done?(c.ahead>0?(b?'You paid '+money(c.ahead)+' extra':l.who+' paid '+money(c.ahead)+' extra'):'Nothing left'):lnWho(l))+'</div>'+(c.done?'':'<div class="shbig">'+esc(fmt(c.remaining))+'</div>')+'<div class="shs">'+(b?'Borrowed ':'Lent ')+money(l.amount)+(c.interest>0?' · interest '+money(c.interest):'')+' · paid '+money(c.paid)+'</div></div>';
+  const pdk=l.kind==='paid';let h='<h2>'+(b?'Loan from ':(pdk?'Paid for ':'Loan to '))+esc(l.who)+'</h2>';
+  h+='<div class="shbalbox'+(c.done?'':' owe')+'"><div class="shl">'+(c.done?'Paid off':'Still to pay')+'</div><div class="shl2">'+esc(c.done?(c.ahead>0?(b?'You paid '+money(c.ahead)+' extra':l.who+' paid '+money(c.ahead)+' extra'):'Nothing left'):lnWho(l))+'</div>'+(c.done?'':'<div class="shbig">'+esc(fmt(c.remaining))+'</div>')+'<div class="shs">'+(b?'Borrowed ':(pdk?'Paid for them ':'Lent '))+(!b&&l.fee>0?money(l.amount-l.fee)+' + '+money(l.fee)+' transaction cost':money(l.amount))+(c.interest>0?' · interest '+money(c.interest):'')+' · '+(pdk?'paid back ':'paid ')+money(c.paid)+'</div></div>';
   h+='<div class="shbtns"><button type="button" class="btn pri" data-a="pay">'+(b?'Add a payment':'Payment received')+'</button></div>';
-  h+='<div style="margin-top:6px">'+row('Why',esc(l.why||'Not given'))+(l.where?row('Where it went',esc(l.where)):'')+row(b?'Borrowed':'Lent',esc(stDate(l.ts)))+row('How',esc(l.medium))+row('Pay back by',l.due?esc(lnDueLab(l.due))+(c.late?' · overdue':''):'Not set')+row('Interest',esc(lnRate(l)))+(pfHas(l)?row('Proof','<button type="button" class="link" data-a="proof">View proof</button>'):'')+(l.rate>0?row('Interest so far',money(c.interest))+row('Total to pay back',money(c.total)):'')+'</div>';
+  h+='<div style="margin-top:6px">'+(pdk?row('Paid for',esc(l.who))+(l.where?row('Place',esc(l.where)):''):'')+row('Why',esc(l.why||'Not given'))+(!pdk&&l.where?row('Where it went',esc(l.where)):'')+row(b?'Borrowed':(pdk?'Paid on':'Lent'),esc(stDate(l.ts)))+row('How',esc(l.medium))+row('Pay back by',l.due?esc(lnDueLab(l.due))+(c.late?' · overdue':''):'Not set')+row('Interest',esc(lnRate(l)))+(pfHas(l)?row('Proof','<button type="button" class="link" data-a="proof">View proof</button>'):'')+(l.rate>0?row('Interest so far',money(c.interest))+row('Total to pay back',money(c.total)):'')+'</div>';
   {const sp=b?entries.filter(e=>e.fromLoan===l.id&&!e.lid).sort((x,y)=>y.ts-x.ts):[],ret=lnRet(l);
     if(b&&(sp.length||ret>0)){const spent=lnSpent(l),left=lnLeft(l),base=Math.max(l.amount,1),ps=Math.min(100,spent/base*100),pr=Math.min(100-ps,ret/base*100);
       h+='<div class="lsp"><div class="ybar"><div style="width:'+ps.toFixed(1)+'%;background:var(--accent)"></div><div style="width:'+pr.toFixed(1)+'%;background:var(--muted)"></div><div style="flex:1;background:var(--warn-ink)"></div></div>'
@@ -4597,14 +5161,55 @@ function openAdd(){
    +'<button class="opt" data-k="photo"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4.2h7.6l1.3 2.3h2.9A2.9 2.9 0 0 1 22.9 9.4v9.2a2.9 2.9 0 0 1-2.9 2.9H4A2.9 2.9 0 0 1 1.1 18.6V9.4A2.9 2.9 0 0 1 4 6.5h2.9z" fill="currentColor"/><circle cx="12" cy="13.8" r="4.9" fill="var(--icbg)"/><circle cx="12" cy="13.8" r="2.7" fill="currentColor"/><circle cx="19.3" cy="9.6" r=".95" fill="var(--icbg)"/></svg></span><span><b>Photo of a receipt</b><span class="muted">Read automatically, then you check it</span></span></button>'
    +'<button class="opt" data-k="M-Pesa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="4.2" width="21.6" height="15.6" rx="3" fill="currentColor"/><path d="M3.2 7.2L12 13.3 20.8 7.2" fill="none" stroke="var(--icbg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>M-Pesa message</b><span class="muted">Share it from Messages, or paste it</span></span></button>'
    +'<button class="opt" data-k="Bank"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4L22.4 8.6a.8.8 0 0 1-.4 1.5H2a.8.8 0 0 1-.4-1.5z" fill="currentColor"/><rect x="3.2" y="11.4" width="3.4" height="6.6" rx=".9" fill="currentColor"/><rect x="10.3" y="11.4" width="3.4" height="6.6" rx=".9" fill="currentColor"/><rect x="17.4" y="11.4" width="3.4" height="6.6" rx=".9" fill="currentColor"/><rect x="1.4" y="19.4" width="21.2" height="2.9" rx="1.2" fill="currentColor"/><circle cx="12" cy="6.4" r="1.2" fill="var(--icbg)"/></svg></span><span><b>Bank message</b><span class="muted">Share it from Messages, or paste it</span></span></button>'
+   +'<button class="opt" data-k="moved"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14l-3.5-3.5 1.4-1.4L21.8 9l-6.9 5.9-1.4-1.4L17 10H3zM21 16H7l3.5 3.5-1.4 1.4L2.2 15l6.9-5.9 1.4 1.4L7 14h14z" fill="currentColor"/></svg></span><span><b>Moved money</b><span class="muted">Your own money, such as M-Pesa to your bank</span></span></button>'
    +'<button class="opt" data-k="manual"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 20.4l1.1-4.7L16.6 3.8a2.3 2.3 0 0 1 3.2 0l.4.4a2.3 2.3 0 0 1 0 3.2L8.3 19.3z" fill="currentColor"/><path d="M14.6 5.9l3.5 3.5" stroke="var(--icbg)" stroke-width="1.5" stroke-linecap="round"/><path d="M4.9 19.1l2.1-.5-1.6-1.6z" fill="var(--icbg)"/></svg></span><span><b>Type it in</b><span class="muted">For cash with no receipt</span></span></button>'
    +'<button class="btn" id="cx">Cancel</button>');
   s.onclick=e=>{
     const o=e.target.closest('.opt');if(e.target.id==='cx'){closeSheet();return;}if(!o)return;
     const k=o.dataset.k;
     if(k==='photo'){openPhotoPick();}
+    else if(k==='moved'){openMoved();}
     else if(k==='manual'){openForm({draft:blankDraft(MEDIA_UI.includes('Cash')?'Cash':''),source:'manual'});}
     else openPaste(k,'');
+  };
+}
+
+
+/* ---- build 79: moved money. Only the transaction cost counts as spending. */
+function openMoved(ex,src){
+  const base=ex?ex.moved:null,srcE=src||null;
+  const med=MEDIA_UI.slice();let from=base?base.from:(srcE&&med.includes(srcE.medium)?srcE.medium:defMed());
+  let to=base?base.to:(med.includes('Bank')&&from!=='Bank'?'Bank':(med.find(x=>x!==from)||'Cash'));
+  const amt0=base?base.amt:(srcE?srcE.amount:''),cost0=ex?ex.amount:(srcE&&srcE.fee>0?srcE.fee:''),name0=base?base.name:(srcE?String(srcE.place||''):''),why0=ex?ex.reason:(srcE?String(srcE.reason||''):'');
+  const chips=(id,cur)=>'<div class="chips" id="'+id+'">'+med.map(m=>'<button type="button" class="chip'+(m===cur?' on':'')+'" data-v="'+esc(m)+'">'+esc(m)+'</button>').join('')+'</div>';
+  const s=openSheet('<h2>'+(ex?'Edit moved money':'Moved money')+'</h2>'
+   +'<div class="muted">Moving your own money, such as M-Pesa to your bank. The amount moved is not spending. Only the transaction cost counts.</div>'
+   +'<label>From</label>'+chips('mv-f',from)+'<label>To</label>'+chips('mv-t',to)
+   +'<label for="mv-n">Account name (optional)</label><input id="mv-n" maxlength="60" autocomplete="off" placeholder="Loop" value="'+esc(name0)+'">'
+   +'<label for="mv-a">Amount moved ('+esc(CUR)+')</label><input id="mv-a" inputmode="decimal" autocomplete="off" placeholder="4,500" value="'+esc(amt0===''?'':String(amt0))+'">'
+   +'<label for="mv-c">Transaction cost ('+esc(CUR)+')</label><input id="mv-c" inputmode="decimal" autocomplete="off" placeholder="34" value="'+esc(cost0===''?'':String(cost0))+'">'
+   +'<label for="mv-w">Why (optional)</label><textarea id="mv-w" maxlength="300" placeholder="So I could pay for something from my bank">'+esc(why0)+'</textarea>'
+   +'<div class="note" id="mv-note"></div><div class="err" id="mv-e"></div>'
+   +'<button class="btn pri" id="mv-s">Save</button>'+(ex?'<button class="btn" id="mv-d">Delete</button>':'')+'<button class="btn" id="mv-x">Cancel</button>');
+  const q=x=>s.querySelector(x);
+  const pick=(id,fn)=>{q(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;fn(b.dataset.v);q(id).querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));};};
+  pick('#mv-f',v=>{from=v;});pick('#mv-t',v=>{to=v;});
+  const note=()=>{const c=evalExpr(q('#mv-c').value.trim()),a=evalExpr(q('#mv-a').value.trim());q('#mv-note').textContent=(c>0)?(a>0?'Counts as spending: '+CUR+' '+money(c)+' only. The '+CUR+' '+money(a)+' you moved is still yours.':'Counts as spending: '+CUR+' '+money(c)+' only.'):'';q('#mv-note').style.display=(c>0)?'':'none';};
+  q('#mv-c').oninput=note;q('#mv-a').oninput=note;note();
+  s.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{q('#mv-e').textContent='';}));
+  q('#mv-x').onclick=closeSheet;
+  if(ex){let armed=false;q('#mv-d').onclick=()=>{if(!armed){armed=true;q('#mv-d').textContent='Tap again to delete';return;}entries=entries.filter(x=>x.id!==ex.id);persist();closeSheet();render();toast('Deleted');};}
+  q('#mv-s').onclick=()=>{
+    const a=evalExpr(q('#mv-a').value.trim()),c=evalExpr(q('#mv-c').value.trim());
+    if(!(a>0)){q('#mv-e').textContent='Enter the amount you moved.';return;}
+    if(!(c>0)){q('#mv-e').textContent='Enter the transaction cost. Moving money with no cost does not need recording.';return;}
+    if(from===to&&!q('#mv-n').value.trim()){q('#mv-e').textContent='Choose a different From and To, or give the account a name.';return;}
+    const nm=q('#mv-n').value.trim().slice(0,60),mv={amt:r2(a),from,to,name:nm},place=('Moved to '+(nm||to)).slice(0,80),why=q('#mv-w').value.trim().slice(0,300);
+    const tgt=ex||srcE;
+    if(tgt){const i=entries.findIndex(x=>x.id===tgt.id);if(i<0){q('#mv-e').textContent='That entry is no longer there.';return;}
+      entries[i]={...entries[i],amount:r2(c),fee:0,place,person:false,medium:from,reason:why,bear:'mine',people:0,myShare:0,who:'',feeMine:false,moved:mv};delete entries[i].sent;}
+    else entries.push({id:uid(),amount:r2(c),fee:0,place,person:false,freq:'',medium:from,imp:'',bear:'mine',people:0,myShare:0,who:'',feeMine:false,ts:Date.now(),reason:why,code:'',source:'manual',img:false,moved:mv});
+    if(!persist())return;closeSheet();render();toast('Saved. Only the '+CUR+' '+money(c)+' cost counts as spending.');
   };
 }
 
@@ -4865,8 +5470,8 @@ async function openForm(o){
       const a=evalExpr(q('#f-amt').value.trim()),left=lnLeft(l,ex&&ex.id);if(!(a>0)){nt.hidden=true;return;}
       const after=r2(left-a);nt.textContent=after>=0?'After this entry, '+CUR+' '+money(after)+' of this loan is not yet spent.':'This is '+CUR+' '+money(-after)+' more than what is left of this loan ('+CUR+' '+money(left)+'). You can still save it.';nt.hidden=false;};
     const bearEls=[q('#f-bear').previousElementSibling,q('#f-bear'),q('#f-bear').nextElementSibling,q('#f-bx')],freqS=q('#f-freq').closest('.fs'),plEls=[q('#f-placel'),q('#f-place'),q('#f-pp')],whyEl=q('#f-why');
-    const applyMode=()=>{const pay=lnKind==='loan'&&lnAct==='pay',lent=lnKind==='lent';bearEls.forEach(x=>{if(x)x.hidden=pay||lent;});if(freqS)freqS.hidden=pay||lent;plEls.forEach(x=>{if(x)x.hidden=lent;});{const cvn=q('#fl-cv');if(cvn)cvn.hidden=!(pay||lent);}whyEl.placeholder=lent?'Why did you lend it?':(pay?'A note about this payment':'Why did you spend this?');};
-    tog(fl,v=>{lnKind=v==='1'?'loan':(v==='2'?'lent':'no');lnYes=lnKind==='loan';q('#f-lnb').hidden=!lnYes;const lt=q('#f-lent');if(lt)lt.hidden=lnKind!=='lent';applyMode();lnNote();});
+    const applyMode=()=>{const pay=lnKind==='loan'&&lnAct==='pay',pdn=lnKind==='paid',lent=lnKind==='lent'||pdn;bearEls.forEach(x=>{if(x)x.hidden=pay||lent;});if(freqS)freqS.hidden=pay||lent;plEls.forEach(x=>{if(x)x.hidden=lnKind==='lent';});{const cvn=q('#fl-cv');if(cvn)cvn.hidden=!(pay||lent);}{const wl=q('#fl-lwl');if(wl)wl.textContent=pdn?'Who is it for?':'Who has it?';const wn=q('#fl-lnt');if(wn)wn.textContent=pdn?'You paid for them, so they owe you. It counts in Money Out and shows in Owed under Paid for others, with the place and reason kept.':'Counted in Money Out as Lent. It also shows in Owed under what you are owed.';}whyEl.placeholder=pdn?'What was it for?':(lent?'Why did you lend it?':(pay?'A note about this payment':'Why did you spend this?'));};
+    tog(fl,v=>{lnKind=v==='1'?'loan':(v==='2'?'lent':(v==='3'?'paid':'no'));lnYes=lnKind==='loan';q('#f-lnb').hidden=!lnYes;const lt=q('#f-lent');if(lt)lt.hidden=!(lnKind==='lent'||lnKind==='paid');applyMode();lnNote();});
     const acE=q('#fl-act');if(acE){tog(acE,v=>{lnAct=v;q('#fl-spend').hidden=v==='pay';q('#fl-pay').hidden=v!=='pay';applyMode();lsx();});
       q('#fl-paypick').onclick=e=>{const b=e.target.closest('[data-pl]');if(!b)return;payPick=b.dataset.pl;q('#fl-paypick').querySelectorAll('.lo').forEach(x=>x.classList.toggle('on',x===b));lsx();};}
     const pkE=q('#fl-pick');if(pkE)pkE.onclick=e=>{const b=e.target.closest('[data-lo]');if(!b)return;lnSel=b.dataset.lo;pkE.querySelectorAll('.lo').forEach(x=>x.classList.toggle('on',x===b));q('#fl-new').hidden=lnSel!=='new';lnNote();};
@@ -4976,9 +5581,9 @@ async function openForm(o){
     }
     const whoEl=q('#f-who');
     const ts=+new Date(q('#f-when').value)||Date.now();
-    if(lnKind==='lent'||(lnKind==='loan'&&lnAct==='pay')){
+    if(lnKind==='lent'||lnKind==='paid'||(lnKind==='loan'&&lnAct==='pay')){
       const sbn=q('#f-save'),md=MEDIA.includes(medium)?medium:'Cash',note=q('#f-why').value.trim().slice(0,300),nid=uid();let lo=null,lw='',payAmt=amount,leftAmt=0;
-      if(lnKind==='lent'){lw=q('#fl-lwho').value.trim();if(!lw){err('Say who has it.');q('#fl-lwho').focus();return;}}
+      if(lnKind==='lent'||lnKind==='paid'){lw=q('#fl-lwho').value.trim();if(!lw){err(lnKind==='paid'?'Say who it is for.':'Say who has it.');q('#fl-lwho').focus();return;}}
       else{lo=payPick?loans.find(x=>x.id===payPick):null;if(!lo){err('Choose which loan you are paying.');return;}
         const c=lnCalc(lo);const rem0=r2(c.remaining);if(!(rem0>0)){err('Nothing is owed on this loan any more.');return;}if(amount>rem0+0.004){payAmt=rem0;leftAmt=r2(amount-rem0);}}
       {const dd=dupFor({code:d.code||'',amount,ts},ex?ex.id:null);if(dd&&dd.exact){err('This message is already saved.');return;}}
@@ -4986,7 +5591,7 @@ async function openForm(o){
       let pf=false;let pb=o.blob||null;if(!pb&&ex&&ex.img)pb=await getPhoto(ex.id);
       if(pb){try{await imgPut(pfKey(nid),pb);pf=true;if(ex&&ex.img)imgDel(ex.id).catch(()=>{});}catch(e){toast('Saved, but the photo couldn’t be stored.');}}
       if(ex)entries=entries.filter(x=>x.id!==ex.id);
-      if(lnKind==='lent')loans.push(normLoan({id:nid,side:'lent',who:lw,amount,why:note,where:'',medium:md,ts,due:q('#fl-ldue').value||'',rate:0,mode:'once',pays:[],...(fee>0?{fee}:{}),...(pf?{pf:true}:{})}));
+      if(lnKind==='lent'||lnKind==='paid')loans.push(normLoan({id:nid,side:'lent',...(lnKind==='paid'?{kind:'paid'}:{}),who:lw,amount:r2(amount+fee),fi:true,why:note,where:lnKind==='paid'?q('#f-place').value.trim().slice(0,80):'',medium:md,ts,due:q('#fl-ldue').value||'',rate:0,mode:'once',pays:[],...(fee>0?{fee}:{}),...(pf?{pf:true}:{})}));
       else{const pn=pl.value.trim().slice(0,80);lo.pays=lo.pays.concat([{id:nid,amount:r2(payAmt),ts,note,mo:true,...(pf?{pf:true}:{}),...(pn?{pl:pn}:{}),...(d.code?{code:String(d.code).slice(0,40)}:{}),...(fee>0?{fee:r2(fee)}:{}),md}]);}
       if(leftAmt>0.004&&loKind==='owed'){loans.push(normLoan({id:uid(),side:'lent',who:lo.who,amount:leftAmt,why:(q('#fl-lo').value.trim()||note||'Left over').slice(0,120),where:'',medium:md,ts,due:'',rate:0,mode:'once',pays:[]}));}
       else if(leftAmt>0.004){const ln=(q('#fl-lo').value.trim()||pl.value.trim()||'Left over').slice(0,80);entries.push({id:uid(),amount:leftAmt,fee:0,place:ln,person,freq,medium:md,imp,bear:'mine',people:0,myShare:0,who:'',feeMine:false,ts,reason:note,code:'',source:'manual',img:false});if(!persist())return;}
@@ -5483,7 +6088,7 @@ function openGuide(key,i){
   const ab=s.querySelector('#gd-a');if(ab)ab.onclick=a.go;
 }
 
-const TW_BUILD=78;
+const TW_BUILD=80;
 function techInfo(){
   const ua=navigator.userAgent,br=(ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/)||[]),bn={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[br[1]]||'a browser';
   const os=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iPhone or iPad':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'another system';
@@ -5586,7 +6191,7 @@ $('#restoreIn').addEventListener('change',async e=>{
     for(const x of arr){const amount=Number(x.amount),ts=Number(x.ts);if(!(amount>0)||!isFinite(ts))continue;const id=String(x.id||uid());if(have.has(id))continue;
       let img=false;const du=imgs[id];
       if(typeof du==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(du)){try{const b=dataBlob(du);await imgPut(id,b);img=true;np++;}catch(er){}}
-      entries.push({id,amount,fee:Math.max(0,Number(x.fee)||0),place:String(x.place||'Other').slice(0,80),medium:MEDIA.includes(x.medium)?x.medium:'Bank',imp:IMP[x.imp]?x.imp:'',...(typeof x.person==='boolean'?{person:x.person}:{}),...(x.freq==='regular'||x.freq==='irregular'?{freq:x.freq}:{}),...bearFields(x),ts,reason:String(x.reason||'').slice(0,120),code:String(x.code||'').slice(0,40),source:String(x.source||'manual'),img,...(x.fromLoan?{fromLoan:String(x.fromLoan).slice(0,40)}:{})});have.add(id);n++;}
+      entries.push({id,amount,fee:Math.max(0,Number(x.fee)||0),place:String(x.place||'Other').slice(0,80),medium:MEDIA.includes(x.medium)?x.medium:'Bank',imp:IMP[x.imp]?x.imp:'',...(typeof x.person==='boolean'?{person:x.person}:{}),...(x.freq==='regular'||x.freq==='irregular'?{freq:x.freq}:{}),...bearFields(x),ts,reason:String(x.reason||'').slice(0,120),code:String(x.code||'').slice(0,40),source:String(x.source||'manual'),img,...(x.fromLoan?{fromLoan:String(x.fromLoan).slice(0,40)}:{}),...(x.moved&&Number(x.moved.amt)>0?{moved:{amt:r2(Number(x.moved.amt)),from:String(x.moved.from||'').slice(0,40),to:String(x.moved.to||'').slice(0,40),name:String(x.moved.name||'').slice(0,60)}}:{})});have.add(id);n++;}
     if(!Array.isArray(j)&&j.placeImp&&typeof j.placeImp==='object'){for(const k of Object.keys(j.placeImp)){if(IMP[j.placeImp[k]]&&!placeImp[pk(k)])placeImp[pk(k)]=j.placeImp[k];}try{localStorage.setItem('wiw.placeimp.v1',JSON.stringify(placeImp));}catch(er){}}
     if(!Array.isArray(j)){
       if(j.budgets&&typeof j.budgets==='object'&&!IMPKEYS.some(k=>budgets[k]>0)){IMPKEYS.forEach(k=>{const v=Number(j.budgets[k]);if(v>0)budgets[k]=v;});persistBud();}
@@ -5740,13 +6345,13 @@ document.addEventListener('visibilitychange',()=>{
   if(getPinRec())lockApp();
   if(isGuest())showPage('shared');else{renderSide();render();}
   let seen=false;try{seen=!!localStorage.getItem(WKEY);}catch(e){}
-  const joining=/[#&](j|recover)=/.test(location.hash);
+  const joining=/[#&](j|r|recover)=/.test(location.hash);
   if(!seen&&!isGuest()&&!(joining&&freshDevice()))showWelcome(true);
   const p=new URLSearchParams(location.search);
   const shared=[p.get('title'),p.get('text'),p.get('url')].filter(Boolean).join(' ').trim();
   if(shared){history.replaceState(null,'',location.pathname);handleMessage(shared,'');}
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-  spCheckJoin();spCheckRecover();payReturn();
+  spCheckJoin();rmCheckJoin();spCheckRecover();payReturn();
   if(spaces.some(x=>x.on))setTimeout(spSyncAll,1200);
   if(payS.plan&&!isGuest())setTimeout(()=>{planGet().catch(()=>{});},1500);
 })();
