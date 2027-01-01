@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-szL9d7Enq5j6hAqIdFZN0AN8eSh5lQYXv3ertsraLJY=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-s6THqjvt310DrP+Lzhy26y7Yau4igJaUljb54KGSuSM=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -533,6 +533,46 @@ header>*{grid-row:1}
 .rmtl{display:flex;flex-direction:column;flex:1;min-width:0}.rmtl small{color:var(--muted)}
 .rmpt{position:relative;width:52px;height:52px;border-radius:8px;background:var(--tint) center/cover no-repeat;flex:none}.rmpt button,.rmx2{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:50%;width:22px;height:22px;font-size:11px;padding:0;line-height:1}.rmpt button{position:absolute;top:-6px;right:-6px}
 .rmcard1 .s{margin-top:2px}
+
+/* ---- build 81 */
+.rmch b{display:flex;align-items:center;gap:8px}.rmgir{display:inline-flex;width:24px;height:24px}.rmgir svg{width:24px;height:24px}
+.rmxp{border:1px solid var(--line);background:none;color:var(--ink);border-radius:9px;padding:6px 11px;font-size:13px}
+.rmm{touch-action:pan-y}
+.rmm .rmbub{transition:box-shadow .3s}.rmm.flash .rmbub{box-shadow:0 0 0 2px var(--yel-line)}
+.rmq{display:flex;flex-direction:column;text-align:left;border:0;border-left:3px solid var(--yel-line);background:rgba(127,127,127,.14);border-radius:8px;padding:5px 9px;font-size:13px;color:var(--ink);min-width:0}.rmq b{font-size:12px}.rmq span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.rmtr .rmq{background:none}
+.rmtm{display:flex;align-items:center;gap:8px}
+.rmrp{display:none;background:none;border:0;color:var(--accent);font-size:12px;padding:0}
+@media (hover:hover) and (pointer:fine){.rmrp{display:inline;visibility:hidden}.rmm:hover .rmrp,.rmrp:focus-visible{visibility:visible}}
+.rmvn{display:flex;align-items:center;gap:9px}.rmpl{width:36px;height:36px;border-radius:50%;border:0;background:var(--accent);color:var(--btn-ink);flex:none;font-size:13px;padding:0}
+.rmwv{display:flex;align-items:center;gap:2px;height:24px}.rmwv i{width:3px;border-radius:2px;background:currentColor;opacity:.3}.rmwv i.on{opacity:1}.rmvn small{color:var(--muted);min-width:30px}
+.rmrec{flex:1;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:22px;padding:6px 14px;min-height:42px;min-width:0}.rmrec span:last-child{color:var(--muted);font-size:13px}
+.rmdot{width:10px;height:10px;border-radius:50%;background:var(--danger);flex:none}.rmdot.off{background:var(--muted)}
+.rmdel{color:var(--danger)}
+.rmcomp[hidden]{display:none}
+/* laptops: the open space fills the screen, the list scrolls, the buttons stay put */
+@media (min-width:1000px) and (min-height:560px){
+  body[data-pg="shared"]:has(#sharedBody.rmv) .wrap{max-width:1760px;zoom:1;--fs:1;padding:0 22px}
+  body[data-pg="shared"]:has(#sharedBody.rmv) .wrap>header{position:absolute;left:-9999px;top:0}
+  body[data-pg="shared"]:has(#sharedBody.rmv) #pg-shared>h2{display:none}
+  body[data-pg="shared"]:has(#sharedBody.rmv) #pg-shared{padding:0;margin:0}
+  body[data-pg="shared"] #sharedBody.inspace.rmv{max-width:none}
+  body[data-pg="shared"] #sharedBody.rmv .rmgrid{grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);gap:20px;height:100vh;padding:14px 0;align-items:stretch}
+  body[data-pg="shared"] #sharedBody.rmv #rm-main{display:flex;flex-direction:column;min-height:0;overflow:auto}
+  body[data-pg="shared"] #sharedBody.rmv #rm-main>*{flex:none}
+  body[data-pg="shared"] #sharedBody.rmv #rm-main>.rmls{flex:1 0 180px;overflow:auto;height:0}
+  body[data-pg="shared"] #sharedBody.rmv #rm-side{position:static;height:auto;min-height:0}
+  #sharedBody.rmv .rmtop{margin:0}#sharedBody.rmv .rmtitle{font-size:22px;margin:2px 0}#sharedBody.rmv .rmsub{margin:0 0 8px}
+  #sharedBody.rmv .rmdesc{padding:8px 12px;margin-bottom:8px}#sharedBody.rmv .rmrh{margin:2px 2px 6px}
+  #sharedBody.rmv .rmc{padding:9px 12px}#sharedBody.rmv .rmc .v{font-size:22px}#sharedBody.rmv .rmc .v.lg{font-size:17px}
+  #sharedBody.rmv .rml{padding:8px 2px}
+  #sharedBody.rmv .rmfoot{display:flex;flex-wrap:wrap;gap:10px;padding-top:8px;align-items:center}
+  #sharedBody.rmv .rmfoot>*{margin:0}#sharedBody.rmv .rmfoot .rmbtns{flex:2 1 280px}#sharedBody.rmv .rmfoot>.btn{flex:1 1 150px}
+  body.rmchw[data-pg="shared"] #sharedBody.rmv .rmgrid{grid-template-columns:clamp(220px,20vw,300px) minmax(0,1fr)}
+  body.rmchw #sharedBody.rmv .rmcards{grid-template-columns:1fr;gap:6px}
+  body.rmchw #sharedBody.rmv .rmdesc{display:none}
+}
+@media (min-width:1000px) and (max-height:559px){.rmxp{display:none}}
 
 .lnk{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:6px}.lnk.lo{background:var(--yel);color:var(--yel-ink)}.lnk.pf{background:rgba(55,138,221,.18);color:#4f9be6}
 #loansBody .spc.kp{border-left:5px solid #4f9be6}#loansBody .spc.kl{border-left:5px solid var(--warn-ink,#e0a020)}
@@ -3711,7 +3751,7 @@ const rmPermWord=p=>({owner:'Owner',edit:'Edit',comment:'Comment',view:'View'}[p
 const rmLink_=code=>APP_URL+'#r='+code;
 function rmErr(e){
   const m=String(e&&e.message||'');
-  const t={no_edit:'You can view this space but not add to it.',not_yours:'Only the person who added this can cancel it.',need_title:'Give the space a title.',need_reason:'Say why it is cancelled.',need_name:'Type the person’s name.',no_chat:'You can read the chat but not write in it.',photo_big:'That photo is too big. Try another.',bad_photo:'That photo could not be used.',photos_full:'This space has reached its photo limit.',too_many_photos:'Up to 5 photos at a time.',bad_amount:'Enter an amount above zero.',owner_cannot_leave:'The owner cannot leave. Delete the space instead.',too_many:'You already have the most spaces allowed.'};
+  const t={'Could not find the function':'This needs the Build 81 database script. The space owner has to run it once.',voice_big:'That voice note is too long. The limit is 3 minutes.',voices_full:'This space has reached its 100 voice notes.',bad_voice:'That recording could not be used.',no_msg:'The message you are replying to is no longer there.',no_edit:'You can view this space but not add to it.',not_yours:'Only the person who added this can cancel it.',need_title:'Give the space a title.',need_reason:'Say why it is cancelled.',need_name:'Type the person’s name.',no_chat:'You can read the chat but not write in it.',photo_big:'That photo is too big. Try another.',bad_photo:'That photo could not be used.',photos_full:'This space has reached its photo limit.',too_many_photos:'Up to 5 photos at a time.',bad_amount:'Enter an amount above zero.',owner_cannot_leave:'The owner cannot leave. Delete the space instead.',too_many:'You already have the most spaces allowed.'};
   for(const k in t)if(m.indexOf(k)>=0&&!spOffline(e))return t[k];
   return spErrText(e);
 }
@@ -3769,12 +3809,13 @@ function rmMainHtml(st){
   if(old.length)h+='<div class="rmold">'+old.map(x=>'Round '+x.n+' is not settled: '+esc(x.owes.length?x.owes.map(o=>rmOweText(st,o)).join(', '):x.line)+'.').join('<br>')+'</div>';
   const ls=st.lines.filter(l=>l.round===cur).sort((a,b)=>a.ts-b.ts||(a.id<b.id?-1:1));
   h+='<div class="rmls">'+(ls.length?ls.map(l=>rmLineRow(st,l)).join(''):'<div class="shemp">Nothing in Round '+cur+' yet.</div>')+'</div>';
+  h+='<div class="rmfoot">';
   if(rmCan(st,'edit')&&cur===lat){
     h+='<div class="rmbtns"><button type="button" class="btn rmin" data-rma="in">+ Money in</button><button type="button" class="btn rmout" data-rma="out">− Money out</button></div>';
     h+='<button type="button" class="btn" data-rmn="1">Start Round '+(lat+1)+'</button>';
   }else if(!rmCan(st,'edit'))h+='<div class="shnote">You have '+esc(rmPermWord(st.me.perm).toLowerCase())+' access. '+(st.me.perm==='comment'?'You can use the chat.':'You can look, but not add.')+'</div>';
   else h+='<button type="button" class="btn" data-rmr="'+lat+'">Go to Round '+lat+' to add</button>';
-  return h;
+  return h+'</div>';
 }
 function renderRoom(el){
   const st=rmGet(curRm);if(!st){curRm=null;return;}
@@ -3790,7 +3831,7 @@ function rmRerenderMain(){
 }
 /* ---------- opening, loading, polling ---------- */
 async function rmOpen(id){
-  curRm=id;rmRound=0;rmMsgs=[];rmLast=0;rmChatOn=false;rmPend=[];rmLink=null;rmStale=false;
+  rmRecCancel();rmQuote=null;curRm=id;rmRound=0;rmMsgs=[];rmLast=0;rmChatOn=false;rmPend=[];rmLink=null;rmStale=false;
   renderShared();window.scrollTo(0,0);rmStart();
   rmRefresh(true);
 }
@@ -3808,8 +3849,8 @@ async function rmRefresh(first){
     if(spOffline(e)&&!rmStale&&curRm===id){rmStale=true;rmRerenderMain();}
   }
 }
-function rmStart(){rmStop();rmTick=0;rmTimer=setInterval(rmPoll,4000);}
-function rmStop(){if(rmTimer){clearInterval(rmTimer);rmTimer=null;}}
+function rmStart(){if(rmTimer){clearInterval(rmTimer);rmTimer=null;}rmTick=0;rmTimer=setInterval(rmPoll,4000);}
+function rmStop(){if(rmTimer){clearInterval(rmTimer);rmTimer=null;}rmRecCancel();rmStopPlay();}
 async function rmPoll(){
   if(document.hidden)return;
   const b=$('#sharedBody');
@@ -4029,13 +4070,15 @@ function rmChatOpenOverlay(){
   document.body.classList.add('lock');
   rmChatMount(ov,true);
 }
-function rmChatClose(){document.querySelectorAll('.rmchatov').forEach(n=>n.remove());document.body.classList.remove('lock');rmChatOn=false;}
+function rmChatClose(){rmRecCancel();rmStopPlay();document.querySelectorAll('.rmchatov').forEach(n=>n.remove());document.body.classList.remove('lock');rmChatOn=false;}
 function rmChatHead(){const st=rmGet(curRm),h=$('#rm-chat .rmch');if(!st||!h)return;const np=st.members.filter(m=>m.claimed||m.mid==='o').length;h.querySelector('small').textContent=st.title+' · '+np+(np===1?' person':' people');}
 async function rmChatMount(box,overlay){
   const st=rmGet(curRm);if(!st)return;
-  box.innerHTML='<div class="rmchat" id="rm-chat"><div class="rmch"><div><b>Chat</b><small></small></div>'+(overlay?'<button type="button" class="link" data-rc="back">Back</button>':'')+'</div><div class="rmmsgs" id="rm-msgs"></div><div id="rm-tray"></div>'
+  box.innerHTML='<div class="rmchat" id="rm-chat"><div class="rmch"><div><b><span class="rmgir" aria-hidden="true">'+rmGir()+'</span>Chat</b><small></small></div>'+(overlay?'<button type="button" class="link" data-rc="back">Back</button>':'<button type="button" class="rmxp" data-rc="expand">'+rmXpText()+'</button>')+'</div><div class="rmmsgs" id="rm-msgs"></div><div id="rm-tray"></div><div id="rm-rec"></div>'
    +(rmCan(st,'chat')?'<div class="rmcomp"><button type="button" class="rmplus" data-rc="plus" aria-label="Attach">+</button><textarea id="rm-in" rows="1" maxlength="2000" placeholder="Write a message"></textarea><button type="button" class="rmsend" data-rc="send" aria-label="Send">➤</button></div>':'<div class="shnote" style="margin:8px 4px">You have view access. You can read the chat but not write in it.</div>')+'</div>';
   box.onclick=rmChatClick;
+  rmGestures(box);
+  rmRecDraw();
   const ta=box.querySelector('#rm-in');
   if(ta){ta.oninput=()=>{ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px';};}
   rmChatHead();rmTrayDraw();rmChatRender(true);
@@ -4045,13 +4088,15 @@ function rmChatRefreshCards(){if($('#rm-msgs'))rmChatRender();}
 function rmMsgHtml(st,m,day){
   const mine=m.by===st.me.mid,l=m.line?st.lines.find(x=>x.id===m.line):null;
   let h=day?'<div class="rmday">'+esc(day)+'</div>':'';
-  h+='<div class="rmm '+(mine?'me':'ot')+'">'+(mine?'':'<span class="rmav" style="background:'+rmCol(m.by)+'">'+esc((rmNm(st,m.by)||'?').charAt(0).toUpperCase())+'</span>')
+  h+='<div class="rmm '+(mine?'me':'ot')+'" data-mid="'+esc(String(m.id))+'">'+(mine?'':'<span class="rmav" style="background:'+rmCol(m.by)+'">'+esc((rmNm(st,m.by)||'?').charAt(0).toUpperCase())+'</span>')
    +'<div class="rmbub">'+(mine?'':'<b class="rmnm" style="color:'+rmCol(m.by)+'">'+esc(rmNm(st,m.by))+'</b>');
+  if(m.reply){const q=rmMsgs.find(x=>x.id===m.reply);h+='<button type="button" class="rmq" data-goto="'+esc(String(m.reply))+'"><b>'+esc(q?rmWho(st,q.by):'Earlier message')+'</b><span>'+esc(q?rmSnip(st,q):'')+'</span></button>';}
+  if(m.voice)h+=rmVoiceHtml(m);
   if(l)h+='<button type="button" class="rmcard'+(l.x?' x':'')+'" data-rml="'+esc(l.id)+'"><span><b>'+esc(l.kind==='in'?'From '+rmNm(st,l.who):(l.place||'Spent'))+'</b><small>'+esc((l.kind==='in'?'Money in':'Added by '+rmNm(st,l.by))+(l.medium?' · '+l.medium:'')+(l.x?' · Cancelled':''))+'</small></span><span class="rma '+(l.kind==='in'?'in':'out')+'">'+(l.kind==='in'?'+ ':'− ')+money(l.amount)+'</span></button>';
   else if(m.line)h+='<div class="rmcard x"><small>An entry that is no longer here</small></div>';
   if(m.photos&&m.photos.length)h+='<div class="rmph">'+m.photos.map(p=>'<button type="button" class="rmth" data-ph="'+esc(p)+'" aria-label="Open photo"></button>').join('')+'</div>';
   if(m.body)h+='<div class="rmtx">'+esc(m.body)+'</div>';
-  return h+'<span class="rmtm">'+rmTime(m.ts)+(mine?' ✓':'')+'</span></div></div>';
+  return h+'<span class="rmtm">'+(rmCan(st,'chat')?'<button type="button" class="rmrp" data-reply="'+esc(String(m.id))+'" aria-label="Reply">↩ Reply</button>':'')+rmTime(m.ts)+(mine?' ✓':'')+'</span></div></div>';
 }
 function rmChatRender(scrollEnd){
   const st=rmGet(curRm),box=$('#rm-msgs');if(!st||!box)return;
@@ -4060,6 +4105,7 @@ function rmChatRender(scrollEnd){
   rmMsgs.forEach(m=>{const d=rmDay(m.ts);h+=rmMsgHtml(st,m,d!==last?d:'');last=d;});
   box.innerHTML=h||'<div class="shemp" style="text-align:center">No messages yet. Say hello, or share a receipt.</div>';
   box.querySelectorAll('.rmth').forEach(b=>rmThumb(b));
+  rmPlayPaint();
   if(scrollEnd||near)box.scrollTop=box.scrollHeight;
 }
 function rmThumb(b){
@@ -4075,6 +4121,8 @@ function rmTrayDraw(){
   const t=$('#rm-tray');if(!t)return;
   const st=rmGet(curRm),l=rmLink&&st?st.lines.find(x=>x.id===rmLink):null;
   let h='';
+  const qm=rmQuote&&st?rmMsgs.find(x=>x.id===rmQuote):null;
+  if(qm)h+='<div class="rmtr"><span class="rmtl rmq"><b>Replying to '+esc(qm.by===st.me.mid?'yourself':rmNm(st,qm.by))+'</b><span>'+esc(rmSnip(st,qm))+'</span></span><button type="button" class="rmx2" data-rc="unquote" aria-label="Stop replying">✕</button></div>';
   if(l)h+='<div class="rmtr"><span class="rmtl"><b>Entry: '+esc(l.kind==='in'?'From '+rmNm(st,l.who):(l.place||'Spent'))+'</b><small>'+(l.kind==='in'?'+ ':'− ')+money(l.amount)+'</small></span><button type="button" class="rmx2" data-rc="unlink" aria-label="Remove entry">✕</button></div>';
   if(rmPend.length)h+='<div class="rmtr">'+rmPend.map((p,i)=>'<span class="rmpt" style="background-image:url(\''+p.data+'\')"><button type="button" data-rc="drop" data-i="'+i+'" aria-label="Remove photo">✕</button></span>').join('')+'<span class="rmtl"><small>'+rmPend.length+(rmPend.length===1?' photo':' photos')+' · made small to save space</small></span></div>';
   t.innerHTML=h;
@@ -4108,6 +4156,9 @@ function rmLinkSheet(){
 }
 async function rmChatClick(e){
   const st=rmGet(curRm);if(!st)return;
+  const pl=e.target.closest('[data-vn]');if(pl){rmPlay(pl.dataset.vn);return;}
+  const rp=e.target.closest('[data-reply]');if(rp){rmReplyTo(+rp.dataset.reply);return;}
+  const gt=e.target.closest('[data-goto]');if(gt){rmGoto(gt.dataset.goto);return;}
   const ph=e.target.closest('[data-ph]');
   if(ph){const d=await rmPhoto(ph.dataset.ph);if(d){const s=openSheet('<img class="rmbigph" src="'+d+'" alt="Photo"><button class="btn" id="rv-x">Close</button>');s.querySelector('#rv-x').onclick=closeSheet;}return;}
   const rl=e.target.closest('[data-rml]');if(rl){const l=st.lines.find(x=>x.id===rl.dataset.rml);if(l)rmLineSheet(st,l);return;}
@@ -4115,12 +4166,17 @@ async function rmChatClick(e){
   const a=b.dataset.rc;
   if(a==='back'){rmChatClose();return;}
   if(a==='unlink'){rmLink=null;rmTrayDraw();return;}
+  if(a==='unquote'){rmQuote=null;rmTrayDraw();return;}
+  if(a==='expand'){rmSetWide(!document.body.classList.contains('rmchw'));b.textContent=rmXpText();return;}
+  if(a==='reccancel'){rmRecCancel();return;}
+  if(a==='recsend'){rmRecSend();return;}
   if(a==='drop'){rmPend.splice(+b.dataset.i,1);rmTrayDraw();return;}
   if(a==='plus'){
-    const s=openSheet('<h2>Add to the chat</h2><button type="button" class="tycard" data-k="cam"><b>Camera</b><span>Take a photo now</span></button><button type="button" class="tycard" data-k="pic"><b>Photos</b><span>Choose up to 5</span></button><button type="button" class="tycard" data-k="lnk"><b>Link an entry</b><span>Point at a spend or money in</span></button><button class="btn" id="rp2-x">Cancel</button>');
+    const s=openSheet('<h2>Add to the chat</h2><button type="button" class="tycard" data-k="cam"><b>Camera</b><span>Take a photo now</span></button><button type="button" class="tycard" data-k="pic"><b>Photos</b><span>Choose up to 5</span></button><button type="button" class="tycard" data-k="vn"><b>Voice note</b><span>Record up to 3 minutes</span></button><button type="button" class="tycard" data-k="lnk"><b>Link an entry</b><span>Point at a spend or money in</span></button><button class="btn" id="rp2-x">Cancel</button>');
     s.querySelector('#rp2-x').onclick=closeSheet;
     s.onclick=ev=>{const c=ev.target.closest('[data-k]');if(!c)return;const k=c.dataset.k;
       if(k==='lnk'){rmLinkSheet();return;}
+      if(k==='vn'){closeSheet();rmRecStart();return;}
       if(rmPend.length>=5){closeSheet();toast('Up to 5 photos at a time');return;}
       closeSheet();rmFileIn(k==='cam').click();};
     return;
@@ -4131,18 +4187,138 @@ async function rmSend(){
   if(rmBusy)return;
   const st=rmGet(curRm),ta=$('#rm-in');if(!st||!ta)return;
   const body=ta.value.trim();
-  if(!body&&!rmPend.length&&!rmLink)return;
+  if(!body&&!rmPend.length&&!rmLink&&!rmQuote)return;
+  if(!body&&!rmPend.length&&!rmLink){toast('Write something to go with your reply');return;}
   rmBusy=true;const btn=$('#rm-chat [data-rc="send"]');if(btn)btn.disabled=true;
   try{
     const ids=[];
     for(const p of rmPend){await sbRpc('rm_photo_put',{p_id:st.id,p_pid:p.pid,p_data:p.data});rmPh[p.pid]=p.data;ids.push(p.pid);}
-    const a=await sbRpc('rm_send',{p_id:st.id,p_body:body,p_line:rmLink,p_photos:ids});
-    ta.value='';ta.style.height='auto';rmPend=[];rmLink=null;rmTrayDraw();
+    const a=rmQuote?await sbRpc('rm_send2',{p_id:st.id,p_body:body,p_line:rmLink,p_photos:ids,p_reply:rmQuote,p_voice:null}):await sbRpc('rm_send',{p_id:st.id,p_body:body,p_line:rmLink,p_photos:ids});
+    ta.value='';ta.style.height='auto';rmPend=[];rmLink=null;rmQuote=null;rmTrayDraw();
     rmMsgs=rmMsgs.concat((a||[]).filter(m=>!rmMsgs.some(x=>x.id===m.id)));rmLast=rmMsgs.length?rmMsgs[rmMsgs.length-1].id:rmLast;
     rmChatRender(true);
     rmPollMsgs();
   }catch(e){toast(rmErr(e));}
   finally{rmBusy=false;if(btn)btn.disabled=false;}
+}
+
+/* ---------- build 81: giraffe, wider chat, quoting, voice notes ---------- */
+let rmQuote=null,rmRec=null,rmAudio=null,rmPlaying=null,rmGirN=0;
+const rmVo={};
+const XPK='wiw.chatwide.v1';
+try{if(localStorage.getItem(XPK)==='1')document.body.classList.add('rmchw');}catch(e){}
+function rmSetWide(on){document.body.classList.toggle('rmchw',on);try{localStorage.setItem(XPK,on?'1':'0');}catch(e){}}
+const rmXpText=()=>document.body.classList.contains('rmchw')?'⤡ Shrink chat':'⤢ Expand chat';
+function rmGir(){const g=document.querySelector('#ghBtn svg');if(!g)return GIR_HTML;rmGirN++;return g.outerHTML.replace(/hdm/g,'hdm'+rmGirN);}
+const rmDur=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+const rmBars=(seed,n)=>{let h=0;for(let i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;let o='';for(let i=0;i<n;i++){h=(h*1103515245+12345)>>>0;o+='<i style="height:'+(5+(h>>>16)%18)+'px"></i>';}return o;};
+function rmSnip(st,m){
+  if(m.voice)return 'Voice note, '+rmDur(m.secs||0);
+  if(m.body)return m.body.length>80?m.body.slice(0,80)+'…':m.body;
+  if(m.photos&&m.photos.length)return m.photos.length===1?'Photo':m.photos.length+' photos';
+  const l=m.line?st.lines.find(x=>x.id===m.line):null;
+  return l?(l.kind==='in'?'Money in ':'Money out ')+money(l.amount):'Message';
+}
+const rmVoiceHtml=m=>'<div class="rmvn"><button type="button" class="rmpl" data-vn="'+esc(m.voice)+'" data-secs="'+(m.secs||0)+'" aria-label="Play voice note">▶</button><span class="rmwv">'+rmBars(m.voice,24)+'</span><small>'+rmDur(m.secs||0)+'</small></div>';
+function rmPlayPaint(){
+  document.querySelectorAll('.rmpl').forEach(b=>{
+    const on=rmPlaying===b.dataset.vn&&rmAudio,secs=+b.dataset.secs||1,box=b.parentNode,bars=box.querySelectorAll('.rmwv i');
+    b.textContent=on&&!rmAudio.paused?'❚❚':'▶';
+    const f=on?rmAudio.currentTime/secs:0;
+    bars.forEach((x,i)=>x.classList.toggle('on',i<f*bars.length));
+    box.querySelector('small').textContent=rmDur(on&&rmAudio.currentTime>0?rmAudio.currentTime:secs);
+  });
+}
+function rmStopPlay(){if(rmAudio){try{rmAudio.pause();}catch(e){}}rmAudio=null;rmPlaying=null;}
+async function rmPlay(vid){
+  if(rmRec)return toast('Finish your recording first');
+  if(rmPlaying===vid&&rmAudio){if(rmAudio.paused)rmAudio.play().catch(()=>{});else rmAudio.pause();return;}
+  rmStopPlay();rmPlaying=vid;const id=curRm;
+  let d=rmVo[vid];
+  if(!d){try{d=await sbRpc('rm_voice_get',{p_id:id,p_vid:vid});}catch(e){rmPlaying=null;toast(rmErr(e));return;}
+    if(typeof d!=='string'||d.indexOf('data:audio/')!==0){rmPlaying=null;return;}rmVo[vid]=d;}
+  if(curRm!==id||rmPlaying!==vid)return;
+  const a=new Audio(d);rmAudio=a;
+  a.onplay=a.onpause=a.ontimeupdate=()=>{if(rmAudio===a)rmPlayPaint();};
+  a.onended=()=>{if(rmAudio===a){rmStopPlay();rmPlayPaint();}};
+  a.play().catch(()=>{toast('This phone could not play that voice note');});
+}
+function rmRecDraw(){
+  const box=$('#rm-rec'),comp=$('#rm-chat .rmcomp:not(.rec)');if(!box||!comp)return;
+  comp.hidden=!!rmRec;
+  if(!rmRec){box.innerHTML='';return;}
+  const t=rmRec.stopped?rmRec.secs:Math.min(180,(Date.now()-rmRec.t0)/1000);
+  box.innerHTML='<div class="rmcomp rec"><button type="button" class="rmplus rmdel" data-rc="reccancel" aria-label="Delete recording">✕</button><div class="rmrec" role="status"><span class="rmdot'+(rmRec.stopped?' off':'')+'"></span><b>'+rmDur(t)+'</b><span>'+(rmRec.busy?'Sending…':(rmRec.stopped?(t>=179?'3 minutes reached. Send or delete.':'Ready to send'):'Recording. Send when done.'))+'</span></div><button type="button" class="rmsend" data-rc="recsend" aria-label="Send voice note"'+(rmRec.busy?' disabled':'')+'>➤</button></div>';
+}
+async function rmRecStart(){
+  if(rmRec)return;
+  rmStopPlay();rmPlayPaint();
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder))return toast('This browser cannot record voice notes');
+  const R=rmRec={chunks:[],t0:Date.now(),stopped:false,secs:0,id:curRm};
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}
+  catch(e){if(rmRec===R)rmRec=null;toast('Allow the microphone to record a voice note');return;}
+  if(rmRec!==R){stream.getTracks().forEach(x=>x.stop());return;}
+  const type=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x));
+  const mr=new MediaRecorder(stream,{...(type?{mimeType:type}:{}),audioBitsPerSecond:24000});
+  R.mr=mr;R.stream=stream;R.t0=Date.now();
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)R.chunks.push(e.data);};
+  R.done=new Promise(ok=>{mr.onstop=()=>{stream.getTracks().forEach(x=>x.stop());ok();};});
+  mr.start(1000);
+  R.timer=setInterval(()=>{if(rmRec!==R)return;if((Date.now()-R.t0)/1000>=180)rmRecHalt(R);rmRecDraw();},500);
+  rmRecDraw();
+}
+function rmRecHalt(R){
+  if(R.stopped||!R.mr)return;
+  R.stopped=true;R.secs=Math.max(1,Math.min(180,Math.round((Date.now()-R.t0)/1000)));
+  clearInterval(R.timer);try{R.mr.stop();}catch(e){}
+}
+function rmRecCancel(){
+  const R=rmRec;if(!R)return;rmRec=null;
+  clearInterval(R.timer);try{if(R.mr&&R.mr.state!=='inactive')R.mr.stop();}catch(e){}
+  if(R.stream)R.stream.getTracks().forEach(x=>x.stop());
+  rmRecDraw();
+}
+async function rmRecSend(){
+  const R=rmRec,st=rmGet(curRm);if(!R||!R.mr||R.busy||!st||R.id!==st.id)return;
+  rmRecHalt(R);R.busy=true;rmRecDraw();
+  try{
+    await R.done;
+    if(!R.data){const blob=new Blob(R.chunks,{type:R.mr.mimeType||'audio/webm'});
+      R.data=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>no(new Error('bad_voice'));f.readAsDataURL(blob);});
+      R.vid='v'+uid()+uid().slice(0,4);}
+    if(rmRec!==R)return;
+    await sbRpc('rm_voice_put',{p_id:st.id,p_vid:R.vid,p_data:R.data,p_secs:R.secs});
+    if(rmRec!==R)return;
+    const a=await sbRpc('rm_send2',{p_id:st.id,p_body:'',p_line:null,p_photos:[],p_reply:rmQuote,p_voice:R.vid});
+    rmVo[R.vid]=R.data;rmRec=null;rmQuote=null;
+    rmMsgs=rmMsgs.concat((a||[]).filter(m=>!rmMsgs.some(x=>x.id===m.id)));rmLast=rmMsgs.length?rmMsgs[rmMsgs.length-1].id:rmLast;
+    rmRecDraw();rmTrayDraw();rmChatRender(true);rmPollMsgs();
+  }catch(e){R.busy=false;rmRecDraw();toast(rmErr(e));}
+}
+function rmReplyTo(id){
+  const st=rmGet(curRm);if(!st||!rmCan(st,'chat'))return;
+  rmQuote=id;rmTrayDraw();const i=$('#rm-in');if(i&&!rmRec)i.focus();
+}
+function rmGoto(id){
+  const el=document.querySelector('#rm-msgs .rmm[data-mid="'+id+'"]');if(!el)return;
+  el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400);
+}
+/* swipe right, press and hold, or right-click a message to reply */
+function rmGestures(box){
+  let x0=0,y0=0,row=null;
+  box.ontouchstart=e=>{row=e.target.closest('.rmm');if(!row)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;};
+  box.ontouchend=e=>{if(!row)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0),r=row;row=null;if(dx>60&&dy<40)rmReplyTo(+r.dataset.mid);};
+  box.oncontextmenu=e=>{
+    const r=e.target.closest('.rmm'),st=rmGet(curRm);if(!r||!st)return;
+    e.preventDefault();
+    const m=rmMsgs.find(x=>x.id===+r.dataset.mid);if(!m)return;
+    const can=rmCan(st,'chat');if(!can&&!m.body)return;
+    const s=openSheet('<h2>Message</h2><div class="muted">'+esc(rmSnip(st,m))+'</div>'+(can?'<button class="btn pri" id="mm-r">Reply</button>':'')+(m.body?'<button class="btn" id="mm-c">Copy text</button>':'')+'<button class="btn" id="mm-x">Close</button>');
+    s.querySelector('#mm-x').onclick=closeSheet;
+    const rb=s.querySelector('#mm-r');if(rb)rb.onclick=()=>{closeSheet();rmReplyTo(m.id);};
+    const cb=s.querySelector('#mm-c');if(cb)cb.onclick=async()=>{closeSheet();toast(await copyText(m.body)?'Copied':'Couldn’t copy');};
+  };
 }
 /* ---------- clicks in the room, and the list ---------- */
 function rmClick(e){
@@ -6088,7 +6264,7 @@ function openGuide(key,i){
   const ab=s.querySelector('#gd-a');if(ab)ab.onclick=a.go;
 }
 
-const TW_BUILD=80;
+const TW_BUILD=81;
 function techInfo(){
   const ua=navigator.userAgent,br=(ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/)||[]),bn={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[br[1]]||'a browser';
   const os=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iPhone or iPad':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'another system';
@@ -6152,7 +6328,7 @@ function openPrivacy(){
    +sec('What stays on your phone',['Your ‘Money Out’ entries, your reasons and notes, ‘Owed’ and loans, receipt photos, backups and your PIN are kept only on this phone, in this browser. I cannot see them. If you clear your browser data they are gone, unless you made a backup.','Reading a receipt photo happens on your phone. The reading tool is downloaded from a public content network (jsDelivr) the first time you use it, so that network sees a normal web request from you. Your photo is not uploaded.'])
    +'<button type="button" class="btn" id="pv-rk">Your data and risks: what can wipe your records, and how to back up</button>'
    +sec('What ‘online’ means',['In Twimali, ‘online’ does not mean public. It means a shared space is kept on a secure database (Supabase) so the people you invite can see the same numbers. Nobody else can browse or find it. Only people with their own private link can open it, so share links only with people you trust.'])
-   +sec('What goes online, only if you use it',['If you put a shared space online, its name, the people in it (the names you typed), and its entries (who paid or gave, amounts, notes and times) are stored with Supabase, our database host, so everyone with the link sees the same numbers. Receipt photos are not uploaded.','There are no accounts. Your phone gets an anonymous sign-in with no email and no password. Anyone who has a space\u2019s private link can open it, so share links only with people you trust. You can leave or delete a space in the app.'])
+   +sec('What goes online, only if you use it',['If you put a shared space online, its name, the people in it (the names you typed), and its entries (who paid or gave, amounts, notes and times) are stored with Supabase, our database host, so everyone with the link sees the same numbers. The receipt photos kept with your own entries are not uploaded. In a regular space, the chat messages, and any photos or voice notes you send in it, are stored there too.','There are no accounts. Your phone gets an anonymous sign-in with no email and no password. Anyone who has a space\u2019s private link can open it, so share links only with people you trust. You can leave or delete a space in the app.'])
    +sec('Payments',['Paid plans are taken by Paystack, through M-PESA, card or other ways Paystack offers. Paystack handles your phone number, your email and the payment itself, and sends your receipt. I never see your M-PESA PIN or your card details.','On my side I keep the payment reference, the amount, the plan, the last 3 digits of your phone number, and a scrambled fingerprint (a hash) of your email, so that ‘Restore my plan’ can check you. The email itself is not stored in readable form.'])
    +sec('What I do not do',['No adverts. I do not sell or share your data. There is no tracking by advertisers or analytics tools in Twimali.'])
    +sec('Your rights',['Under the Kenya Data Protection Act, 2019, you can ask what is held about you, ask for it to be corrected, and ask for it to be deleted.','Most of your data is on your phone and you control it: delete entries, clear the browser data, or remove a space. For anything held online, or a payment record, contact me with your payment reference or the space name.'])
