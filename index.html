@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f6e56">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-s6THqjvt310DrP+Lzhy26y7Yau4igJaUljb54KGSuSM=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rxATTqkW3YF9oqrOTvxB2+x+ar5cVmiFFi9W2pOM6YY=' 'sha256-08S5KjDN8waZKrC+ofK5F++5C+pLphZTUOZS5t/EN0Y=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lwfozzjypopplqjemadq.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="author" content="MK">
 <meta name="copyright" content="© 2026 MK. All rights reserved.">
 <!-- Twimali. Copyright (c) 2026 MK. All rights reserved. Copying, hosting or reusing this code or design needs written permission from MK. -->
@@ -533,6 +533,25 @@ header>*{grid-row:1}
 .rmtl{display:flex;flex-direction:column;flex:1;min-width:0}.rmtl small{color:var(--muted)}
 .rmpt{position:relative;width:52px;height:52px;border-radius:8px;background:var(--tint) center/cover no-repeat;flex:none}.rmpt button,.rmx2{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:50%;width:22px;height:22px;font-size:11px;padding:0;line-height:1}.rmpt button{position:absolute;top:-6px;right:-6px}
 .rmcard1 .s{margin-top:2px}
+
+/* ---- build 82 */
+#gc-btn{display:flex;align-items:center;justify-content:center;gap:8px;border-color:var(--accent);margin:10px 0}#gc-btn b{background:var(--accent);color:var(--btn-ink);border-radius:10px;padding:0 8px;font-size:12px}
+.gctabs{display:flex;gap:6px;overflow-x:auto;flex:none;padding:6px 0}.gctab{flex:none;border:1px solid var(--line);background:none;color:var(--ink);border-radius:16px;padding:7px 13px;font-size:13px}.gctab b{color:var(--accent)}.gctab.on{background:var(--accent);border-color:var(--accent);color:var(--btn-ink);font-weight:600}.gctab.add{border:1px dashed var(--accent);color:var(--accent)}
+.gcpick{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:12px 2px;font-size:15px;text-align:left}.gcpick i{font-style:normal;color:var(--accent)}.gcpick small{color:var(--muted)}
+.gcpay{border:1px solid var(--yel-line);border-radius:10px;padding:8px 10px;min-width:200px}.gcok{color:var(--accent);font-size:13px;margin-top:4px}.gcno{color:var(--danger);font-size:13px;margin-top:4px}.gcbt{display:flex;gap:6px;margin-top:8px}.gcbt .btn{margin:0;width:auto;padding:8px 12px;font-size:13px}
+.gcsw{display:flex;width:100%;gap:14px;align-items:center;justify-content:space-between;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0 12px;background:none;color:var(--ink)}.gcsw b{display:block}.gcsw small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.gcsw i{flex:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative}.gcsw i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.gcsw[aria-checked="true"] i{background:var(--accent)}.gcsw[aria-checked="true"] i:after{left:21px}
+.gcov .rmmsgs{flex:1;min-height:0}
+@media (min-width:1000px){
+  .rmchatov.gcov{left:auto;width:var(--gcw);padding:14px 20px 14px 0;background:none}
+  .gcov #rm-chat{flex:1;display:flex;flex-direction:column;height:100%;max-width:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+  body{--gcw:clamp(330px,30vw,390px)}
+  body.gcopen{padding-right:var(--gcw)}
+  body.gcopen.rmchw{--gcw:max(430px,calc(100vw - 720px))}
+}
+@media (min-width:1000px) and (max-width:1149px){
+  body.gcopen.rmchw{--gcw:clamp(330px,30vw,390px)}.gcov .rmxp{display:none}
+}
 
 /* ---- build 81 */
 .rmch b{display:flex;align-items:center;gap:8px}.rmgir{display:inline-flex;width:24px;height:24px}.rmgir svg{width:24px;height:24px}
@@ -2115,6 +2134,7 @@ function showPage(n){
   if(n==='settings'&&payS.plan)planGet().catch(()=>{});
   try{renderDueCards();}catch(e){}
   noticeRefresh();
+  gcSync();
 }
 /* ---------- back button: closes what is open, then goes back page by page, and only then leaves ---------- */
 function navStep(){
@@ -2875,12 +2895,13 @@ function openRisks(){
 }
 function renderShared(){
   const el=$('#sharedBody'),sp=spaces.find(x=>x.id===curSp);
-  if(curRm&&rmGet(curRm)){el.className='inspace rmv';renderRoom(el);renderDueCards();el.onclick=rmClick;return;}
-  curRm=null;rmStop();
+  if(curRm&&!gc&&rmGet(curRm)){el.className='inspace rmv';renderRoom(el);renderDueCards();el.onclick=rmClick;return;}
+  if(!gc){curRm=null;rmStop();}
   el.className=sp?'inspace':'splist';
   if(!sp){curSp=null;renderSpaceList(el);}else renderSpace(el,sp);
   renderDueCards();
   el.onclick=shClick;
+  gcSync();
 }
 function spSummary(sp,c){
   if(sp.type==='money'){const h=moneyHead(sp,c);return {bar:c.inn>0?Math.max(0,Math.min(100,(c.inn-c.spent)/c.inn*100)):null,text:h.amt?h.line+' '+CUR+' '+money(h.amt):'All square'};}
@@ -3309,6 +3330,7 @@ function openSpaceSettings(sp){
   if(sp.type==='money'&&sp.side==='recv')h+='<button type="button" class="btn" id="st-ln">This is a loan: move to Owed</button><div class="muted">Money you must pay back belongs in Owed. What you spent stays in Money Out as yours.</div>';
   h+='<button type="button" class="btn" id="st-on" style="margin-top:8px">'+(sp.on?'Online sharing and invite':'Share online and invite')+'</button><div class="muted">People you invite can see this space and add entries from their own phones.</div><div class="ferr" id="st-e" hidden></div><button class="btn pri" id="st-s">Save</button><button class="btn" id="st-d" style="color:var(--danger)">Delete this space</button><button class="btn" id="st-c">Close</button>';
   const s=openSheet(h);pkWire(s);
+  if(sp.type==='regular'&&sp.on)gcSwitch(s,sp);
   {const mv=s.querySelector('#st-ln');if(mv){let armedL=false;mv.onclick=()=>{if(!armedL){armedL=true;mv.textContent='Tap again to move it';return;}const id=moveSpaceToLoan(sp);if(id){closeSheet();lnTab='owe';showPage('loans');openLoan(id);toast('Moved to Owed');}};}}
   const others=()=>draft.filter(m=>m.id!=='me');
   const drawW=()=>{const b=s.querySelector('#st-wb');b.innerHTML='<div class="chips" id="st-w"><button type="button" class="chip'+(who==='all'?' on':'')+'" data-w="all">Everyone</button><button type="button" class="chip'+(who==='me'?' on':'')+'" data-w="me">Only me</button>'+others().map(m=>'<button type="button" class="chip'+(who==='one:'+m.id?' on':'')+'" data-w="one:'+esc(m.id)+'">Only '+esc(m.name||'?')+'</button>').join('')+'</div>';b.onclick=e=>{const c=e.target.closest('[data-w]');if(!c)return;who=c.dataset.w;drawW();};};drawW();
@@ -3743,7 +3765,7 @@ let rmSkip=false,curRm=null,rmRound=0,rmMsgs=[],rmLast=0,rmTimer=null,rmTick=0,r
 const rmPh={};
 const rmWide=()=>matchMedia('(min-width:1000px)').matches;
 const rmSave=()=>{try{localStorage.setItem(RMK,JSON.stringify(rooms));}catch(e){}};
-const rmGet=id=>rooms.find(r=>r.id===id);
+const rmGet=id=>(typeof id==='string'&&id.indexOf('sp:')===0)?gcRoom(id):rooms.find(r=>r.id===id);
 function rmPut(st){const i=rooms.findIndex(r=>r.id===st.id);if(i>=0)rooms[i]=st;else rooms.unshift(st);rmSave();}
 const rmCan=(st,k)=>{const p=st.me.perm;return k==='edit'?(p==='owner'||p==='edit'):(k==='chat'?p!=='view':p==='owner');};
 const rmNm=(st,mid)=>{const m=st.members.find(x=>x.mid===mid);return m?m.name:'Someone';};
@@ -3751,7 +3773,7 @@ const rmPermWord=p=>({owner:'Owner',edit:'Edit',comment:'Comment',view:'View'}[p
 const rmLink_=code=>APP_URL+'#r='+code;
 function rmErr(e){
   const m=String(e&&e.message||'');
-  const t={'Could not find the function':'This needs the Build 81 database script. The space owner has to run it once.',voice_big:'That voice note is too long. The limit is 3 minutes.',voices_full:'This space has reached its 100 voice notes.',bad_voice:'That recording could not be used.',no_msg:'The message you are replying to is no longer there.',no_edit:'You can view this space but not add to it.',not_yours:'Only the person who added this can cancel it.',need_title:'Give the space a title.',need_reason:'Say why it is cancelled.',need_name:'Type the person’s name.',no_chat:'You can read the chat but not write in it.',photo_big:'That photo is too big. Try another.',bad_photo:'That photo could not be used.',photos_full:'This space has reached its photo limit.',too_many_photos:'Up to 5 photos at a time.',bad_amount:'Enter an amount above zero.',owner_cannot_leave:'The owner cannot leave. Delete the space instead.',too_many:'You already have the most spaces allowed.'};
+  const t={'Could not find the function':'This needs the newest database script. The owner of Twimali has to run it once.',need_people:'Pick at least one person.',photos_full:'This space has reached its 200 photos.',not_member:'You are no longer in this chat.',voice_big:'That voice note is too long. The limit is 3 minutes.',voices_full:'This space has reached its 100 voice notes.',bad_voice:'That recording could not be used.',no_msg:'The message you are replying to is no longer there.',no_edit:'You can view this space but not add to it.',not_yours:'Only the person who added this can cancel it.',need_title:'Give the space a title.',need_reason:'Say why it is cancelled.',need_name:'Type the person’s name.',no_chat:'You can read the chat but not write in it.',photo_big:'That photo is too big. Try another.',bad_photo:'That photo could not be used.',photos_full:'This space has reached its photo limit.',too_many_photos:'Up to 5 photos at a time.',bad_amount:'Enter an amount above zero.',owner_cannot_leave:'The owner cannot leave. Delete the space instead.',too_many:'You already have the most spaces allowed.'};
   for(const k in t)if(m.indexOf(k)>=0&&!spOffline(e))return t[k];
   return spErrText(e);
 }
@@ -3862,7 +3884,7 @@ async function rmPoll(){
 async function rmPollMsgs(){
   const id=curRm;if(!id)return;
   try{
-    const a=await sbRpc('rm_msgs',{p_id:id,p_since:rmLast});
+    const a=await chatRpc('rm_msgs',{p_id:id,p_since:rmLast});
     if(curRm!==id||!a||!a.length)return;
     rmMsgs=rmMsgs.concat(a.filter(m=>!rmMsgs.some(x=>x.id===m.id)));rmLast=rmMsgs.length?rmMsgs[rmMsgs.length-1].id:rmLast;
     rmChatRender();
@@ -4070,8 +4092,8 @@ function rmChatOpenOverlay(){
   document.body.classList.add('lock');
   rmChatMount(ov,true);
 }
-function rmChatClose(){rmRecCancel();rmStopPlay();document.querySelectorAll('.rmchatov').forEach(n=>n.remove());document.body.classList.remove('lock');rmChatOn=false;}
-function rmChatHead(){const st=rmGet(curRm),h=$('#rm-chat .rmch');if(!st||!h)return;const np=st.members.filter(m=>m.claimed||m.mid==='o').length;h.querySelector('small').textContent=st.title+' · '+np+(np===1?' person':' people');}
+function rmChatClose(){if(gc){gcClose();return;}rmRecCancel();rmStopPlay();document.querySelectorAll('.rmchatov').forEach(n=>n.remove());document.body.classList.remove('lock');rmChatOn=false;}
+function rmChatHead(){const st=rmGet(curRm),h=$('#rm-chat .rmch');if(!st||!h)return;if(gc){const n=st.here;h.querySelector('small').textContent=st.title+' · '+n+(n===1?' person':' people');return;}const np=st.members.filter(m=>m.claimed||m.mid==='o').length;h.querySelector('small').textContent=st.title+' · '+np+(np===1?' person':' people');}
 async function rmChatMount(box,overlay){
   const st=rmGet(curRm);if(!st)return;
   box.innerHTML='<div class="rmchat" id="rm-chat"><div class="rmch"><div><b><span class="rmgir" aria-hidden="true">'+rmGir()+'</span>Chat</b><small></small></div>'+(overlay?'<button type="button" class="link" data-rc="back">Back</button>':'<button type="button" class="rmxp" data-rc="expand">'+rmXpText()+'</button>')+'</div><div class="rmmsgs" id="rm-msgs"></div><div id="rm-tray"></div><div id="rm-rec"></div>'
@@ -4102,8 +4124,10 @@ function rmChatRender(scrollEnd){
   const st=rmGet(curRm),box=$('#rm-msgs');if(!st||!box)return;
   const near=box.scrollHeight-box.scrollTop-box.clientHeight<80;
   let last='',h='';
-  rmMsgs.forEach(m=>{const d=rmDay(m.ts);h+=rmMsgHtml(st,m,d!==last?d:'');last=d;});
+  const L=gc&&gc.chat==='all'&&gc.info?rmMsgs.concat(gc.info.pays.map(p=>({pay:p,ts:Number(p.ts)||0}))).sort((a,b)=>a.ts-b.ts):rmMsgs;
+  L.forEach(m=>{const d=rmDay(m.ts);h+=m.pay?gcPayHtml(st,m.pay,d!==last?d:''):rmMsgHtml(st,m,d!==last?d:'');last=d;});
   box.innerHTML=h||'<div class="shemp" style="text-align:center">No messages yet. Say hello, or share a receipt.</div>';
+  if(gc)gcSeen();
   box.querySelectorAll('.rmth').forEach(b=>rmThumb(b));
   rmPlayPaint();
   if(scrollEnd||near)box.scrollTop=box.scrollHeight;
@@ -4114,7 +4138,7 @@ function rmThumb(b){
 }
 async function rmPhoto(pid){
   if(rmPh[pid])return rmPh[pid];
-  try{const d=await sbRpc('rm_photo_get',{p_id:curRm,p_pid:pid});if(typeof d==='string'&&d.indexOf('data:image/')===0){rmPh[pid]=d;return d;}}catch(e){}
+  try{const d=await chatRpc('rm_photo_get',{p_id:curRm,p_pid:pid});if(typeof d==='string'&&d.indexOf('data:image/')===0){rmPh[pid]=d;return d;}}catch(e){}
   return null;
 }
 function rmTrayDraw(){
@@ -4156,6 +4180,8 @@ function rmLinkSheet(){
 }
 async function rmChatClick(e){
   const st=rmGet(curRm);if(!st)return;
+  const gf=e.target.closest('[data-gcf]');if(gf){gcConfirm(gf.dataset.id,gf.dataset.gcf);return;}
+  const gt2=e.target.closest('[data-gtab]');if(gt2){gcTab(gt2.dataset.gtab);return;}
   const pl=e.target.closest('[data-vn]');if(pl){rmPlay(pl.dataset.vn);return;}
   const rp=e.target.closest('[data-reply]');if(rp){rmReplyTo(+rp.dataset.reply);return;}
   const gt=e.target.closest('[data-goto]');if(gt){rmGoto(gt.dataset.goto);return;}
@@ -4172,10 +4198,11 @@ async function rmChatClick(e){
   if(a==='recsend'){rmRecSend();return;}
   if(a==='drop'){rmPend.splice(+b.dataset.i,1);rmTrayDraw();return;}
   if(a==='plus'){
-    const s=openSheet('<h2>Add to the chat</h2><button type="button" class="tycard" data-k="cam"><b>Camera</b><span>Take a photo now</span></button><button type="button" class="tycard" data-k="pic"><b>Photos</b><span>Choose up to 5</span></button><button type="button" class="tycard" data-k="vn"><b>Voice note</b><span>Record up to 3 minutes</span></button><button type="button" class="tycard" data-k="lnk"><b>Link an entry</b><span>Point at a spend or money in</span></button><button class="btn" id="rp2-x">Cancel</button>');
+    const s=openSheet('<h2>Add to the chat</h2><button type="button" class="tycard" data-k="cam"><b>Camera</b><span>Take a photo now</span></button><button type="button" class="tycard" data-k="pic"><b>Photos</b><span>Choose up to 5</span></button><button type="button" class="tycard" data-k="vn"><b>Voice note</b><span>Record up to 3 minutes</span></button>'+(gc?gcPayItem():'')+'<button type="button" class="tycard" data-k="lnk"'+(gc?' hidden':'')+'><b>Link an entry</b><span>Point at a spend or money in</span></button><button class="btn" id="rp2-x">Cancel</button>');
     s.querySelector('#rp2-x').onclick=closeSheet;
     s.onclick=ev=>{const c=ev.target.closest('[data-k]');if(!c)return;const k=c.dataset.k;
       if(k==='lnk'){rmLinkSheet();return;}
+      if(k==='pay'){const sp=gcSp();closeSheet();if(sp)openItemForm(sp,null,'pay');return;}
       if(k==='vn'){closeSheet();rmRecStart();return;}
       if(rmPend.length>=5){closeSheet();toast('Up to 5 photos at a time');return;}
       closeSheet();rmFileIn(k==='cam').click();};
@@ -4192,8 +4219,8 @@ async function rmSend(){
   rmBusy=true;const btn=$('#rm-chat [data-rc="send"]');if(btn)btn.disabled=true;
   try{
     const ids=[];
-    for(const p of rmPend){await sbRpc('rm_photo_put',{p_id:st.id,p_pid:p.pid,p_data:p.data});rmPh[p.pid]=p.data;ids.push(p.pid);}
-    const a=rmQuote?await sbRpc('rm_send2',{p_id:st.id,p_body:body,p_line:rmLink,p_photos:ids,p_reply:rmQuote,p_voice:null}):await sbRpc('rm_send',{p_id:st.id,p_body:body,p_line:rmLink,p_photos:ids});
+    for(const p of rmPend){await chatRpc('rm_photo_put',{p_id:st.id,p_pid:p.pid,p_data:p.data});rmPh[p.pid]=p.data;ids.push(p.pid);}
+    const a=rmQuote?await chatRpc('rm_send2',{p_id:st.id,p_body:body,p_line:rmLink,p_photos:ids,p_reply:rmQuote,p_voice:null}):await chatRpc('rm_send',{p_id:st.id,p_body:body,p_line:rmLink,p_photos:ids});
     ta.value='';ta.style.height='auto';rmPend=[];rmLink=null;rmQuote=null;rmTrayDraw();
     rmMsgs=rmMsgs.concat((a||[]).filter(m=>!rmMsgs.some(x=>x.id===m.id)));rmLast=rmMsgs.length?rmMsgs[rmMsgs.length-1].id:rmLast;
     rmChatRender(true);
@@ -4235,7 +4262,7 @@ async function rmPlay(vid){
   if(rmPlaying===vid&&rmAudio){if(rmAudio.paused)rmAudio.play().catch(()=>{});else rmAudio.pause();return;}
   rmStopPlay();rmPlaying=vid;const id=curRm;
   let d=rmVo[vid];
-  if(!d){try{d=await sbRpc('rm_voice_get',{p_id:id,p_vid:vid});}catch(e){rmPlaying=null;toast(rmErr(e));return;}
+  if(!d){try{d=await chatRpc('rm_voice_get',{p_id:id,p_vid:vid});}catch(e){rmPlaying=null;toast(rmErr(e));return;}
     if(typeof d!=='string'||d.indexOf('data:audio/')!==0){rmPlaying=null;return;}rmVo[vid]=d;}
   if(curRm!==id||rmPlaying!==vid)return;
   const a=new Audio(d);rmAudio=a;
@@ -4288,9 +4315,9 @@ async function rmRecSend(){
       R.data=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>no(new Error('bad_voice'));f.readAsDataURL(blob);});
       R.vid='v'+uid()+uid().slice(0,4);}
     if(rmRec!==R)return;
-    await sbRpc('rm_voice_put',{p_id:st.id,p_vid:R.vid,p_data:R.data,p_secs:R.secs});
+    await chatRpc('rm_voice_put',{p_id:st.id,p_vid:R.vid,p_data:R.data,p_secs:R.secs});
     if(rmRec!==R)return;
-    const a=await sbRpc('rm_send2',{p_id:st.id,p_body:'',p_line:null,p_photos:[],p_reply:rmQuote,p_voice:R.vid});
+    const a=await chatRpc('rm_send2',{p_id:st.id,p_body:'',p_line:null,p_photos:[],p_reply:rmQuote,p_voice:R.vid});
     rmVo[R.vid]=R.data;rmRec=null;rmQuote=null;
     rmMsgs=rmMsgs.concat((a||[]).filter(m=>!rmMsgs.some(x=>x.id===m.id)));rmLast=rmMsgs.length?rmMsgs[rmMsgs.length-1].id:rmLast;
     rmRecDraw();rmTrayDraw();rmChatRender(true);rmPollMsgs();
@@ -4319,6 +4346,178 @@ function rmGestures(box){
     const rb=s.querySelector('#mm-r');if(rb)rb.onclick=()=>{closeSheet();rmReplyTo(m.id);};
     const cb=s.querySelector('#mm-c');if(cb)cb.onclick=async()=>{closeSheet();toast(await copyText(m.body)?'Copied':'Couldn’t copy');};
   };
+}
+
+/* ---------- build 82: chat for regular contributions ---------- */
+let gc=null,gcTick=0;
+const GSK='wiw.gcseen.v1';
+let gcSeenAll={};try{gcSeenAll=JSON.parse(localStorage.getItem(GSK)||'{}')||{};}catch(e){gcSeenAll={};}
+const gcBadge={};
+const gcSp=()=>gc?spaces.find(x=>x.id===gc.spid):null;
+function chatRpc(fn,a){
+  const id=String(a&&a.p_id||'');
+  if(id.indexOf('sp:')!==0)return sbRpc(fn,a);
+  const x=id.split(':'),p={p_id:x[1]},chat=x[2];
+  if(fn==='rm_msgs')return sbRpc('sp_msgs',{...p,p_chat:chat,p_since:a.p_since});
+  if(fn==='rm_send'||fn==='rm_send2')return sbRpc('sp_send',{...p,p_chat:chat,p_body:a.p_body,p_photos:a.p_photos,p_reply:a.p_reply||null,p_voice:a.p_voice||null});
+  if(fn==='rm_photo_put')return sbRpc('sp_media_put',{...p,p_chat:chat,p_mid:a.p_pid,p_data:a.p_data,p_secs:null});
+  if(fn==='rm_voice_put')return sbRpc('sp_media_put',{...p,p_chat:chat,p_mid:a.p_vid,p_data:a.p_data,p_secs:a.p_secs});
+  return sbRpc('sp_media_get',{...p,p_mid:a.p_pid||a.p_vid});
+}
+/* the chat code sees a contributions space as if it were a room */
+function gcRoom(id){
+  if(!gc||id!=='sp:'+gc.spid+':'+gc.chat||!gc.info)return undefined;
+  const i=gc.info,c=i.chats.find(x=>x.id===gc.chat)||i.chats[0];
+  return {id,title:gc.chat==='all'?i.title:gcChatName(c),me:{mid:i.me,perm:'edit'},lines:[],
+    members:i.names.map(n=>({mid:n.mid,name:n.name,claimed:n.joined})),
+    here:gc.chat==='all'?i.names.length:c.members.length+1};
+}
+const gcName=mid=>{const n=gc.info.names.find(x=>x.mid===mid);return n?n.name:'Someone';};
+function gcChatName(c){
+  if(c.id==='all')return 'Everyone';
+  if(c.name)return c.name;
+  const me=gc.info.me,who=(me==='o'?c.members:['o'].concat(c.members.filter(m=>m!==me))).map(gcName);
+  return who.length>2?who.slice(0,2).join(', ')+' +'+(who.length-2):who.join(', ');
+}
+async function gcInfo(){
+  const g=gc;if(!g)return false;
+  const info=await sbRpc('sp_info',{p_id:g.spid,p_seen:gcSeenAll[g.spid]||{}});
+  if(gc!==g||!info||!info.chats)return false;
+  const h=JSON.stringify(info),changed=h!==g.hash;g.hash=h;g.info=info;
+  gcBadge[g.spid]=info.chats.reduce((a,c)=>a+(c.id===g.chat?0:c.n),0);
+  if(changed&&$('#rm-chat')){gcTabs();rmChatHead();rmChatRender();}
+  return true;
+}
+function gcSeen(){
+  if(!gc||document.hidden||!rmLast)return;
+  const m=gcSeenAll[gc.spid]||(gcSeenAll[gc.spid]={});
+  if(m[gc.chat]===rmLast)return;
+  m[gc.chat]=rmLast;try{localStorage.setItem(GSK,JSON.stringify(gcSeenAll));}catch(e){}
+  gcBadge[gc.spid]=0;
+}
+function gcTabs(){
+  const head=$('#rm-chat .rmch');if(!head||!gc||!gc.info)return;
+  let bar=$('#rm-chat .gctabs');
+  if(!bar){bar=document.createElement('div');bar.className='gctabs';head.after(bar);}
+  const i=gc.info;
+  bar.innerHTML=i.chats.map(c=>'<button type="button" class="gctab'+(c.id===gc.chat?' on':'')+'" data-gtab="'+esc(c.id)+'">'+(c.id==='all'?'':'🔒 ')+esc(gcChatName(c))+(c.n&&c.id!==gc.chat?' <b>'+c.n+'</b>':'')+'</button>').join('')
+    +(i.me==='o'&&i.names.length>1?'<button type="button" class="gctab add" data-gtab="+">+ Side chat</button>':'');
+}
+function gcTab(id){
+  if(!gc)return;
+  if(id==='+')return gcNewSheet();
+  if(id!==gc.chat){gc.chat=id;gcMount();}
+}
+function gcNewSheet(){
+  const g=gc,picked=new Set(),others=g.info.names.filter(n=>n.mid!=='o');
+  const s=openSheet('<h2>New side chat</h2><div class="muted">Only you and the people you pick can see it.</div><div id="gn-l">'+others.map(n=>'<button type="button" class="gcpick" data-gp="'+esc(n.mid)+'" aria-pressed="false"><span>'+esc(n.name)+(n.joined?'':' <small>not joined yet</small>')+'</span><i>○</i></button>').join('')+'</div><label for="gn-n">Name (optional)</label><input id="gn-n" maxlength="40" placeholder="e.g. January payment"><div class="ferr" id="gn-e" hidden></div><button class="btn pri" id="gn-ok">Start side chat</button><button class="btn" id="gn-x">Cancel</button>');
+  s.querySelector('#gn-x').onclick=closeSheet;
+  s.querySelector('#gn-l').onclick=e=>{const b=e.target.closest('[data-gp]');if(!b)return;const m=b.dataset.gp,on=!picked.has(m);if(on)picked.add(m);else picked.delete(m);b.setAttribute('aria-pressed',on);b.querySelector('i').textContent=on?'✓':'○';};
+  s.querySelector('#gn-ok').onclick=async function(){
+    const er=t=>{const x=s.querySelector('#gn-e');x.textContent=t;x.hidden=false;};
+    if(!picked.size)return er('Pick at least one person.');
+    this.disabled=true;const cid='c'+uid()+uid().slice(0,4);
+    try{await sbRpc('sp_chat_new',{p_id:g.spid,p_cid:cid,p_name:s.querySelector('#gn-n').value.trim(),p_members:[...picked]});g.chat=cid;await gcInfo();closeSheet();if(gc===g)gcMount();}
+    catch(e){this.disabled=false;er(rmErr(e));}
+  };
+}
+function gcPayHtml(st,p,day){
+  const mine=p.mid===st.me.mid,own=st.me.mid==='o';
+  const foot=p.s==='c'?'<div class="gcok">✓ '+esc(p.by?'Confirmed by '+p.by:'Recorded')+'</div>'
+    :p.s==='x'?'<div class="gcno">Not received</div>'
+    :own?'<div class="gcbt"><button type="button" class="btn pri" data-gcf="c" data-id="'+esc(p.id)+'">Yes, received</button><button type="button" class="btn" data-gcf="x" data-id="'+esc(p.id)+'">Not yet</button></div>'
+    :'<div class="muted">Waiting for '+esc(rmNm(st,'o'))+' to confirm</div>';
+  return (day?'<div class="rmday">'+esc(day)+'</div>':'')+'<div class="rmm '+(mine?'me':'ot')+'">'+(mine?'':'<span class="rmav" style="background:'+rmCol(p.mid)+'">'+esc((rmNm(st,p.mid)||'?').charAt(0).toUpperCase())+'</span>')
+    +'<div class="rmbub">'+(mine?'':'<b class="rmnm" style="color:'+rmCol(p.mid)+'">'+esc(rmNm(st,p.mid))+'</b>')
+    +'<div class="gcpay"><b>Paid '+CUR+' '+money(Number(p.amount)||0)+'</b>'+(p.what?'<div class="muted">'+esc(p.what)+'</div>':'')+foot+'</div><span class="rmtm">'+rmTime(Number(p.ts)||0)+'</span></div></div>';
+}
+async function gcConfirm(id,v){
+  const sp=gcSp();if(!sp||spIsJoiner(sp))return;
+  let it=sp.items.find(x=>x.id===id);
+  if(!it){await spSync(sp.id);it=(gcSp()||sp).items.find(x=>x.id===id);}
+  if(!it)return toast('Open the space to confirm this one');
+  it.cf={s:v,by:spOwnerName(),ts:Date.now()};
+  const p=gc&&gc.info&&gc.info.pays.find(x=>x.id===id);if(p){p.s=v;p.by=it.cf.by;}
+  persistSpaces();renderShared();rmChatRender();
+  toast(v==='c'?'Confirmed':'Marked as not received');
+}
+function gcPayItem(){
+  if(!gc||gc.chat!=='all')return '';
+  const j=gc.info.me!=='o';
+  return '<button type="button" class="tycard" data-k="pay"><b>'+(j?'I’ve paid':'Payment received')+'</b><span>'+(j?'Add my payment for '+esc(gcName('o'))+' to confirm':'Record money someone gave you')+'</span></button>';
+}
+function gcClose(){
+  if(!gc)return;
+  rmRecCancel();rmStopPlay();gc=null;curRm=null;rmMsgs=[];rmLast=0;rmPend=[];rmQuote=null;
+  document.querySelectorAll('.gcov').forEach(n=>n.remove());
+  document.body.classList.remove('lock','gcopen');
+}
+async function gcOpen(sp){
+  gcClose();rmStop();
+  const g=gc={spid:sp.id,chat:'all',info:null,hash:'',wide:rmWide()};
+  try{if(!await gcInfo()){if(gc===g)gcClose();return;}}
+  catch(e){if(gc===g){gcClose();toast(rmErr(e));}return;}
+  gcMount();
+}
+function gcMount(){
+  if(!gc||!gc.info)return;
+  rmRecCancel();rmStopPlay();rmQuote=null;rmPend=[];rmLink=null;rmMsgs=[];rmLast=0;
+  curRm='sp:'+gc.spid+':'+gc.chat;
+  document.querySelectorAll('.gcov').forEach(n=>n.remove());
+  const ov=document.createElement('div');ov.className='rmchatov gcov';document.body.appendChild(ov);
+  document.body.classList.add(gc.wide?'gcopen':'lock');
+  rmChatMount(ov,!gc.wide);
+  gcTabs();
+}
+/* the Chat button on the space, and the side panel on a laptop */
+function gcSync(){
+  const sp=page==='shared'&&curSp?spaces.find(x=>x.id===curSp):null,ok=!!sp&&sp.type==='regular';
+  if(gc&&(!ok||gc.spid!==sp.id||!sp.on||gc.wide!==rmWide()))gcClose();
+  if(!ok)return;
+  const wide=rmWide();
+  if(sp.on&&wide){if(!gc)gcOpen(sp);return;}
+  gcButton(sp);
+  if(sp.on&&!gc)gcPeek(sp);
+}
+function gcButton(sp){
+  const at=$('#sharedBody .shty');if(!at)return;
+  let b=$('#gc-btn');
+  if(!b){b=document.createElement('button');b.type='button';b.id='gc-btn';b.className='btn';at.after(b);
+    b.onclick=e=>{e.stopPropagation();const x=spaces.find(y=>y.id===curSp);if(!x)return;
+      if(x.on){gcOpen(x);return;}
+      const s=openSheet('<h2>Chat</h2><div class="muted">'+(spIsJoiner(x)?'This chat is not available.':'To chat, invite the people in this space first. Each person gets a private link.')+'</div>'+(spIsJoiner(x)?'':'<button class="btn pri" id="gx-i">Invite people</button>')+'<button class="btn" id="gx-x">Close</button>');
+      s.querySelector('#gx-x').onclick=closeSheet;
+      const i=s.querySelector('#gx-i');if(i)i.onclick=()=>{closeSheet();const l=$('#sharedBody [data-sh="inv"]');if(l)l.click();};};}
+  const n=gcBadge[sp.id]||0;
+  b.innerHTML='<span class="rmgir" aria-hidden="true">'+rmGir()+'</span>Chat'+(n?' <b>'+n+' new</b>':'');
+}
+async function gcPeek(sp){
+  try{const i=await sbRpc('sp_info',{p_id:sp.id,p_seen:gcSeenAll[sp.id]||{}});
+    const n=i.chats.reduce((a,c)=>a+c.n,0);if(gcBadge[sp.id]!==n){gcBadge[sp.id]=n;if(curSp===sp.id&&page==='shared'&&!gc)gcButton(sp);}
+  }catch(e){}
+}
+setInterval(()=>{
+  if(document.hidden)return;
+  gcTick++;
+  if(gc){
+    if(!gcSp()||page!=='shared'){gcClose();return;}
+    if(!gc.info)return;
+    rmPollMsgs();
+    if(gcTick%2===0)gcInfo().catch(e=>{if(/not_member/.test(String(e&&e.message))){gcClose();toast('You are no longer in this chat');}});
+  }else if(gcTick%4===0&&page==='shared'&&curSp){const sp=spaces.find(x=>x.id===curSp);if(sp&&sp.on&&sp.type==='regular')gcPeek(sp);}
+},4000);
+addEventListener('resize',()=>{if(gc&&gc.wide!==rmWide())gcSync();});
+async function gcSwitch(s,sp){
+  const h=s.querySelector('h2');if(!h)return;
+  const b=document.createElement('button');b.type='button';b.className='gcsw';b.setAttribute('role','switch');b.disabled=true;
+  b.innerHTML='<span><b>Everyone sees who has paid</b><small>Off: in the chat, each person sees only their own payments. You see all.</small></span><i></i>';
+  h.after(b);
+  try{const i=await sbRpc('sp_info',{p_id:sp.id,p_seen:{}});b.setAttribute('aria-checked',!!i.seeall);b.disabled=false;}
+  catch(e){b.querySelector('small').textContent=rmErr(e);return;}
+  b.onclick=async()=>{const on=b.getAttribute('aria-checked')!=='true';b.disabled=true;
+    try{await sbRpc('sp_set_seeall',{p_id:sp.id,p_on:on});b.setAttribute('aria-checked',on);toast(on?'Everyone can see who has paid':'Each person sees only their own payments');if(gc)gcInfo().catch(()=>{});}
+    catch(e){toast(rmErr(e));}
+    b.disabled=false;};
 }
 /* ---------- clicks in the room, and the list ---------- */
 function rmClick(e){
@@ -6264,7 +6463,7 @@ function openGuide(key,i){
   const ab=s.querySelector('#gd-a');if(ab)ab.onclick=a.go;
 }
 
-const TW_BUILD=81;
+const TW_BUILD=82;
 function techInfo(){
   const ua=navigator.userAgent,br=(ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/)||[]),bn={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',Chrome:'Chrome',Version:'Safari'}[br[1]]||'a browser';
   const os=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iPhone or iPad':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'another system';
@@ -6328,7 +6527,7 @@ function openPrivacy(){
    +sec('What stays on your phone',['Your ‘Money Out’ entries, your reasons and notes, ‘Owed’ and loans, receipt photos, backups and your PIN are kept only on this phone, in this browser. I cannot see them. If you clear your browser data they are gone, unless you made a backup.','Reading a receipt photo happens on your phone. The reading tool is downloaded from a public content network (jsDelivr) the first time you use it, so that network sees a normal web request from you. Your photo is not uploaded.'])
    +'<button type="button" class="btn" id="pv-rk">Your data and risks: what can wipe your records, and how to back up</button>'
    +sec('What ‘online’ means',['In Twimali, ‘online’ does not mean public. It means a shared space is kept on a secure database (Supabase) so the people you invite can see the same numbers. Nobody else can browse or find it. Only people with their own private link can open it, so share links only with people you trust.'])
-   +sec('What goes online, only if you use it',['If you put a shared space online, its name, the people in it (the names you typed), and its entries (who paid or gave, amounts, notes and times) are stored with Supabase, our database host, so everyone with the link sees the same numbers. The receipt photos kept with your own entries are not uploaded. In a regular space, the chat messages, and any photos or voice notes you send in it, are stored there too.','There are no accounts. Your phone gets an anonymous sign-in with no email and no password. Anyone who has a space\u2019s private link can open it, so share links only with people you trust. You can leave or delete a space in the app.'])
+   +sec('What goes online, only if you use it',['If you put a shared space online, its name, the people in it (the names you typed), and its entries (who paid or gave, amounts, notes and times) are stored with Supabase, our database host, so everyone with the link sees the same numbers. The receipt photos kept with your own entries are not uploaded. In a regular space or a contributions chat, the messages, and any photos or voice notes you send in it, are stored there too.','There are no accounts. Your phone gets an anonymous sign-in with no email and no password. Anyone who has a space\u2019s private link can open it, so share links only with people you trust. You can leave or delete a space in the app.'])
    +sec('Payments',['Paid plans are taken by Paystack, through M-PESA, card or other ways Paystack offers. Paystack handles your phone number, your email and the payment itself, and sends your receipt. I never see your M-PESA PIN or your card details.','On my side I keep the payment reference, the amount, the plan, the last 3 digits of your phone number, and a scrambled fingerprint (a hash) of your email, so that ‘Restore my plan’ can check you. The email itself is not stored in readable form.'])
    +sec('What I do not do',['No adverts. I do not sell or share your data. There is no tracking by advertisers or analytics tools in Twimali.'])
    +sec('Your rights',['Under the Kenya Data Protection Act, 2019, you can ask what is held about you, ask for it to be corrected, and ask for it to be deleted.','Most of your data is on your phone and you control it: delete entries, clear the browser data, or remove a space. For anything held online, or a payment record, contact me with your payment reference or the space name.'])
